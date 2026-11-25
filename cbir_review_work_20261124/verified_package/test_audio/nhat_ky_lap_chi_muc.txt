@@ -1,0 +1,34 @@
+YC3 — PostgreSQL live migration and full indexer
+Command: .venv\Scripts\python.exe -X utf8 -m app.indexer --force
+OPENBLAS_NUM_THREADS=1
+Started at UTC: 2026-11-23T17:03:57.3089133+00:00
+Combined indexer stdout/stderr:
+Indexed 524/524 audio files; 0 failed; feature vector = 90 dimensions.
+Finished at UTC: 2026-11-23T17:04:22.4290219+00:00
+Wall time (indexer process + log tee): 25.076 s
+Exit code: 0
+Generated root index_errors.json:
+[]
+Post-run read-only verification from sql/kiem_tra_yc3.sql:
+Database provenance:
+{"db": "string_cbir", "schema": "public", "version": "PostgreSQL 18.6 on x86_64-windows, compiled by msvc-19.44.35229, 64-bit"}
+Archive, scaler and selected sample rows:
+[{"files": 524, "instruments": 7, "complete_90d": 524}]
+[{"feature_version": "report-90-v3", "sample_count": 524, "mean_dims": 90, "scale_dims": 90}]
+[{"file_id": "DB_062", "instrument": "Double Bass", "raw_dims": 90, "valid_dims": 90, "embedding_dims": 90, "rolloff_mean_hz": "144.41"}, {"file_id": "GT_074", "instrument": "Guitar", "raw_dims": 90, "valid_dims": 90, "embedding_dims": 90, "rolloff_mean_hz": "2530.92"}, {"file_id": "VA_038", "instrument": "Viola", "raw_dims": 90, "valid_dims": 90, "embedding_dims": 90, "rolloff_mean_hz": "1344.53"}, {"file_id": "VN_001", "instrument": "Violin", "raw_dims": 90, "valid_dims": 90, "embedding_dims": 90, "rolloff_mean_hz": "729.05"}]
+{"file_id": "GT_073", "original_name": "guitar_E3_very-long_pianissimo_harmonics.mp3", "duration_s": 6.01, "drive_file_id": "1hVYe6MujFfzbsYvgCEIb2OmWg6FLt6mm"}
+Validated foreign key and physical indexes:
+[{"conname": "audio_files_feature_version_fkey", "definition": "FOREIGN KEY (feature_version) REFERENCES feature_scaler(feature_version)", "convalidated": true, "source_table": "audio_files", "target_table": "feature_scaler"}]
+[{"tablename": "audio_files", "indexname": "audio_files_instrument_idx", "indexdef": "CREATE INDEX audio_files_instrument_idx ON public.audio_files USING btree (instrument)"}, {"tablename": "audio_files", "indexname": "audio_files_pkey", "indexdef": "CREATE UNIQUE INDEX audio_files_pkey ON public.audio_files USING btree (file_id)"}, {"tablename": "audio_files", "indexname": "audio_files_relative_path_key", "indexdef": "CREATE UNIQUE INDEX audio_files_relative_path_key ON public.audio_files USING btree (relative_path)"}, {"tablename": "feature_scaler", "indexname": "feature_scaler_pkey", "indexdef": "CREATE UNIQUE INDEX feature_scaler_pkey ON public.feature_scaler USING btree (feature_version)"}, {"tablename": "index_state", "indexname": "index_state_pkey", "indexdef": "CREATE UNIQUE INDEX index_state_pkey ON public.index_state USING btree (name)"}]
+Stored VN_001 witness: 1 row, 90 distinct columns, exactly matches PostgreSQL features_raw.
+{"mfcc_0_mean": -56.13375, "mfcc_1_mean": 13.900978, "mfcc_2_mean": -0.68751055, "mfcc_3_mean": 1.6794201, "mfcc_4_mean": -0.82678497, "mfcc_5_mean": -0.049032994, "mfcc_6_mean": -0.8735598, "mfcc_7_mean": -0.8814962, "mfcc_8_mean": -1.1518022, "mfcc_9_mean": -1.4427173, "mfcc_10_mean": -2.2153234, "mfcc_11_mean": -1.2026606, "mfcc_12_mean": -0.52508885, "mfcc_0_std": 36.117096, "mfcc_1_std": 5.565525, "mfcc_2_std": 4.8014975, "mfcc_3_std": 0.95323384, "mfcc_4_std": 1.5546926, "mfcc_5_std": 0.99623495, "mfcc_6_std": 1.1789747, "mfcc_7_std": 1.0367383, "mfcc_8_std": 1.1587077, "mfcc_9_std": 1.1343646, "mfcc_10_std": 1.5126679, "mfcc_11_std": 1.1519234, "mfcc_12_std": 0.8151214, "delta_mfcc_0_mean": 9.8005894e-17, "delta_mfcc_1_mean": 0.0, "delta_mfcc_2_mean": -6.1253684e-18, "delta_mfcc_3_mean": -3.0626842e-18, "delta_mfcc_4_mean": 6.1253684e-18, "delta_mfcc_5_mean": 1.5313421e-18, "delta_mfcc_6_mean": -6.1253684e-18, "delta_mfcc_7_mean": 1.5313421e-18, "delta_mfcc_8_mean": -3.0626842e-18, "delta_mfcc_9_mean": 3.0626842e-18, "delta_mfcc_10_mean": 0.0, "delta_mfcc_11_mean": 0.0, "delta_mfcc_12_mean": 6.1253684e-18, "delta_mfcc_0_std": 3.5358853, "delta_mfcc_1_std": 0.77089125, "delta_mfcc_2_std": 0.5620595, "delta_mfcc_3_std": 0.27685922, "delta_mfcc_4_std": 0.30475336, "delta_mfcc_5_std": 0.2825247, "delta_mfcc_6_std": 0.29117483, "delta_mfcc_7_std": 0.26907328, "delta_mfcc_8_std": 0.2532128, "delta_mfcc_9_std": 0.2545491, "delta_mfcc_10_std": 0.30295673, "delta_mfcc_11_std": 0.26222014, "delta_mfcc_12_std": 0.26721254, "chroma_c_mean": 0.03324978, "chroma_c_sharp_mean": 0.033316545, "chroma_d_mean": 0.009203575, "chroma_d_sharp_mean": 0.0039060072, "chroma_e_mean": 0.009993752, "chroma_f_mean": 0.12426057, "chroma_f_sharp_mean": 0.0065199956, "chroma_g_mean": 0.033530843, "chroma_g_sharp_mean": 0.10041672, "chroma_a_mean": 0.4515484, "chroma_a_sharp_mean": 0.080621, "chroma_b_mean": 0.030674186, "chroma_c_std": 0.057723157, "chroma_c_sharp_std": 0.06167534, "chroma_d_std": 0.018227978, "chroma_d_sharp_std": 0.007441974, "chroma_e_std": 0.015053242, "chroma_f_std": 0.25962463, "chroma_f_sharp_std": 0.01239918, "chroma_g_std": 0.033445034, "chroma_g_sharp_std": 0.059051402, "chroma_a_std": 0.25571877, "chroma_a_sharp_std": 0.044900745, "chroma_b_std": 0.045054674, "centroid_mean_hz": 1256.7871, "centroid_std_hz": 558.3367, "rolloff_mean_hz": 729.05273, "rolloff_std_hz": 572.46295, "flux_mean": 2.7296014, "flux_std": 2.6268556, "zcr_mean": 0.04940439, "zcr_std": 0.038197845, "flatness_mean": 0.1459367, "flatness_std": 0.07625419, "attack_time_s": 0.2793651, "attack_slope": 2.8636363, "tail_ratio": 9.360287e-09, "onset_count": 10.0}
+Query plan for reading version embeddings (PostgreSQL):
+Sort
+  Sort Key: indexed_at, file_id
+  ->  Seq Scan on audio_files
+        Filter: (feature_version = 'report-90-v3'::text)
+Software and machine provenance:
+{"cpu": "Intel(R) Core(TM) 5 210H", "os_kernel": "Windows 10.0.26200", "python": "3.11.9", "librosa": "0.11.0", "numpy": "2.4.6", "fastapi": "0.162.7"}
+Input SHA-256:
+69f02316e266152145ddffceada8d77280f8058067d584abdf5b33dcf8515200 dataset/metadata.csv
+8b533892b06acdf9b85acf4abbbeb865697ae9b446fc90144d849f0942d3a6e0 dataset/05_Guitar/gui_073.mp3

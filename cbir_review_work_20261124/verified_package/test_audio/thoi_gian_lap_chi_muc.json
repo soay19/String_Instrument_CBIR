@@ -1,0 +1,42 @@
+{
+  "measured_at_utc": "2026-11-23T17:06:28+00:00",
+  "command": "python -X utf8 -m app.indexer --dataset <temporary-copy> --force",
+  "measurement": "Elapsed wall time around one fresh indexer subprocess, including process startup, schema initialization, decode, extraction, normalization, database commit and error log. Staging, result checks and cleanup are outside the timer. The OS cache was not cleared.",
+  "elapsed_seconds": 37.001,
+  "metadata_sha256": "69f02316e266152145ddffceada8d77280f8058067d584abdf5b33dcf8515200",
+  "runtime": {
+    "os_kernel": "Windows 10.0.26200",
+    "cpu": "Intel(R) Core(TM) 5 210H",
+    "python": "3.11.9",
+    "librosa": "0.11.0",
+    "fastapi": "0.162.7",
+    "numpy": "2.4.6",
+    "postgresql": "18.6",
+    "openblas_num_threads": 1
+  },
+  "indexer_stdout": "Indexed 524/524 audio files; 0 failed; feature vector = 90 dimensions.",
+  "audio_files": {
+    "rows": 524,
+    "instruments": 7,
+    "vectors_90": 524
+  },
+  "feature_scaler": [
+    {
+      "feature_version": "report-90-v3",
+      "sample_count": 524
+    }
+  ],
+  "index_state": [
+    {
+      "name": "dataset_indexed",
+      "value": "complete"
+    }
+  ],
+  "foreign_key": {
+    "name": "audio_files_feature_version_fkey",
+    "definition": "FOREIGN KEY (feature_version) REFERENCES feature_scaler(feature_version)",
+    "validated": true
+  },
+  "index_errors": [],
+  "temporary_schema_removed": true
+}
