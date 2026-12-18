@@ -1,0 +1,311 @@
+{
+  "purpose": "Đối chiếu số liệu lưu trữ trong báo cáo lần 1 với phép trích đo lại từ 524 MP3 hiện hành.",
+  "sources": {
+    "bc1": {
+      "path": "[D23 - lớp 4] Nhóm 9 CSDL ĐPT.pdf",
+      "sha256": "7c4cbca500521cb0489f88209d243a5735beeda73161dbf1243044f4a06b6e33"
+    },
+    "metadata": {
+      "path": "dataset/metadata.csv",
+      "sha256": "69f02316e266152145ddffceada8d77280f8058067d584abdf5b33dcf8515200"
+    },
+    "extractor": "app/features.py",
+    "runtime": {
+      "python": "3.11.9",
+      "librosa": "0.11.0",
+      "numpy": "2.4.6",
+      "scipy": "1.17.1"
+    }
+  },
+  "method": {
+    "sample_matching": "Ghép New_Name trong metadata.csv với tệp MP3; lấy File_ID làm khóa.",
+    "extractor_calls": {
+      "report-90-v3": "app.features.extract_features(path, preprocessing=None)",
+      "report-86-v4": "app.features.extract_features(path, preprocessing='all')"
+    },
+    "v4_analysis_signal": "Cắt khoảng lặng hai đầu bằng librosa.effects.trim, top_db=35, frame_length=1024, hop_length=220; lấy tối đa 3 giây đầu sau khi cắt, chuẩn hóa đỉnh về 0,95 rồi lượng tử PCM16.",
+    "feature_indices_1_based": {
+      "MFCC_c0_mean": 1,
+      "rolloff_mean_hz": 79
+    },
+    "rolloff": "Chọn bin đầu tiên đạt 85% tổng công suất từng khung. Tính trung bình trên các khung hợp lệ của một tệp (tổng công suất > 1e-12); thống kê giữa các tệp theo nhạc cụ, mỗi tệp đóng góp đúng một trung bình.",
+    "boxplot": "Q1, trung vị và Q3 trên các trung bình theo tệp bằng phân vị tuyến tính của NumPy; râu đến giá trị quan sát trong 1,5 IQR; giữ các điểm ngoại lệ. Trục tần số dùng thang log.",
+    "anova": "scipy.stats.f_oneway trên 7 lớp nhạc cụ, 524 giá trị trung bình theo tệp."
+  },
+  "bc1": {
+    "page_numbers": "Số in trên báo cáo, trang PDF tương ứng lớn hơn một đơn vị.",
+    "VN_001_MFCC_c0_mean": {
+      "printed_page": 29,
+      "value": -227.16
+    },
+    "rolloff": {
+      "section_3_2_1_printed_page": 32,
+      "VN_001_mean_hz": 770.4,
+      "GT_001_mean_hz": 267.9,
+      "anova_f_6_517": 61.91,
+      "boxplot": {
+        "figure": "3.3",
+        "printed_page": 33
+      },
+      "approximate_medians_hz_from_section_2_2_3_printed_page_24": {
+        "Double Bass": 130,
+        "Cello": 310,
+        "Viola": 750,
+        "Violin": 900,
+        "Guitar": 200,
+        "Mandolin": 680,
+        "Banjo": 350
+      }
+    },
+    "historical_values_note": "BC1 không ghi đủ cấu hình của phép đo lịch sử để tái tạo các số in. Cả 770,4 và 729,05 Hz là trung bình theo khung của VN_001; trung vị Hình 3.3 được tính giữa các tệp."
+  },
+  "remeasured": {
+    "report-90-v3": {
+      "samples": {
+        "VN_001": {
+          "MFCC_c0_mean": -56.13374995833539,
+          "rolloff_mean_hz": 729.052734375
+        },
+        "GT_001": {
+          "MFCC_c0_mean": -77.65822701914892,
+          "rolloff_mean_hz": 2835.510513630319
+        },
+        "GT_073": {
+          "MFCC_c0_mean": -84.07853662629319,
+          "rolloff_mean_hz": 2700.817280102254
+        }
+      },
+      "rolloff": {
+        "n_files": 524,
+        "overall_mean_hz": 1848.8487998395788,
+        "anova_f_6_517": 326.2479337826957,
+        "anova_p": 3.5284706556819374e-172,
+        "by_instrument": {
+          "Double Bass": {
+            "n_files": 75,
+            "mean_hz": 144.58108079403598,
+            "q1_hz": 127.80036548576733,
+            "median_hz": 142.43191340782124,
+            "q3_hz": 159.77008012089416
+          },
+          "Cello": {
+            "n_files": 75,
+            "mean_hz": 326.818527500432,
+            "q1_hz": 279.9637444275247,
+            "median_hz": 318.10886548913044,
+            "q3_hz": 360.60659494176355
+          },
+          "Viola": {
+            "n_files": 75,
+            "mean_hz": 1006.9202087860341,
+            "q1_hz": 360.4854412077011,
+            "median_hz": 738.5488983649942,
+            "q3_hz": 1432.4654488218148
+          },
+          "Violin": {
+            "n_files": 75,
+            "mean_hz": 1263.6817283577561,
+            "q1_hz": 673.5762414853434,
+            "median_hz": 923.1015014648438,
+            "q3_hz": 1551.0098309584068
+          },
+          "Guitar": {
+            "n_files": 75,
+            "mean_hz": 2486.3769867993765,
+            "q1_hz": 2051.5422660667955,
+            "median_hz": 2543.8345697496397,
+            "q3_hz": 3002.2660900374804
+          },
+          "Mandolin": {
+            "n_files": 75,
+            "mean_hz": 3568.277414370526,
+            "q1_hz": 2651.205616525699,
+            "median_hz": 4034.5951704545455,
+            "q3_hz": 4673.534669937948
+          },
+          "Banjo": {
+            "n_files": 74,
+            "mean_hz": 4176.318582707124,
+            "q1_hz": 3913.54568689506,
+            "median_hz": 4286.666527604338,
+            "q3_hz": 4480.332568359376
+          }
+        }
+      }
+    },
+    "report-86-v4": {
+      "samples": {
+        "VN_001": {
+          "MFCC_c0_mean": -27.647546355830627,
+          "rolloff_mean_hz": 810.597358315678
+        },
+        "GT_001": {
+          "MFCC_c0_mean": -44.22566831514555,
+          "rolloff_mean_hz": 274.02621368102007
+        },
+        "GT_073": {
+          "MFCC_c0_mean": -40.84956707525354,
+          "rolloff_mean_hz": 237.22532138377926
+        }
+      },
+      "rolloff": {
+        "n_files": 524,
+        "overall_mean_hz": 601.8129171535993,
+        "anova_f_6_517": 60.38281094572284,
+        "anova_p": 1.386186237859145e-56,
+        "by_instrument": {
+          "Double Bass": {
+            "n_files": 75,
+            "mean_hz": 132.924078865071,
+            "q1_hz": 120.00689338235294,
+            "median_hz": 130.62290160123968,
+            "q3_hz": 145.72697196137165
+          },
+          "Cello": {
+            "n_files": 75,
+            "mean_hz": 319.89274836922294,
+            "q1_hz": 268.6235542467528,
+            "median_hz": 308.89008620689657,
+            "q3_hz": 357.140422838306
+          },
+          "Viola": {
+            "n_files": 75,
+            "mean_hz": 980.1014195319239,
+            "q1_hz": 353.90190322208485,
+            "median_hz": 636.7778663252508,
+            "q3_hz": 1444.6872761298764
+          },
+          "Violin": {
+            "n_files": 75,
+            "mean_hz": 1347.1760813660337,
+            "q1_hz": 736.923493523537,
+            "median_hz": 949.7831456801471,
+            "q3_hz": 1733.6211858532913
+          },
+          "Guitar": {
+            "n_files": 75,
+            "mean_hz": 252.09473914850886,
+            "q1_hz": 203.9892904734532,
+            "median_hz": 237.012722067637,
+            "q3_hz": 288.3756309861485
+          },
+          "Mandolin": {
+            "n_files": 75,
+            "mean_hz": 739.9593696908145,
+            "q1_hz": 520.3208831419428,
+            "median_hz": 693.3892651139018,
+            "q3_hz": 816.5076095066713
+          },
+          "Banjo": {
+            "n_files": 74,
+            "mean_hz": 438.3626461569991,
+            "q1_hz": 312.31549072265625,
+            "median_hz": 381.1570241999499,
+            "q3_hz": 538.1780250785278
+          }
+        }
+      }
+    }
+  },
+  "VN_001_checks_v3": {
+    "source_path": "dataset/01_Violin/vio_001.mp3",
+    "sha256": "eb52a02ec669136a947e6838ecf3332aed11155f806eb128835034768bba4c00",
+    "n_frames": 145,
+    "n_valid_rolloff_frames": 133,
+    "frame_rolloff_median_hz": 473.73046875,
+    "MFCC_c0_mean_same_log_mel": {
+      "scipy_dct_ii_norm_ortho": -56.13374995833539,
+      "cosine_sum_from_bc1_page_28": -286.2270864086903,
+      "scipy_dct_ii_norm_none": -572.4541728173806
+    },
+    "dct_check": "Giữ nguyên phổ công suất, ngân Mel Slaney 26 bộ lọc và ln(E + 1e-12), chỉ đổi hệ số DCT. BC1 tr. 28 cho phép DCT-II trực chuẩn nếu dùng nhất quán."
+  },
+  "catalogue_metadata": {
+    "filename_prefixes_bc1_printed_pages_6_7": {
+      "Banjo": {
+        "bc1_prefix": "ban",
+        "actual_prefix": "bnj",
+        "range": [
+          "bnj_001.mp3",
+          "bnj_074.mp3"
+        ],
+        "id_prefix": "BJ",
+        "n_files": 74
+      },
+      "Mandolin": {
+        "bc1_prefix": "man",
+        "actual_prefix": "mdl",
+        "range": [
+          "mdl_001.mp3",
+          "mdl_075.mp3"
+        ],
+        "id_prefix": "MD",
+        "n_files": 75
+      }
+    },
+    "Guitar": {
+      "n_files": 75,
+      "metadata_duration_s": {
+        "min": 3.03,
+        "median": 4.88,
+        "mean": 5.094399999999999,
+        "max": 9.67
+      },
+      "dynamics_counts": {
+        "forte": 40,
+        "pianissimo": 1,
+        "piano": 34
+      },
+      "technique_counts": {
+        "harmonics": 4,
+        "normal": 71
+      },
+      "harmonics_file_ids": [
+        "GT_072",
+        "GT_073",
+        "GT_074",
+        "GT_075"
+      ],
+      "GT_073": {
+        "path": "dataset/05_Guitar/gui_073.mp3",
+        "original_name": "guitar_E3_very-long_pianissimo_harmonics.mp3",
+        "duration_s": 6.01,
+        "pitch": "E3",
+        "dynamics": "pianissimo",
+        "technique": "harmonics",
+        "drive_file_id": "1hVYe6MujFfzbsYvgCEIb2OmWg6FLt6mm",
+        "sha256": "8b533892b06acdf9b85acf4abbbeb865697ae9b446fc90144d849f0942d3a6e0",
+        "bc1_locators": "Hình 1.3 (tr. 16), §1.5.2(c) (tr. 19) và §2.2.4 (tr. 26)"
+      }
+    },
+    "Double Bass": {
+      "n_files": 75,
+      "pitch_counts": {
+        "C1": 4,
+        "C#1": 5,
+        "D1": 4,
+        "D#1": 5,
+        "E1": 8,
+        "F1": 10,
+        "F#1": 9,
+        "G1": 9,
+        "G#1": 8,
+        "A1": 9,
+        "A#1": 4
+      },
+      "n_label_A2": 0,
+      "bc1_locators": "Hình 1.4 (tr. 16), §1.5.2(a) (tr. 18) và §2.2.2 (tr. 23)",
+      "external_query": {
+        "path": "test_audio/BKCtbss_SusNV_A1_v3_rr1.wav",
+        "source_pitch_label": "A1",
+        "sounding_pitch": "A2",
+        "estimated_f0_median_hz": 110.04469802345224,
+        "DB_A1_reference_f0_median_hz_range": [
+          55.165507970569244,
+          55.45310841304742
+        ],
+        "f0_method": "librosa.yin trên tín hiệu mono 22.050 Hz, fmin=27, fmax=142, frame_length=4096, hop_length=512. Trung vị trên khung có biên độ đỉnh >20% đỉnh toàn tệp và ước lượng f0 <140 Hz."
+      }
+    }
+  }
+}

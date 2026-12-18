@@ -38,6 +38,8 @@ class IndexerTests(unittest.TestCase):
             self.assertEqual(len(params[15]), 90)
             self.assertTrue(np.isfinite(params[15]).all())
             self.assertTrue(np.isfinite(params[16]).all())
+            self.assertEqual(len(params[16]), 86)
+            self.assertAlmostEqual(np.linalg.norm(params[16]), 1.0)
             self.assertEqual(len(params[17]), 90)
         self.assertEqual(insertions[1][1][15][87], a[87])
         self.assertFalse(insertions[1][1][17][87])

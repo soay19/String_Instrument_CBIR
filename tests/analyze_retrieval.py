@@ -1,7 +1,8 @@
-"""Đo độ nhạy của xếp hạng từ PostgreSQL và các tệp truy vấn, không ghi vào CSDL.
+"""Tái lập phân tích độ nhạy lịch sử v3 từ các tệp nguồn.
 
 Từ thư mục dự án: python -X utf8 -m tests.analyze_retrieval
 """
+import argparse
 from collections import defaultdict
 from datetime import datetime, timezone
 import json
@@ -10,9 +11,12 @@ import os
 import numpy as np
 from scipy.stats import spearmanr
 
-from app.db import connect
-from app.features import FEATURE_BLOCKS, FEATURE_VERSION, extract_features, normalize_query, normalize_reference
+from pathlib import Path
+
+from app.features import (RAW_FEATURE_BLOCKS as FEATURE_BLOCKS, extract_features, normalize_query,
+                          normalize_reference)
 from tests.check_live import QUERIES, ROOT, catalogue, pcm_sha256
+from tests.evaluate_yc4 import extract_variants
 
 TEMPORAL = slice(86, 90)
 TEMPORAL_NAMES = ("Attack Time (s)", "Attack Slope (1/s)", "Tail Energy Ratio", "Onset Count")
@@ -101,21 +105,14 @@ def temporal_distribution(rows, raw, mean, scale):
     return stats
 
 
-def rolloff_sql():
-    # features_raw[79] là trung bình Rolloff theo khung của mỗi tệp. Chiều 80 là độ lệch chuẩn.
-    with connect() as conn:
-        conn.execute("SET TRANSACTION READ ONLY")
-        return conn.execute("""
-            SELECT count(*) AS reference_count,
-                   count(*) FILTER (WHERE a.feature_valid[79]) AS valid_rolloff_count,
-                   avg(a.features_raw[79]::double precision) AS average_file_rolloff_mean_hz,
-                   avg(a.features_raw[80]::double precision) AS average_file_rolloff_std_hz,
-                   f.mean[79] AS scaler_rolloff_mean_hz, f.scale[79] AS scaler_rolloff_scale_hz,
-                   f.mean[80] AS scaler_average_rolloff_std_hz,
-                   max(a.features_raw[79]) FILTER (WHERE a.file_id='DB_062') AS db_062_rolloff_mean_hz
-            FROM audio_files a JOIN feature_scaler f USING (feature_version)
-            WHERE a.feature_version=%s GROUP BY f.mean, f.scale
-            """, (FEATURE_VERSION,)).fetchone()
+def rolloff_summary(rows, raw, mean, scale):
+    # Chiều 79 lưu trung bình theo khung và chiều 80 lưu độ lệch chuẩn theo khung.
+    bass = next(i for i, row in enumerate(rows) if row["file_id"] == "DB_062")
+    return {"reference_count": len(rows), "valid_rolloff_count": int(np.isfinite(raw[:, 78]).sum()),
+            "average_file_rolloff_mean_hz": float(np.nanmean(raw[:, 78])),
+            "average_file_rolloff_std_hz": float(np.nanmean(raw[:, 79])),
+            "scaler_rolloff_mean_hz": float(mean[78]), "scaler_rolloff_scale_hz": float(scale[78]),
+            "scaler_average_rolloff_std_hz": float(mean[79]), "db_062_rolloff_mean_hz": float(raw[bass, 78])}
 
 
 def external_analysis(rows, raw, mean, scale):
@@ -129,7 +126,7 @@ def external_analysis(rows, raw, mean, scale):
     file_indices = {row["file_id"]: i for i, row in enumerate(rows)}
     cases = []
     for filename, label, _ in QUERIES:
-        query_raw, duration = extract_features(ROOT / "test_audio" / filename)
+        query_raw, duration = extract_features(ROOT / "test_audio" / filename, preprocessing=None)
         query_z = z_score(query_raw, mean, scale)
         query = normalize_query(query_raw, mean, scale)
         np.testing.assert_allclose(query, unit(query_z / BLOCK_DIVISORS), atol=1e-12)
@@ -213,18 +210,26 @@ def internal_analysis(rows, raw, dataset):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output", type=Path, help="Ghi kết quả chạy lại vào đường dẫn chỉ định.")
+    args = parser.parse_args()
     dataset = (ROOT / os.getenv("DATASET_DIR", "dataset")).resolve()
     rows, scaler, state = catalogue()
     assert state == {"value": "complete"} and len(rows) == scaler["sample_count"] == 524
-    assert all(row["feature_version"] == FEATURE_VERSION for row in rows)
-    raw = np.where([row["feature_valid"] for row in rows], [row["features_raw"] for row in rows], np.nan)
-    mean, scale = np.asarray(scaler["mean"]), np.asarray(scaler["scale"])
-    rolloff = rolloff_sql()
+    measured = extract_variants([dataset / row["relative_path"] for row in rows], ("production",))
+    raw = np.stack([vectors["production"] for vectors, _ in measured])
+    mean, scale, embeddings = normalize_reference(raw)
+    # CSDL v3 đã lưu REAL[]. Khôi phục chính xác độ chính xác ở phép đối chứng cũ.
+    raw, mean, scale, embeddings = (value.astype(np.float32).astype(np.float64)
+                                     for value in (raw, mean, scale, embeddings))
+    rows = [{**row, "features_raw": vector, "feature_valid": np.isfinite(vector), "embedding": embedding}
+            for row, vector, embedding in zip(rows, raw, embeddings, strict=True)]
+    rolloff = rolloff_summary(rows, raw, mean, scale)
     assert rolloff["reference_count"] == rolloff["valid_rolloff_count"] == len(rows)
     np.testing.assert_allclose(rolloff["average_file_rolloff_mean_hz"], [mean[78], np.mean(raw[:, 78])],
                                rtol=1e-7)
     direct_bass, _ = extract_features(dataset / next(row["relative_path"] for row in rows
-                                                     if row["file_id"] == "DB_062"))
+                                                     if row["file_id"] == "DB_062"), preprocessing=None)
     rolloff["remeasured_db_062_rolloff_mean_hz"] = float(direct_bass[78])
     np.testing.assert_allclose(rolloff["db_062_rolloff_mean_hz"], direct_bass[78], rtol=1e-7)
     cases, external = external_analysis(rows, raw, mean, scale)
@@ -233,19 +238,19 @@ def main():
     print("Internal duplicate-aware leave-one-out:", internal["variants"], flush=True)
     evidence = {
         "generated_at_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-        "feature_version": FEATURE_VERSION, "reference_count": len(rows),
+        "feature_version": "report-90-v3", "reference_count": len(rows),
         "rolloff": rolloff, "temporal_distribution": temporal_distribution(rows, raw, mean, scale),
         "variants": {
-            "baseline": "saved PostgreSQL embeddings and the saved scaler",
+            "baseline": "recreated v3 embeddings and scaler rounded to PostgreSQL REAL precision",
             "drop_blocks": "set the selected group's coordinates to zero on both vectors and repeat L2",
             "half_temporal": "multiply coordinates 87–90 by 0.5 on both vectors and repeat L2",
             "clip_temporal_z_3": "clip z of coordinates 87–90 to [-3, 3] on both sides before block scaling and L2",
         },
         "external_queries": cases, "external_known_label_metrics": external, "internal_leave_one_out": internal,
     }
-    path = ROOT / "test_audio" / "phan_tich_xep_hang.json"
-    path.write_text(json.dumps(evidence, ensure_ascii=False, indent=2, allow_nan=False) + "\n", encoding="utf-8")
-    print("Evidence written to", path)
+    if args.output:
+        args.output.write_text(json.dumps(evidence, ensure_ascii=False, indent=2, allow_nan=False) + "\n", encoding="utf-8")
+        print("Evidence written to", args.output)
 
 
 if __name__ == "__main__":

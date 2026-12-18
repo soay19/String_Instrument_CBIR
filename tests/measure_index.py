@@ -25,6 +25,7 @@ from psycopg.rows import dict_row
 
 from app.config import ROOT
 from app.db import connect
+from app.features import FEATURE_DIMENSIONS, FEATURE_VERSION, RAW_DIMENSIONS
 
 
 def cpu_name():
@@ -70,17 +71,22 @@ def measure():
 
         with psycopg.connect(dsn, row_factory=dict_row, connect_timeout=8) as db:
             audio = db.execute("""SELECT count(*) AS rows, count(DISTINCT instrument) AS instruments,
-              count(*) FILTER (WHERE array_length(features_raw, 1)=90
-                 AND array_length(embedding, 1)=90 AND array_length(feature_valid, 1)=90) AS vectors_90
-              FROM audio_files""").fetchone()
+              count(*) FILTER (WHERE array_length(features_raw, 1)=%s
+                 AND array_length(feature_valid, 1)=%s) AS complete_raw_and_validity,
+              count(*) FILTER (WHERE array_length(embedding, 1)=%s) AS complete_embeddings,
+              min(array_length(features_raw, 1)) AS raw_dimensions,
+              min(array_length(embedding, 1)) AS ranking_dimensions
+              FROM audio_files""", (RAW_DIMENSIONS, RAW_DIMENSIONS, FEATURE_DIMENSIONS)).fetchone()
             scaler = db.execute("SELECT feature_version, sample_count FROM feature_scaler").fetchall()
             state = db.execute("SELECT name, value FROM index_state").fetchall()
             fk = db.execute("""SELECT conname AS name, pg_get_constraintdef(oid) AS definition,
               convalidated AS validated FROM pg_constraint
               WHERE conrelid='audio_files'::regclass AND confrelid='feature_scaler'::regclass
                 AND conname='audio_files_feature_version_fkey'""").fetchone()
-        assert audio == {"rows": 524, "instruments": 7, "vectors_90": 524} and errors == [], (audio, errors)
-        assert len(scaler) == 1 and scaler[0]["sample_count"] == 524, scaler
+        assert audio == {"rows": 524, "instruments": 7, "complete_raw_and_validity": 524,
+                         "complete_embeddings": 524, "raw_dimensions": RAW_DIMENSIONS,
+                         "ranking_dimensions": FEATURE_DIMENSIONS} and errors == [], (audio, errors)
+        assert scaler == [{"feature_version": FEATURE_VERSION, "sample_count": 524}], scaler
         assert state == [{"name": "dataset_indexed", "value": "complete"}], state
         assert fk == {"name": "audio_files_feature_version_fkey",
                       "definition": "FOREIGN KEY (feature_version) REFERENCES feature_scaler(feature_version)",

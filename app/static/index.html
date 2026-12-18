@@ -88,8 +88,8 @@
           </table>
         </div>
         <details>
-          <summary id="vector-heading">Xem 90 chiều của hai vector</summary>
-          <p class="footnote">Giá trị thô được trích từ tệp truy vấn. Dấu — biểu thị chiều chưa đo được và được điền bằng trung bình của kho trước khi chuẩn hóa.</p>
+          <summary id="vector-heading">Xem từng chiều đặc trưng</summary>
+          <p class="footnote">Dấu — ở cột thô biểu thị giá trị chưa đo được. Hệ thống dùng trung bình của kho để điền các giá trị này trước khi chuẩn hóa. Bốn đặc trưng thời gian chỉ hiển thị ở cột thô.</p>
           <div class="table-scroll" tabindex="0" role="region" aria-labelledby="vector-heading">
             <table class="dimension-table" aria-labelledby="vector-heading">
               <thead><tr><th scope="col">Chiều</th><th scope="col">Đặc trưng</th><th scope="col">Thô xᵢ</th><th scope="col">qᵢ</th><th scope="col">eᵢ</th><th scope="col">qᵢ × eᵢ</th></tr></thead>
@@ -116,7 +116,7 @@
       '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'
     }[char]));
     const format = new Intl.NumberFormat('vi-VN', {maximumSignificantDigits: 7});
-    const describe = value => value === null ? '—' : format.format(value);
+    const describe = value => Number.isFinite(value) ? format.format(value) : '—';
     const scoreText = value => value.toFixed(6);
     let previewUrl;
 
@@ -131,7 +131,7 @@
         }
         // Đọc số liệu từ máy chủ để khi thay kho, demo luôn phản ánh dữ liệu thật.
         status.textContent = `PostgreSQL · ${health.indexed} tệp · ${health.instruments} loại nhạc cụ`;
-        config.textContent = `${health.feature_version} · ${health.feature_dimensions} chiều · ${format.format(health.sample_rate)} Hz`;
+        config.textContent = `${health.feature_version} · ${health.raw_feature_dimensions} đặc trưng thô · ${health.feature_dimensions} chiều xếp hạng · ${format.format(health.sample_rate)} Hz`;
         const instruments = byId('database-instruments');
         instruments.innerHTML = Object.entries(health.instrument_counts).map(([name, count]) => (
           `<li>${esc(name)} · ${count} tệp</li>`
@@ -244,6 +244,7 @@
       trace.hidden = !details;
       if (!details) return;
       const {raw, normalized, top_embedding: reference, groups, cosine_unclipped: total} = details;
+      byId('vector-heading').textContent = `Xem ${raw.length} đặc trưng thô và ${normalized.length} chiều xếp hạng`;
       byId('query-summary').innerHTML = [
         `Truy vấn ${esc(payload.filename)}`,
         `${describe(payload.query_duration_s)} giây`,

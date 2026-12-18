@@ -1,4 +1,4 @@
-"""Kiểm tra lại YC4 từ tệp âm thanh và đo tác động của tiền xử lý, khối thời gian.
+"""Tái lập đối chứng v3 về tiền xử lý và khối thời gian, đối chiếu với đánh giá YC4.
 
 Chạy tại thư mục dự án: python -X utf8 -m tests.diagnose_preprocessing
 """
@@ -11,14 +11,15 @@ from tempfile import TemporaryDirectory
 
 from tests import evaluate_yc4 as ev
 import numpy as np
-from app.features import FEATURE_BLOCKS, FEATURE_VERSION, impute_features, normalize_query, normalize_reference
+from app.features import FEATURE_DIMENSIONS, RAW_DIMENSIONS, impute_features, normalize_query, normalize_reference
 from app.indexer import read_metadata
 from tests.check_live import ROOT, evaluate_internal, file_sha256
 
 
 EXAMPLES = (("Violin-440Hz.ogg", "VA_038"), ("BKCtbss_SusNV_A1_v3_rr1.wav", "VA_069"))
 DIAGNOSTICS = {"mfcc0_mean": 0, "attack_time_s": 86, "tail_energy_ratio": 88, "onset_count": 89}
-WITHOUT_TIME = slice(0, FEATURE_BLOCKS[-1][1])
+WITHOUT_TIME = slice(FEATURE_DIMENSIONS)
+HISTORICAL_MODELS = ev.MODELS[:-2]
 
 
 def subspace_result(query, reference, rows, keep):
@@ -60,7 +61,7 @@ def run(dataset, external_folder, evidence_folder):
     manifest_path = external_folder / "manifest.csv"
     manifest = ev.read_manifest(manifest_path)
     archive = json.loads((evidence_folder / "danh_gia_yc4.json").read_text(encoding="utf-8"))
-    live = json.loads((evidence_folder / "ket_qua_truy_van.json").read_text(encoding="utf-8"))
+    historical = json.loads((evidence_folder / "doi_chieu_tien_xu_ly.json").read_text(encoding="utf-8"))
     if (file_sha256(manifest_path) != archive["manifest_sha256"]
             or file_sha256(dataset / "metadata.csv") != archive["catalogue"]["metadata_sha256"]):
         raise ValueError("Manifest hoặc metadata khác bản gắn với kết quả cần kiểm chứng.")
@@ -70,38 +71,40 @@ def run(dataset, external_folder, evidence_folder):
     rows = [ev.with_labels({"file_id": item["File_ID"], "pitch": item["Pitch"],
                             "instrument": item["Instrument"], "excitation_method": item["Excitation_Method"]})
             for item in metadata]
-    reference = ev.extract_variants([paths[item["New_Name"].casefold()] for item in metadata], measure_original=True)
+    reference = ev.extract_variants([paths[item["New_Name"].casefold()] for item in metadata])
     print(f"Kho tham chiếu: đã trích lại {len(rows)} tệp cho 5 chế độ tín hiệu.", flush=True)
     signals = ("production", *ev.PREPROCESSING)
     raw = {mode: np.stack([vectors[mode] for vectors, _ in reference]) for mode in signals}
     fitted = {mode: normalize_reference(raw[mode]) for mode in signals}
-    mean, scale, matrix = fitted["production"]
-    fitted["mfcc"] = ev.unit(matrix[:, ev.MFCC])
-    fitted["mfcc_chroma"] = ev.unit(matrix[:, ev.MFCC_CHROMA])
-    scaler = {"mean": mean, "scale": scale}
     identities = {kind: {h[kind] for _, h in reference} for kind in ("sha256", "canonical_pcm16_sha256")}
     if any(len(values) != len(rows) for values in identities.values()):
         raise ValueError("Phát hiện nội dung lặp trong kho.")
     per_split = {}
     checks = {}
     paired_preprocessing = {}
-    locked = None
+    historical_choice = None
     archived_files = {row["filename"]: row for row in archive["external_manifest"]}
     for split in ("validation", "test"):
         records = [r for r in manifest if r["split"] == split]
-        measured = ev.extract_variants([external_folder / r["filename"] for r in records], measure_original=True)
+        models = ev.MODELS if split == "validation" else tuple(dict.fromkeys(("production", "all", archive["selected_model"])))
+        modes = tuple(dict.fromkeys(ev.SIGNAL_MODES[name] for name in models))
+        measured = ev.extract_variants([external_folder / r["filename"] for r in records], modes)
         for record, (_, hashes) in zip(records, measured, strict=True):
             for key, value in hashes.items():
                 if value in identities[key] or archived_files[record["filename"]][key] != value:
                     raise ValueError(f"Nội dung âm thanh trùng hoặc đã đổi: {record['filename']}")
                 identities[key].add(value)
-        scores = ev.evaluate_split(records, measured, rows, scaler, matrix, fitted)
+        scores = ev.evaluate_split(records, measured, rows, fitted, models)
         if split == "validation":
-            locked = max(ev.MODELS, key=lambda m: (scores[m]["instrument"]["top1_hits"],
-                                                   scores[m]["instrument"]["top5_hits"]))
+            historical_choice = max(HISTORICAL_MODELS, key=lambda m: (scores[m]["instrument"]["top1_hits"],
+                                                                    scores[m]["instrument"]["top5_hits"]))
+            revised_choice = max(ev.MODELS, key=lambda m: (scores[m]["instrument"]["top1_hits"],
+                                                          scores[m]["instrument"]["top5_hits"]))
+            if revised_choice != archive["selected_model"]:
+                raise ValueError("Cấu hình v4 theo validation khác bản lưu.")
         checks[split] = {}
-        for name, result in scores.items():
-            archived = archive["external"][split][name]
+        for name, archived in archive["external"][split].items():
+            result = scores[name]
             actual_rank = [[m["file_id"] for m in p["top5"]] for p in result["per_query"]]
             stored_rank = [[m["file_id"] for m in p["top5"]] for p in archived["per_query"]]
             if actual_rank != stored_rank or any(result[key] != archived[key] for key in (*ev.FIELDS, "instrument_top1_confusion")):
@@ -122,9 +125,11 @@ def run(dataset, external_folder, evidence_folder):
                 "without_time_top5": {r["filename"]: [m["file_id"] for m in matches] for r, matches in pairs},
             }
         per_split[split] = by_mode
-        print(f"{split}: khớp 7 cấu hình và 3 tiêu chí với bản lưu.", flush=True)
+        if by_mode != historical["instrument_ablation"][split]:
+            raise ValueError(f"Số liệu bỏ nhóm thời gian khác bản lưu: {split}")
+        print(f"{split}: khớp số liệu đối chứng v3 và đánh giá chính thức v4.", flush=True)
 
-    example_vectors = ev.extract_variants([evidence_folder / name for name, _ in EXAMPLES], measure_original=True)
+    example_vectors = ev.extract_variants([evidence_folder / name for name, _ in EXAMPLES], ("production", "all"))
     examples = {}
     for (name, fid), (vectors, _) in zip(EXAMPLES, example_vectors, strict=True):
         i = next(i for i, row in enumerate(rows) if row["file_id"] == fid)
@@ -140,21 +145,22 @@ def run(dataset, external_folder, evidence_folder):
 
     # PostgreSQL lưu REAL[] (float32). Dùng chính độ chính xác đó ở đối chứng nội bộ.
     db_raw = raw["production"].astype(np.float32).astype(np.float64)
-    pitch = ev.leave_one_pitch_out(rows, db_raw)
+    pitch = ev.leave_one_pitch_out(rows, db_raw, ranking_dimensions=RAW_DIMENSIONS)
     by_pcm = {h["canonical_pcm16_sha256"]: [r["file_id"]] for r, (_, h) in zip(rows, reference, strict=True)}
     db_rows = [{**r, "features_raw": v, "feature_valid": np.isfinite(v)} for r, v in zip(rows, db_raw, strict=True)]
-    by_file = evaluate_internal(db_rows, by_pcm)
-    if (pitch["instrument"] != archive["leave_one_pitch_out"]["instrument"]
-            or any(by_file[k] != live["internal_leave_one_out"][k] for k in ("queries", "top1_hits", "top5_label_hits"))
-            or locked != archive["selected_model"]):
+    by_file = evaluate_internal(db_rows, by_pcm, ranking_dimensions=RAW_DIMENSIONS)
+    if (pitch["instrument"] != historical["internal"]["pitch"]
+            or any(by_file[k] != v for k, v in historical["internal"]["file"].items())
+            or historical_choice != historical["selected_from_validation"]
+            or paired_preprocessing != historical["paired_preprocessing_90d"]):
         raise ValueError("Đối chứng nội bộ hoặc cấu hình đã chọn khác bản lưu.")
     return {
-        "feature_version": FEATURE_VERSION, "manifest_sha256": archive["manifest_sha256"],
+        "feature_version": "report-90-v3", "manifest_sha256": archive["manifest_sha256"],
         "metadata_sha256": archive["catalogue"]["metadata_sha256"], "catalogue_size": len(rows),
         "protocol": "Phân tích bổ sung sau đánh giá. 90D giữ sáu khối. 86D bỏ chiều 87–90 ở cả hai phía rồi chuẩn L2 lại. "
                     "Dùng cùng kho, cùng split và scaler học từ kho riêng cho mỗi cách tiền xử lý. "
                     "Mỗi z tính trước cân bằng khối và L2. Không chọn lại mô hình từ phép đối chứng này.",
-        "selected_from_validation": locked, "verified_top5_positions": checks,
+        "selected_from_validation": historical_choice, "verified_top5_positions_v4": checks,
         "internal": {"file": {k: by_file[k] for k in ("queries", "top1_hits", "top5_label_hits")},
                      "pitch_groups": pitch["distinct_held_out_pitches"], "pitch": pitch["instrument"]},
         "instrument_ablation": per_split, "diagnostic_examples": examples,
@@ -166,9 +172,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--dataset", type=Path, default=ROOT / "dataset")
     parser.add_argument("--evidence", type=Path, default=ROOT / "test_audio")
-    parser.add_argument("--output", type=Path, default=ROOT / "test_audio" / "doi_chieu_tien_xu_ly.json")
+    parser.add_argument("--output", type=Path, help="Ghi kết quả chạy lại vào đường dẫn chỉ định.")
     args = parser.parse_args()
     result = run(args.dataset, args.evidence / "external", args.evidence)
+    if args.output is None:
+        print("Đã đối chiếu lại kết quả đối chứng và đánh giá.")
+        return
     with TemporaryDirectory(dir=args.output.parent) as temp:
         staged = Path(temp) / args.output.name
         staged.write_text(json.dumps(result, indent=2, ensure_ascii=False, allow_nan=False) + "\n", encoding="utf-8")

@@ -10,7 +10,8 @@ from pathlib import Path
 import numpy as np
 
 from app.db import connect, initialize
-from app.features import FEATURE_VERSION, SR, extract_features, normalize_reference, impute_features
+from app.features import (FEATURE_DIMENSIONS, FEATURE_VERSION, RAW_DIMENSIONS, SR,
+                          extract_features, normalize_reference, impute_features, ranking_embedding)
 
 
 def read_metadata(dataset: Path):
@@ -53,6 +54,7 @@ def index_dataset(dataset: Path, force: bool = False):
         raise RuntimeError("Không trích xuất được đặc trưng cho file nào.")
     raw = np.stack([r[4] for r in raw_rows])
     mean, scale, embeddings = normalize_reference(raw)
+    embeddings = ranking_embedding(embeddings)
     validity = np.isfinite(raw)
     raw = impute_features(raw, mean)
     with connect() as conn:
@@ -77,7 +79,8 @@ def index_dataset(dataset: Path, force: bool = False):
           ON CONFLICT(name) DO UPDATE SET value=EXCLUDED.value,updated_at=NOW()""")
     error_file = dataset.parent / "index_errors.json"
     error_file.write_text(json.dumps(errors, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"Indexed {len(raw_rows)}/{len(files)} audio files; {len(errors)} failed; feature vector = 90 dimensions.")
+    print(f"Indexed {len(raw_rows)}/{len(files)} audio files; {len(errors)} failed; "
+          f"raw features = {RAW_DIMENSIONS}, ranking dimensions = {FEATURE_DIMENSIONS}.")
     if errors:
         print(f"See {error_file}")
 

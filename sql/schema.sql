@@ -19,7 +19,9 @@ CREATE TABLE IF NOT EXISTS audio_files (
   embedding REAL[] NOT NULL,
   indexed_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
   CHECK (array_length(features_raw, 1) = 90),
-  CHECK (array_length(embedding, 1) = 90)
+  CONSTRAINT audio_files_ranking_dimensions_check CHECK (
+    cardinality(embedding) = CASE WHEN feature_version = 'report-86-v4' THEN 86 ELSE 90 END
+  )
 );
 CREATE INDEX IF NOT EXISTS audio_files_instrument_idx ON audio_files(instrument);
 -- Cập nhật được CSDL cũ. Lượt lập chỉ mục v3 ghi mặt nạ đo được trước khi điền giá trị.
@@ -43,6 +45,16 @@ CREATE TABLE IF NOT EXISTS index_state (
 -- Tra theo bảng trong search_path hiện hành để dùng được cả khi lập chỉ mục trong schema tạm.
 DO $migration$
 BEGIN
+  IF NOT EXISTS (
+    SELECT 1 FROM pg_constraint
+    WHERE conrelid = 'audio_files'::regclass
+      AND conname = 'audio_files_ranking_dimensions_check'
+  ) THEN
+    ALTER TABLE audio_files DROP CONSTRAINT IF EXISTS audio_files_embedding_check;
+    ALTER TABLE audio_files ADD CONSTRAINT audio_files_ranking_dimensions_check CHECK (
+      cardinality(embedding) = CASE WHEN feature_version = 'report-86-v4' THEN 86 ELSE 90 END
+    );
+  END IF;
   IF NOT EXISTS (
     SELECT 1 FROM pg_constraint
     WHERE conrelid = 'audio_files'::regclass

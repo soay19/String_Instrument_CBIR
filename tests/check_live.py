@@ -28,10 +28,10 @@ if not __package__:
     sys.path.insert(0, str(ROOT))
 
 from app.db import connect
-from app.features import FEATURE_VERSION, SR, extract_features, normalize_query, normalize_reference
+from app.features import (FEATURE_BLOCKS, FEATURE_DIMENSIONS, FEATURE_VERSION, RAW_DIMENSIONS,
+                          SR, extract_features, normalize_query, normalize_reference)
 
 BASE = "http://127.0.0.1:8000"
-BLOCKS = (0, 26, 52, 76, 82, 86, 90)
 AUDIO_EXTENSIONS = {".mp3", ".wav", ".flac", ".ogg", ".m4a", ".aac"}
 CSV_FIELDS = {
     "File_ID": "file_id", "New_Name": "new_name", "Original_Name": "original_name",
@@ -114,7 +114,7 @@ def verify_catalogue(dataset, rows, scaler, state):
     assert len(rows) == len(records) == len(csv_rows) == len(paths) == scaler["sample_count"] == 524
     assert paths == {row["relative_path"] for row in rows}
     assert state == {"value": "complete"}
-    assert len(scaler["mean"]) == len(scaler["scale"]) == 90
+    assert len(scaler["mean"]) == len(scaler["scale"]) == RAW_DIMENSIONS
     assert all(math.isfinite(v) for v in scaler["mean"] + scaler["scale"])
 
     counts = Counter()
@@ -130,7 +130,8 @@ def verify_catalogue(dataset, rows, scaler, state):
             assert row[db_field] == expected, (row["file_id"], db_field)
         assert row["feature_version"] == FEATURE_VERSION
         assert row["sample_rate"] == SR
-        assert len(row["features_raw"]) == len(row["feature_valid"]) == len(row["embedding"]) == 90
+        assert len(row["features_raw"]) == len(row["feature_valid"]) == RAW_DIMENSIONS
+        assert len(row["embedding"]) == FEATURE_DIMENSIONS
         assert all(math.isfinite(v) for v in row["features_raw"] + row["embedding"])
         assert math.isclose(np.linalg.norm(row["embedding"]), 1.0, abs_tol=1e-6)
         counts[row["instrument"]] += 1
@@ -148,7 +149,7 @@ def verify_catalogue(dataset, rows, scaler, state):
         "duplicate_file_sha256_paths": [group for group in files_by_hash.values() if len(group) > 1],
         "duplicate_canonical_pcm_file_ids": [group for group in rows_by_pcm.values() if len(group) > 1],
         "stored_feature_version": scaler["feature_version"], "sample_rate": SR,
-        "complete_raw_validity_embedding_lengths_90": len(rows),
+        "complete_raw_and_validity_lengths_90": len(rows), "complete_embedding_length_86": len(rows),
         "finite_features_and_unit_embedding_rows": len(rows), "index_state": state["value"],
         "scaler_updated_at_utc": scaler["updated_at"].astimezone(timezone.utc).isoformat(timespec="seconds"),
         "scaler_mean_dimensions": len(scaler["mean"]), "scaler_scale_dimensions": len(scaler["scale"]),
@@ -178,7 +179,8 @@ def verify_external_query(query, dataset, rows, scaler, counts, names, files_by_
     raw, duration = extract_features(path)
     assert math.isclose(duration, result["query_duration_s"], abs_tol=1e-8)
     mean, scale = np.asarray(scaler["mean"]), np.asarray(scaler["scale"])
-    embedding = normalize_query(raw, mean, scale)
+    active = slice(FEATURE_DIMENSIONS)
+    embedding = normalize_query(raw[active], mean[active], scale[active])
     matrix = np.asarray([row["embedding"] for row in rows], dtype=np.float64)
     scores = matrix @ embedding
     order = np.argsort(-scores, kind="stable")[:5]
@@ -201,7 +203,7 @@ def verify_external_query(query, dataset, rows, scaler, counts, names, files_by_
     winner = rows[order[0]]
     top = matrix[order[0]]
     products = embedding * top
-    contributions = [float(products[start:end].sum()) for start, end in zip(BLOCKS, BLOCKS[1:])]
+    contributions = [float(products[start:end].sum()) for _, start, end in FEATURE_BLOCKS]
     assert math.isclose(sum(contributions), scores[order[0]], abs_tol=1e-12)
     z = np.divide(np.where(np.isfinite(raw), raw, mean) - mean, scale,
                   out=np.zeros_like(raw), where=scale >= 1e-8)
@@ -230,10 +232,11 @@ def verify_external_query(query, dataset, rows, scaler, counts, names, files_by_
     }
 
 
-def evaluate_internal(rows, rows_by_pcm):
+def evaluate_internal(rows, rows_by_pcm, *, ranking_dimensions=FEATURE_DIMENSIONS):
     labels = np.array([row["instrument"] for row in rows])
     ids = np.array([row["file_id"] for row in rows])
     measured = np.where([row["feature_valid"] for row in rows], [row["features_raw"] for row in rows], np.nan)
+    measured = measured[:, :ranking_dimensions]
     same_pcm = {fid: group for group in rows_by_pcm.values() for fid in group}
     per_query = []
     for i, fid in enumerate(ids):
@@ -325,9 +328,11 @@ def main():
     verification, names, files_by_hash, rows_by_pcm = verify_catalogue(dataset, *before)
     counts = verification["instrument_counts"]
     assert health["instrument_counts"] == counts
-    assert health["feature_version"] == FEATURE_VERSION and health["feature_dimensions"] == 90
+    assert health["feature_version"] == FEATURE_VERSION and health["feature_dimensions"] == FEATURE_DIMENSIONS
+    assert health["raw_feature_dimensions"] == RAW_DIMENSIONS
     assert health["sample_rate"] == SR
-    print("PASS PostgreSQL and metadata: 524 rows, 7 instruments, 90 dimensions", flush=True)
+    print(f"PASS PostgreSQL and metadata: 524 rows, 7 instruments, {RAW_DIMENSIONS} raw features, "
+          f"{FEATURE_DIMENSIONS} ranking dimensions", flush=True)
     queries = []
     for query in QUERIES:
         case = verify_external_query(query, dataset, rows, scaler, counts, names, files_by_hash, rows_by_pcm)

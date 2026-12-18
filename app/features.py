@@ -17,7 +17,10 @@ FRAME = round(0.025 * SR)
 N_FFT = 1024
 HOP = round(0.010 * SR)
 N_MFCC = 13
-FEATURE_VERSION = "report-90-v3"
+FEATURE_VERSION = "report-86-v4"
+RAW_DIMENSIONS = 90
+FEATURE_DIMENSIONS = 86
+PREPROCESSING = "all"
 EPS = 1e-12
 # Phạm vi [start, end) dùng chung để chuẩn hoá và giải thích điểm cosine.
 FEATURE_BLOCKS = (
@@ -26,6 +29,9 @@ FEATURE_BLOCKS = (
     ("Chroma", 52, 76),
     ("Centroid / Rolloff / Flux", 76, 82),
     ("ZCR / Flatness", 82, 86),
+)
+RAW_FEATURE_BLOCKS = (
+    *FEATURE_BLOCKS,
     ("Bao năng lượng / Onset", 86, 90),
 )
 
@@ -79,27 +85,42 @@ def _summary(values: np.ndarray) -> list[float]:
     return [float(np.mean(finite)), float(np.std(finite))] if finite.size else [np.nan, np.nan]
 
 
-def extract_features(path: str | Path) -> tuple[np.ndarray, float]:
-    """Return 90 measured features + duration; NaN marks an unmeasurable value.
-
-    Missing dimensions are imputed using reference means BEFORE persistence or
-    matching, and their validity is stored separately. Final vectors are finite.
-    """
+def load_audio(path: str | Path) -> np.ndarray:
     with warnings.catch_warnings():
         warnings.simplefilter("ignore")
         try:
             with Path(path).open("rb") as stream:
-                y, sr = librosa.load(stream, sr=SR, mono=True, dtype=np.float64)
+                y, _ = librosa.load(stream, sr=SR, mono=True, dtype=np.float64)
         except SoundFileRuntimeError:
             # RawAudioFile có thể giữ file hỏng mở trên Windows khi gặp EOFError.
             decoders = [decoder for decoder in available_backends() if decoder is not RawAudioFile]
             reader = audio_open(str(path), backends=decoders)
-            y, sr = librosa.load(reader, sr=SR, mono=True, dtype=np.float64)
+            y, _ = librosa.load(reader, sr=SR, mono=True, dtype=np.float64)
     if y.size < FRAME or not np.all(np.isfinite(y)):
         raise ValueError("Tệp không chứa đủ âm thanh hợp lệ để phân tích.")
-    duration = float(len(y) / sr)
     if np.max(np.abs(y)) < 1e-7:
         raise ValueError("Tệp âm thanh bị im lặng.")
+    return y
+
+
+def extract_features(path: str | Path, *, preprocessing: str | None = PREPROCESSING) -> tuple[np.ndarray, float]:
+    """Return all 90 measured features and the original decoded duration."""
+    y = load_audio(path)
+    return measure_features(y, preprocessing), float(len(y) / SR)
+
+
+def measure_features(y: np.ndarray, preprocessing: str | None = PREPROCESSING) -> np.ndarray:
+    """Measure a decoded, non-silent mono signal; NaN marks a missing measurement."""
+    if preprocessing in ("trim_35db", "all"):
+        trimmed, _ = librosa.effects.trim(y, top_db=35, frame_length=1024, hop_length=HOP)
+        if len(trimmed) >= FRAME:
+            y = trimmed
+    if preprocessing in ("cap_3s", "all"):
+        y = y[:3 * SR]
+    if preprocessing in ("peak_095", "all"):
+        peak = np.max(np.abs(y))
+        if peak > 0:
+            y = y * (0.95 / peak)
 
     # Lượng tử PCM16 trước khi chuyển lại về float để tính các đặc trưng.
     y = np.clip(np.rint(y * 32768), -32768, 32767).astype(np.int16).astype(np.float64) / 32768
@@ -114,7 +135,7 @@ def extract_features(path: str | Path) -> tuple[np.ndarray, float]:
     rising = rms[:int(np.argmax(rms)) + 1]
     t10 = int(np.flatnonzero(rising >= 0.1)[0])
     t90 = int(np.flatnonzero(rising >= 0.9)[0])
-    attack_time = float((t90 - t10) * envelope_hop / sr)
+    attack_time = float((t90 - t10) * envelope_hop / SR)
     # Giữ dấu NaN cho độ dốc chưa đo được khi hai ngưỡng nằm trong cùng một khung.
     attack_slope = 0.8 / attack_time if attack_time > 0 else np.nan
     tail_ratio = float(np.sum(y[int(len(y) * 0.9):].astype(float) ** 2)
@@ -122,7 +143,7 @@ def extract_features(path: str | Path) -> tuple[np.ndarray, float]:
     envelope = np.pad(values["onset"], (1, 0))
     # Giữ cùng ngưỡng đỉnh onset cho tất cả các tệp để các vector có thể so sánh.
     peaks, _ = find_peaks(envelope, height=max(float(np.max(envelope)) * 0.12, 1e-8),
-                          distance=max(1, int(0.06 * sr / HOP)))
+                          distance=max(1, int(0.06 * SR / HOP)))
     onset_count = float(len(peaks))
 
     parts = [np.mean(mfcc, axis=1), np.std(mfcc, axis=1),
@@ -133,9 +154,9 @@ def extract_features(path: str | Path) -> tuple[np.ndarray, float]:
              _summary(values["flatness"]),
              [attack_time, attack_slope, tail_ratio, onset_count]]
     vector = np.concatenate([np.asarray(part, dtype=np.float64).ravel() for part in parts])
-    if vector.shape != (90,) or np.any(np.isinf(vector)):
+    if vector.shape != (RAW_DIMENSIONS,) or np.any(np.isinf(vector)):
         raise ValueError("Không thể tạo vector đặc trưng 90 chiều hữu hạn.")
-    return vector, duration
+    return vector
 
 
 def impute_features(features: np.ndarray, mean: np.ndarray) -> np.ndarray:
@@ -156,7 +177,7 @@ def normalize_reference(features: np.ndarray) -> tuple[np.ndarray, np.ndarray, n
     z = (features - mean) / np.where(constant, 1.0, scale)
     z[:, constant] = 0.0
     # Chia căn bậc hai của số chiều để cân bằng các khối trước chuẩn L2.
-    for _, start, end in FEATURE_BLOCKS:
+    for _, start, end in RAW_FEATURE_BLOCKS:
         z[:, start:end] /= np.sqrt(end - start)
     norms = np.linalg.norm(z, axis=1, keepdims=True)
     z /= np.maximum(norms, 1e-12)
@@ -166,7 +187,12 @@ def normalize_reference(features: np.ndarray) -> tuple[np.ndarray, np.ndarray, n
 def normalize_query(features: np.ndarray, mean: np.ndarray, scale: np.ndarray) -> np.ndarray:
     z = (impute_features(features, mean) - mean) / np.where(scale < 1e-8, 1.0, scale)
     z[scale < 1e-8] = 0.0
-    for _, start, end in FEATURE_BLOCKS:
+    for _, start, end in RAW_FEATURE_BLOCKS:
         z[start:end] /= np.sqrt(end - start)
     norm = np.linalg.norm(z)
     return z / max(norm, 1e-12)
+
+
+def ranking_embedding(embedding: np.ndarray) -> np.ndarray:
+    active = embedding[..., :FEATURE_DIMENSIONS]
+    return active / np.maximum(np.linalg.norm(active, axis=-1, keepdims=True), EPS)

@@ -17,18 +17,23 @@ from tempfile import TemporaryDirectory
 # Tránh mỗi tác vụ trích rút song song tự khởi tạo nhiều luồng BLAS.
 os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
 
-import librosa
 import numpy as np
-import soundfile
 
 from app.db import connect
-from app.features import FEATURE_VERSION, FRAME, HOP, SR, extract_features, normalize_query, normalize_reference
+from app.features import (FEATURE_DIMENSIONS, FEATURE_VERSION, RAW_DIMENSIONS, load_audio,
+                          measure_features, normalize_query, normalize_reference, ranking_embedding)
 from tests.check_live import ROOT, file_sha256
 
-MODELS = ("production", "mfcc", "mfcc_chroma", "trim_35db", "cap_3s", "peak_095", "all")
-PREPROCESSING = MODELS[3:]
+PREPROCESSING = ("trim_35db", "cap_3s", "peak_095", "all")
+MODELS = ("production", "mfcc", "mfcc_chroma", *PREPROCESSING, "original_86", "all_86")
 MFCC = np.arange(26)
 MFCC_CHROMA = np.r_[MFCC, 52:76]
+SUBSPACES = {"mfcc": MFCC, "mfcc_chroma": MFCC_CHROMA,
+             "original_86": slice(FEATURE_DIMENSIONS), "all_86": slice(FEATURE_DIMENSIONS)}
+SIGNAL_MODES = {model: model for model in PREPROCESSING} | {
+    "production": "production", "mfcc": "production", "mfcc_chroma": "production",
+    "original_86": "production", "all_86": "all",
+}
 FIELDS = ("instrument", "pitch_midi", "excitation_method")
 NOTE_OFFSETS = {"C": 0, "D": 2, "E": 4, "F": 5, "G": 7, "A": 9, "B": 11}
 
@@ -72,38 +77,16 @@ def read_manifest(path):
     return records
 
 
-def preprocess(signal, name):
-    if name in ("trim_35db", "all"):
-        trimmed, _ = librosa.effects.trim(signal, top_db=35, frame_length=1024, hop_length=HOP)
-        # Giữ mẫu hợp lệ khi khoảng còn lại ngắn hơn một khung đặc trưng.
-        if len(trimmed) >= FRAME:
-            signal = trimmed
-    if name in ("cap_3s", "all"):
-        signal = signal[:3 * SR]
-    if name in ("peak_095", "all"):
-        signal = signal * (0.95 / np.max(np.abs(signal)))
-    return signal
+def extract_variants(paths, modes=("production", *PREPROCESSING)):
+    def measure(path):
+        signal = load_audio(path)
+        pcm = np.clip(np.rint(signal * 32768), -32768, 32767).astype("<i2")
+        hashes = {"sha256": file_sha256(path), "canonical_pcm16_sha256": hashlib.sha256(pcm.tobytes()).hexdigest()}
+        vectors = {mode: measure_features(signal, None if mode == "production" else mode) for mode in modes}
+        return vectors, hashes
 
-
-def extract_variants(paths, measure_original=False):
-    with TemporaryDirectory(prefix="yc4-audio-") as temp:
-        folder = Path(temp)
-
-        def measure(item):
-            i, path = item
-            signal, _ = librosa.load(path, sr=SR, mono=True, dtype=np.float64)
-            pcm = np.clip(np.rint(signal * 32768), -32768, 32767).astype("<i2")
-            hashes = {"sha256": file_sha256(path), "canonical_pcm16_sha256": hashlib.sha256(pcm.tobytes()).hexdigest()}
-            vectors = {"production": extract_features(path)[0]} if measure_original else {}
-            wav = folder / f"{i}.wav"
-            for variant in PREPROCESSING:
-                # WAV double giữ tín hiệu float64; khâu PCM16 và DSP do hàm của web thực hiện.
-                soundfile.write(wav, preprocess(signal, variant), SR, subtype="DOUBLE")
-                vectors[variant] = extract_features(wav)[0]
-            return vectors, hashes
-
-        with ThreadPoolExecutor(max_workers=4) as executor:
-            return list(executor.map(measure, enumerate(paths)))
+    with ThreadPoolExecutor(max_workers=4) as executor:
+        return list(executor.map(measure, paths))
 
 
 def read_catalogue():
@@ -152,24 +135,23 @@ def confusion_matrix(retrievals, query_labels, reference_labels):
     }
 
 
-def evaluate_split(records, measurements, rows, scaler, embedded, fitted):
-    mean, scale = np.asarray(scaler["mean"]), np.asarray(scaler["scale"])
+def evaluate_split(records, measurements, rows, fitted, models=MODELS):
     options = {field: {row[field] for row in rows if row[field] is not None} for field in FIELDS}
     actual_labels = sorted({row["instrument"] for row in records if row["instrument"] is not None})
     reference_labels = sorted(options["instrument"])
-    results = {name: [] for name in MODELS}
-    for row, (vectors, _) in zip(records, measurements, strict=True):
-        query = normalize_query(vectors["production"], mean, scale)
-        scores = {
-            "production": embedded @ query,
-            "mfcc": fitted["mfcc"] @ unit(query[MFCC]),
-            "mfcc_chroma": fitted["mfcc_chroma"] @ unit(query[MFCC_CHROMA]),
-        }
-        for name in PREPROCESSING:
-            center, variation, matrix = fitted[name]
-            scores[name] = matrix @ normalize_query(vectors[name], center, variation)
-        for name in MODELS:
-            results[name].append((row, top5(scores[name], rows)))
+    results = {}
+    for name in models:
+        mode = SIGNAL_MODES[name]
+        mean, scale, matrix = fitted[mode]
+        subset = SUBSPACES.get(name)
+        if subset is not None:
+            matrix = unit(matrix[:, subset])
+        results[name] = []
+        for row, (vectors, _) in zip(records, measurements, strict=True):
+            query = normalize_query(vectors[mode], mean, scale)
+            if subset is not None:
+                query = unit(query[subset])
+            results[name].append((row, top5(matrix @ query, rows)))
     return {
         name: {
             **{field: rank_metrics(pairs, field, options[field]) for field in FIELDS},
@@ -180,7 +162,7 @@ def evaluate_split(records, measurements, rows, scaler, embedded, fitted):
     }
 
 
-def leave_one_pitch_out(rows, raw):
+def leave_one_pitch_out(rows, raw, *, ranking_dimensions=FEATURE_DIMENSIONS):
     pitches = np.array([row["pitch_midi"] if row["pitch_midi"] is not None else -100 for row in rows])
     results = []
     for pitch in sorted(set(pitches) - {-100}):
@@ -188,9 +170,14 @@ def leave_one_pitch_out(rows, raw):
         is_reference = (pitches != pitch) & (pitches != -100)
         reference = [row for row, keep in zip(rows, is_reference) if keep]
         mean, scale, matrix = normalize_reference(raw[is_reference])
+        if ranking_dimensions == FEATURE_DIMENSIONS:
+            matrix = ranking_embedding(matrix)
         known = {row["instrument"] for row in reference}
         for i in np.flatnonzero(pitches == pitch):
-            scores = matrix @ normalize_query(raw[i], mean, scale)
+            query = normalize_query(raw[i], mean, scale)
+            if ranking_dimensions == FEATURE_DIMENSIONS:
+                query = ranking_embedding(query)
+            scores = matrix @ query
             nearest = top5(scores, reference)
             assert all(row["pitch_midi"] != pitch for row in nearest)
             results.append({"file_id": rows[i]["file_id"], "pitch_midi": int(pitch), "instrument": rows[i]["instrument"],
@@ -229,29 +216,29 @@ def main():
     pitch_holdout = leave_one_pitch_out(rows, raw)
     print("Pitch holdout", pitch_holdout["instrument"], flush=True)
 
-    embedded = np.asarray([row["embedding"] for row in rows])
-    fitted = {"mfcc": unit(embedded[:, MFCC]), "mfcc_chroma": unit(embedded[:, MFCC_CHROMA])}
-    print("Đang trích lại 524 tệp theo bốn cách tiền xử lý...", flush=True)
+    print("Đang trích lại 524 tệp tham chiếu, gồm tín hiệu gốc và bốn cách tiền xử lý...", flush=True)
     reference = extract_variants([dataset / row["relative_path"] for row in rows])
     ref_evidence = distinct_evidence(rows, reference)
     reference_hashes = {name: {h[name] for _, h in reference} for name in ("sha256", "canonical_pcm16_sha256")}
-    for name in PREPROCESSING:
-        fitted[name] = normalize_reference(np.stack([vectors[name] for vectors, _ in reference]))
+    fitted = {name: normalize_reference(np.stack([vectors[name] for vectors, _ in reference]))
+              for name in ("production", *PREPROCESSING)}
 
     split_metrics = {}
     seen_hashes = {"sha256": set(), "canonical_pcm16_sha256": set()}
     manifest_results = []
     for split in ("validation", "test"):
         records = [row for row in manifest if row["split"] == split]
-        # Test được mở và đánh giá sau khi đã chốt cấu hình theo validation.
-        measured = extract_variants([args.manifest.parent / row["filename"] for row in records], measure_original=True)
+        candidates = MODELS if split == "validation" else (chosen,)
+        modes = tuple(dict.fromkeys(SIGNAL_MODES[name] for name in candidates))
+        # Kết quả test đã từng được xem trong lần phân tích trước. Lần chạy này chỉ chấm cấu hình đã chốt.
+        measured = extract_variants([args.manifest.parent / row["filename"] for row in records], modes)
         for row, (_, hashes) in zip(records, measured, strict=True):
             for key, value in hashes.items():
                 if value in reference_hashes[key] or value in seen_hashes[key]:
                     raise ValueError(f"Tệp ngoài bị trùng nội dung: {row['filename']} ({key})")
                 seen_hashes[key].add(value)
             manifest_results.append({**row, **hashes})
-        split_metrics[split] = evaluate_split(records, measured, rows, scaler, embedded, fitted)
+        split_metrics[split] = evaluate_split(records, measured, rows, fitted, candidates)
         counts = {name: (v["instrument"]["top1_hits"], v["instrument"]["top5_hits"])
                   for name, v in split_metrics[split].items()}
         print(split, counts, flush=True)
@@ -265,21 +252,26 @@ def main():
     evidence = {
         "generated_at_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "feature_version": FEATURE_VERSION, "manifest_sha256": manifest_sha256,
+        "raw_feature_dimensions": RAW_DIMENSIONS, "ranking_dimensions": FEATURE_DIMENSIONS,
         "catalogue": {**ref_evidence, "metadata_sha256": file_sha256(dataset / "metadata.csv"),
                       "index_scaler_updated_at": scaler["updated_at"].isoformat()},
         "protocol": {
             "comparison_order": MODELS,
             "selection": "Instrument Top-1, then instrument P@5 on validation, then first in fixed comparison order.",
+            "test_status": "The source-group test split was inspected in previous analysis. This rerun measures only the "
+                           "configuration selected on validation. Its test figures are a retrospective check on an exposed set.",
             "known_label_metric": "Each field has its own denominator. It requires a known query label present in the catalogue.",
             "pitch_metric": "Exact MIDI pitch including octave. Enharmonic spellings for the same MIDI number count as equal.",
             "confusion_matrix": "Test and validation count all annotated instruments including any absent from catalogue.",
-            "baseline_subspaces": {"mfcc": "1–26", "mfcc_chroma": "1–26 and 53–76"},
+            "baseline_subspaces": {"mfcc": "1–26", "mfcc_chroma": "1–26 and 53–76", "original_86": "1–86", "all_86": "1–86"},
+            "production": "Historical report-90-v3 signal and all 90 coordinates.",
             "trim": "librosa.effects.trim, 35 dB below peak frame RMS, 1024-sample frames, 220-sample hop",
             "cap": "first 3 seconds",
             "peak": "peak magnitude 0.95",
             "all": "trim, then cap, then normalize peak",
             "preprocessing_fit": "Apply the same transform to queries and every reference. Scalers use reference vectors only.",
-            "pitch_holdout": "Exclude every reference with the query MIDI pitch. Fit scaler and rank on the remaining labeled files.",
+            "pitch_holdout": "Use report-86-v4 in the catalogue. Exclude every reference with the query MIDI pitch. "
+                             "Refit scaler and rank on the remaining labeled files.",
         },
         "external_manifest": manifest_results,
         "selected_model": chosen, "external": split_metrics, "leave_one_pitch_out": pitch_holdout,

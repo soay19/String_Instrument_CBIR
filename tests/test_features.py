@@ -3,6 +3,7 @@ import unittest
 from pathlib import Path
 
 import numpy as np
+import librosa
 from audioread import NoBackendError
 from scipy.io.wavfile import write
 
@@ -11,6 +12,23 @@ from app.features import (SR, FRAME, HOP, N_FFT, extract_features, normalize_que
 
 
 class FeatureTests(unittest.TestCase):
+    def test_default_extraction_applies_three_stages_and_keeps_raw_features(self):
+        tone = 0.3 * np.sin(2 * np.pi * 440 * np.arange(4 * SR) / SR)
+        signal = np.r_[np.zeros(SR), tone, np.zeros(SR)]
+        trimmed, _ = librosa.effects.trim(signal, top_db=35, frame_length=1024, hop_length=HOP)
+        processed = trimmed[:3 * SR]
+        processed = processed * (0.95 / np.max(np.abs(processed)))
+        with tempfile.TemporaryDirectory() as directory:
+            original = Path(directory) / "original.wav"
+            preprocessed = Path(directory) / "preprocessed.wav"
+            write(original, SR, signal)
+            write(preprocessed, SR, processed)
+            measured, duration = extract_features(original)
+            expected, _ = extract_features(preprocessed, preprocessing=None)
+        self.assertEqual(duration, 6.0)
+        self.assertEqual(measured.shape, (90,))
+        np.testing.assert_allclose(measured, expected)
+
     def test_real_dataset_and_self_retrieval(self):
         samples = [next(folder.glob("*.mp3")) for folder in sorted(Path("dataset").iterdir()) if folder.is_dir()]
         raw = np.stack([extract_features(path)[0] for path in samples])

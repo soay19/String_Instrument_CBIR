@@ -5,14 +5,15 @@ SELECT count(*) AS files,
        count(DISTINCT instrument) AS instruments,
        count(*) FILTER (WHERE cardinality(features_raw) = 90
                          AND cardinality(feature_valid) = 90
-                         AND cardinality(embedding) = 90) AS complete_90d
+                         AND cardinality(embedding) = 86
+                         AND feature_version = 'report-86-v4') AS complete_v4
 FROM public.audio_files;
 
 SELECT feature_version, sample_count,
        cardinality(mean) AS mean_dims,
        cardinality(scale) AS scale_dims
 FROM public.feature_scaler
-ORDER BY feature_version;
+WHERE feature_version = 'report-86-v4';
 
 -- Mảng PostgreSQL đánh số từ 1. Chiều 79 là Spectral Rolloff trung bình (Hz).
 SELECT file_id, instrument,

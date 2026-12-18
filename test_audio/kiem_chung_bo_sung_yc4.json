@@ -1,0 +1,198 @@
+{
+  "catalogue_metadata_sha256": "69f02316e266152145ddffceada8d77280f8058067d584abdf5b33dcf8515200",
+  "external_manifest_sha256": "61766984f7dda2e406086326880e85a22322c27c1d46cfead69923a5183dfaa5",
+  "protocol": {
+    "test": "Đối chứng hồi cứu trên cùng 24 bản test đã được xem. Không dùng số liệu này để chọn lại cấu hình.",
+    "scores": "Trích lại từ tệp qua app/features.py và tests/evaluate_yc4.py. Dùng cùng chế độ tín hiệu ở cả kho và truy vấn. Scaler khớp từ kho.",
+    "duration": "librosa.effects.trim(top_db=35, frame_length=1024, hop_length=220); giữ đầu vào nếu còn dưới 551 mẫu. Cắt giới hạn chỉ khi số mẫu sau cắt lặng lớn hơn 3 × 22050.",
+    "examples": "Cho từng chế độ None, trim_35db, cap_3s, peak_095, all vào measure_features và đọc chiều 79. Kiểm tra tổng ΔMFCC từ hai cặp khung ở biên bằng spectrum_features.",
+    "baseline": "Hoán vị đều 524 tệp theo từng truy vấn. Tỷ lệ nhãn trùng kỳ vọng ở mỗi vị trí bằng tỷ lệ nhãn trong kho, rồi lấy trung bình theo 24 nhãn truy vấn.",
+    "outside": "Đếm Plucked trong từng Top 5 của test_audio/external/outside_catalogue_results.json. Thứ tự là Harp A2, Harp A4, Đàn tranh nhãn nguồn C#2 và C#4.",
+    "internal": "Trong mỗi lượt giữ nốt MIDI, loại tất cả bản cùng nốt. Cả hai cấu hình theo độ chính xác PostgreSQL REAL[] trước khi tính lại scaler."
+  },
+  "duration": {
+    "catalogue_size": 524,
+    "metadata_duration_over_3_seconds": 209,
+    "decoded_duration_over_3_seconds": 211,
+    "capped_after_trimming": 85,
+    "long_or_very_long_nominal_count": 230,
+    "long_or_very_long_metadata_average_seconds": 3.918304347826087,
+    "long_or_very_long_capped_after_trimming": 71
+  },
+  "sample_rolloff_hz": {
+    "GT_001": {
+      "original": 2835.510513630319,
+      "trim_only": 269.6471256996269,
+      "cap_only": 810.6998915656354,
+      "peak_only": 2881.2342087765956,
+      "three_steps": 274.02621368102007,
+      "original_frames": 472,
+      "max_absolute_mfcc_delta_mean": 0.012695685370324375
+    },
+    "VN_001": {
+      "original": 729.052734375,
+      "trim_only": 810.597358315678,
+      "cap_only": 729.052734375,
+      "peak_only": 717.9329427083334,
+      "three_steps": 810.597358315678,
+      "original_frames": 145,
+      "max_absolute_mfcc_delta_mean": 0.0
+    }
+  },
+  "test": {
+    "production": {
+      "instrument": {
+        "top1_hits": 8,
+        "top1_total": 24,
+        "top5_hits": 45,
+        "top5_total": 120
+      },
+      "pitch_midi": {
+        "top1_hits": 3,
+        "top1_total": 24,
+        "top5_hits": 13,
+        "top5_total": 120
+      },
+      "excitation_method": {
+        "top1_hits": 13,
+        "top1_total": 24,
+        "top5_hits": 64,
+        "top5_total": 120
+      }
+    },
+    "trim_35db": {
+      "instrument": {
+        "top1_hits": 15,
+        "top1_total": 24,
+        "top5_hits": 76,
+        "top5_total": 120
+      },
+      "pitch_midi": {
+        "top1_hits": 4,
+        "top1_total": 24,
+        "top5_hits": 14,
+        "top5_total": 120
+      },
+      "excitation_method": {
+        "top1_hits": 17,
+        "top1_total": 24,
+        "top5_hits": 81,
+        "top5_total": 120
+      }
+    },
+    "all": {
+      "instrument": {
+        "top1_hits": 17,
+        "top1_total": 24,
+        "top5_hits": 79,
+        "top5_total": 120
+      },
+      "pitch_midi": {
+        "top1_hits": 6,
+        "top1_total": 24,
+        "top5_hits": 16,
+        "top5_total": 120
+      },
+      "excitation_method": {
+        "top1_hits": 19,
+        "top1_total": 24,
+        "top5_hits": 97,
+        "top5_total": 120
+      }
+    },
+    "all_86": {
+      "instrument": {
+        "top1_hits": 19,
+        "top1_total": 24,
+        "top5_hits": 87,
+        "top5_total": 120
+      },
+      "pitch_midi": {
+        "top1_hits": 4,
+        "top1_total": 24,
+        "top5_hits": 16,
+        "top5_total": 120
+      },
+      "excitation_method": {
+        "top1_hits": 15,
+        "top1_total": 24,
+        "top5_hits": 70,
+        "top5_total": 120
+      }
+    }
+  },
+  "excitation_baselines": {
+    "catalogue_labels": {
+      "Bowed": 295,
+      "Plucked": 229
+    },
+    "test_labels": {
+      "Plucked": 15,
+      "Bowed": 9
+    },
+    "most_common_test_label": {
+      "label": "Plucked",
+      "top1_hits": 15,
+      "total": 24
+    },
+    "uniform_file_expected_match_fraction": 0.4842557251908397
+  },
+  "outside": {
+    "by_query": [
+      4,
+      3,
+      2,
+      2
+    ],
+    "hits": 11,
+    "positions": 20,
+    "uniform_file_expected_plucked_fraction": 0.43702290076335876
+  },
+  "internal_pitch_holdout": {
+    "report-90-v3": {
+      "Viola": {
+        "queries": 75,
+        "top1_predicted_labels": {
+          "Viola": 62,
+          "Cello": 4,
+          "Violin": 9
+        },
+        "top5_label_hits": 272
+      },
+      "Banjo": {
+        "queries": 74,
+        "top1_predicted_labels": {
+          "Banjo": 69,
+          "Mandolin": 4,
+          "Guitar": 1
+        },
+        "top5_label_hits": 317
+      }
+    },
+    "report-86-v4": {
+      "Viola": {
+        "queries": 75,
+        "top1_predicted_labels": {
+          "Viola": 49,
+          "Banjo": 1,
+          "Guitar": 6,
+          "Cello": 6,
+          "Double Bass": 1,
+          "Violin": 10,
+          "Mandolin": 2
+        },
+        "top5_label_hits": 206
+      },
+      "Banjo": {
+        "queries": 74,
+        "top1_predicted_labels": {
+          "Banjo": 66,
+          "Guitar": 5,
+          "Mandolin": 2,
+          "Violin": 1
+        },
+        "top5_label_hits": 276
+      }
+    }
+  }
+}

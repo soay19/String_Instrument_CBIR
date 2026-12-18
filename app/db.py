@@ -46,7 +46,7 @@ def ensure_indexed(dataset: Path):
 
 
 def search(raw: np.ndarray, limit: int = 5):
-    from app.features import FEATURE_BLOCKS, FEATURE_VERSION, normalize_query
+    from app.features import FEATURE_BLOCKS, FEATURE_VERSION, normalize_query, ranking_embedding
 
     with connect() as conn:
         # Scaler và vector phải đến từ cùng một ảnh chụp CSDL, kể cả khi chỉ mục đang cập nhật.
@@ -62,7 +62,7 @@ def search(raw: np.ndarray, limit: int = 5):
         ).fetchall()
     if not scaler or not rows:
         raise RuntimeError("CSDL chưa có chỉ mục đặc trưng hiện hành. Hãy chạy indexer.")
-    query = normalize_query(raw, np.asarray(scaler["mean"]), np.asarray(scaler["scale"]))
+    query = ranking_embedding(normalize_query(raw, np.asarray(scaler["mean"]), np.asarray(scaler["scale"])))
     matrix = np.asarray([row["embedding"] for row in rows], dtype=np.float64)
     # Sau chuẩn L2, tích vô hướng của hai vector là điểm cosine dùng để xếp hạng.
     similarities = matrix @ query
@@ -99,6 +99,7 @@ def stats():
         SELECT count(*) AS indexed, count(DISTINCT instrument) AS instruments,
           min(feature_version) AS feature_version,
           min(array_length(embedding, 1)) AS feature_dimensions,
+          min(array_length(features_raw, 1)) AS raw_feature_dimensions,
           min(sample_rate) AS sample_rate,
           (SELECT COALESCE(jsonb_object_agg(instrument, sample_count), '{}') FROM by_instrument)
             AS instrument_counts

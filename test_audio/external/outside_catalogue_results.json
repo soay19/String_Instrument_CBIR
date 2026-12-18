@@ -1,0 +1,480 @@
+{
+  "generated_at_utc": "2026-11-25T04:13:40+00:00",
+  "feature_version": "report-86-v4",
+  "catalogue_files": 524,
+  "top5_hit_rule": "excitation_method == 'Plucked'",
+  "queries": [
+    {
+      "path": "../KSHarp_A2_mf1.wav",
+      "instrument": "Harp",
+      "pitch_in_source_name": "A2",
+      "excitation_method": "Plucked",
+      "source": "Versilian Studios LLC VCSL",
+      "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Chordophones/Composite%20Chordophones/Concert%20Harp/KSHarp_A2_mf1.wav",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sha256": "1df9f4d138ca3931fcb458bcdf01304cadf2e5f4eef67bbc17b0e42c0e60fce6",
+      "canonical_pcm16_sha256": "224f70fbbcb206640795c28b9e3a5f7fb1926e4f88debcdf506a5cae03ea4091",
+      "duration_seconds": 11.38108843537415,
+      "reference_recordings_of_query_instrument": 0,
+      "results": [
+        {
+          "file_id": "GT_001",
+          "relative_path": "05_Guitar/gui_001.mp3",
+          "new_name": "gui_001.mp3",
+          "original_name": "guitar_E2_very-long_forte_normal.mp3",
+          "instrument": "Guitar",
+          "family": "Strings",
+          "excitation_method": "Plucked",
+          "pitch": "E2",
+          "dynamics": "forte",
+          "technique": "normal",
+          "duration_s": 4.73,
+          "view_url": "https://drive.google.com/file/d/1fflHMTpc4LVYcDmA1gRnKzqrbAAHpbsB/view?usp=drivesdk",
+          "similarity": 0.8645634717730579,
+          "rank": 1
+        },
+        {
+          "file_id": "GT_011",
+          "relative_path": "05_Guitar/gui_011.mp3",
+          "new_name": "gui_011.mp3",
+          "original_name": "guitar_A2_very-long_forte_normal.mp3",
+          "instrument": "Guitar",
+          "family": "Strings",
+          "excitation_method": "Plucked",
+          "pitch": "A2",
+          "dynamics": "forte",
+          "technique": "normal",
+          "duration_s": 7.21,
+          "view_url": "https://drive.google.com/file/d/10EdGYtRGiYP-5t08sLrMYa51LSAH0bKA/view?usp=drivesdk",
+          "similarity": 0.8202367532903878,
+          "rank": 2
+        },
+        {
+          "file_id": "DB_062",
+          "relative_path": "04_DoubleBass/cba_062.mp3",
+          "new_name": "cba_062.mp3",
+          "original_name": "double-bass_Gs1_15_mezzo-piano_arco-normal.mp3",
+          "instrument": "Double Bass",
+          "family": "Strings",
+          "excitation_method": "Bowed",
+          "pitch": "G#1",
+          "dynamics": "mezzo-piano",
+          "technique": "arco-normal",
+          "duration_s": 1.96,
+          "view_url": "https://drive.google.com/file/d/1ung_xM8RLepPgFNLYGzIUaA0r54gXyAS/view?usp=drivesdk",
+          "similarity": 0.8106270417439397,
+          "rank": 3
+        },
+        {
+          "file_id": "GT_015",
+          "relative_path": "05_Guitar/gui_015.mp3",
+          "new_name": "gui_015.mp3",
+          "original_name": "guitar_B2_very-long_forte_normal.mp3",
+          "instrument": "Guitar",
+          "family": "Strings",
+          "excitation_method": "Plucked",
+          "pitch": "B2",
+          "dynamics": "forte",
+          "technique": "normal",
+          "duration_s": 6.3,
+          "view_url": "https://drive.google.com/file/d/1FmcLg7Nfnk9c9aUu4Tpi46Futbob_ya9/view?usp=drivesdk",
+          "similarity": 0.8080679067138312,
+          "rank": 4
+        },
+        {
+          "file_id": "GT_012",
+          "relative_path": "05_Guitar/gui_012.mp3",
+          "new_name": "gui_012.mp3",
+          "original_name": "guitar_A2_very-long_piano_normal.mp3",
+          "instrument": "Guitar",
+          "family": "Strings",
+          "excitation_method": "Plucked",
+          "pitch": "A2",
+          "dynamics": "piano",
+          "technique": "normal",
+          "duration_s": 5.51,
+          "view_url": "https://drive.google.com/file/d/1hhylWyMum7FcfaEOCF0PIvrS0KXIvSlz/view?usp=drivesdk",
+          "similarity": 0.8060568272882964,
+          "rank": 5
+        }
+      ],
+      "plucked_top5_hits": 4,
+      "http_status": 200
+    },
+    {
+      "path": "../KSHarp_A4_mf1.wav",
+      "instrument": "Harp",
+      "pitch_in_source_name": "A4",
+      "excitation_method": "Plucked",
+      "source": "Versilian Studios LLC VCSL",
+      "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Chordophones/Composite%20Chordophones/Concert%20Harp/KSHarp_A4_mf1.wav",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sha256": "3665f3975cad4a33f46784aa4f896f4b4319ba2b7831e892d975bc38c9f09f23",
+      "canonical_pcm16_sha256": "c726b280146652d76d2c7855f9525ef816ceaecb413d93af3f9e5ede103fab8e",
+      "duration_seconds": 12.151791383219955,
+      "reference_recordings_of_query_instrument": 0,
+      "results": [
+        {
+          "file_id": "GT_074",
+          "relative_path": "05_Guitar/gui_074.mp3",
+          "new_name": "gui_074.mp3",
+          "original_name": "guitar_A3_very-long_forte_harmonics.mp3",
+          "instrument": "Guitar",
+          "family": "Strings",
+          "excitation_method": "Plucked",
+          "pitch": "A3",
+          "dynamics": "forte",
+          "technique": "harmonics",
+          "duration_s": 7.18,
+          "view_url": "https://drive.google.com/file/d/1LiZdya-C5unsU9YrJ_14YL9QIRN2H5-G/view?usp=drivesdk",
+          "similarity": 0.6090148792656831,
+          "rank": 1
+        },
+        {
+          "file_id": "VN_002",
+          "relative_path": "01_Violin/vio_002.mp3",
+          "new_name": "vio_002.mp3",
+          "original_name": "violin_A3_1_forte_arco-normal.mp3",
+          "instrument": "Violin",
+          "family": "Strings",
+          "excitation_method": "Bowed",
+          "pitch": "A3",
+          "dynamics": "forte",
+          "technique": "arco-normal",
+          "duration_s": 1.62,
+          "view_url": "https://drive.google.com/file/d/1xgHO5z78kJvxhmfaOXJgQMtdzc5vMUHz/view?usp=drivesdk",
+          "similarity": 0.55353723383359,
+          "rank": 2
+        },
+        {
+          "file_id": "BJ_070",
+          "relative_path": "06_Banjo/bnj_070.mp3",
+          "new_name": "bnj_070.mp3",
+          "original_name": "banjo_Gs3_very-long_forte_normal.mp3",
+          "instrument": "Banjo",
+          "family": "Strings",
+          "excitation_method": "Plucked",
+          "pitch": "G#3",
+          "dynamics": "forte",
+          "technique": "normal",
+          "duration_s": 3.66,
+          "view_url": "https://drive.google.com/file/d/143N5I0CBsDYxfA1DTtOzMkfAuw_KHzn5/view?usp=drivesdk",
+          "similarity": 0.5336966105102885,
+          "rank": 3
+        },
+        {
+          "file_id": "GT_011",
+          "relative_path": "05_Guitar/gui_011.mp3",
+          "new_name": "gui_011.mp3",
+          "original_name": "guitar_A2_very-long_forte_normal.mp3",
+          "instrument": "Guitar",
+          "family": "Strings",
+          "excitation_method": "Plucked",
+          "pitch": "A2",
+          "dynamics": "forte",
+          "technique": "normal",
+          "duration_s": 7.21,
+          "view_url": "https://drive.google.com/file/d/10EdGYtRGiYP-5t08sLrMYa51LSAH0bKA/view?usp=drivesdk",
+          "similarity": 0.4873228142301052,
+          "rank": 4
+        },
+        {
+          "file_id": "VN_004",
+          "relative_path": "01_Violin/vio_004.mp3",
+          "new_name": "vio_004.mp3",
+          "original_name": "violin_A3_1_pianissimo_arco-normal.mp3",
+          "instrument": "Violin",
+          "family": "Strings",
+          "excitation_method": "Bowed",
+          "pitch": "A3",
+          "dynamics": "pianissimo",
+          "technique": "arco-normal",
+          "duration_s": 1.02,
+          "view_url": "https://drive.google.com/file/d/1iGBBbIH7txyCghsBC47dmMCLQIeqXcK1/view?usp=drivesdk",
+          "similarity": 0.4764595212764899,
+          "rank": 5
+        }
+      ],
+      "plucked_top5_hits": 3,
+      "http_status": 200
+    },
+    {
+      "path": "vcsl-dan-tranh-Csharp2-mf-1.wav",
+      "instrument": "Đàn tranh",
+      "pitch_in_source_name": "C#2",
+      "excitation_method": "Plucked",
+      "source": "Versilian Studios LLC VCSL",
+      "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Chordophones/Zithers/Dan%20Tranh/Normal/C%232_mf_1.wav",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sha256": "8a7c5756217b84265eafa274623c988ed5b173b743fb00ae7e6cbe2bc3557a45",
+      "canonical_pcm16_sha256": "d3b54227fcde333890ad17851194f749c9c747ba2d9efc9e4a3f41d516549db6",
+      "duration_seconds": 6.6689795918367345,
+      "reference_recordings_of_query_instrument": 0,
+      "results": [
+        {
+          "file_id": "BJ_028",
+          "relative_path": "06_Banjo/bnj_028.mp3",
+          "new_name": "bnj_028.mp3",
+          "original_name": "banjo_Cs4_very-long_forte_normal.mp3",
+          "instrument": "Banjo",
+          "family": "Strings",
+          "excitation_method": "Plucked",
+          "pitch": "C#4",
+          "dynamics": "forte",
+          "technique": "normal",
+          "duration_s": 3.6,
+          "view_url": "https://drive.google.com/file/d/1Vk04hN-bxV1Q--ZSvHMuGWFe6FaxWske/view?usp=drivesdk",
+          "similarity": 0.6486632505284399,
+          "rank": 1
+        },
+        {
+          "file_id": "VA_001",
+          "relative_path": "02_Viola/vla_001.mp3",
+          "new_name": "vla_001.mp3",
+          "original_name": "viola_C3_1_fortissimo_arco-normal.mp3",
+          "instrument": "Viola",
+          "family": "Strings",
+          "excitation_method": "Bowed",
+          "pitch": "C3",
+          "dynamics": "fortissimo",
+          "technique": "arco-normal",
+          "duration_s": 1.54,
+          "view_url": "https://drive.google.com/file/d/16YtoFPSd9QdpUcII3RQROzWDNY0BDZMb/view?usp=drivesdk",
+          "similarity": 0.6285360620572923,
+          "rank": 2
+        },
+        {
+          "file_id": "VC_075",
+          "relative_path": "03_Cello/cel_075.mp3",
+          "new_name": "cel_075.mp3",
+          "original_name": "cello_C3_1_pianissimo_arco-normal.mp3",
+          "instrument": "Cello",
+          "family": "Strings",
+          "excitation_method": "Bowed",
+          "pitch": "C3",
+          "dynamics": "pianissimo",
+          "technique": "arco-normal",
+          "duration_s": 1.04,
+          "view_url": "https://drive.google.com/file/d/1Q6Tf4R2jMw2TGCbsru7D8Es0AbBgHSb_/view?usp=drivesdk",
+          "similarity": 0.6163580272004,
+          "rank": 3
+        },
+        {
+          "file_id": "VC_074",
+          "relative_path": "03_Cello/cel_074.mp3",
+          "new_name": "cel_074.mp3",
+          "original_name": "cello_C3_1_mezzo-piano_arco-normal.mp3",
+          "instrument": "Cello",
+          "family": "Strings",
+          "excitation_method": "Bowed",
+          "pitch": "C3",
+          "dynamics": "mezzo-piano",
+          "technique": "arco-normal",
+          "duration_s": 1.38,
+          "view_url": "https://drive.google.com/file/d/1jNXeVkim-7mQy0j0TxQidrVZRugcejkb/view?usp=drivesdk",
+          "similarity": 0.6019240081015074,
+          "rank": 4
+        },
+        {
+          "file_id": "GT_007",
+          "relative_path": "05_Guitar/gui_007.mp3",
+          "new_name": "gui_007.mp3",
+          "original_name": "guitar_G2_very-long_forte_normal.mp3",
+          "instrument": "Guitar",
+          "family": "Strings",
+          "excitation_method": "Plucked",
+          "pitch": "G2",
+          "dynamics": "forte",
+          "technique": "normal",
+          "duration_s": 4.83,
+          "view_url": "https://drive.google.com/file/d/1_3jYbJmetYiUWDYYF5TPLu3-d5adDzZz/view?usp=drivesdk",
+          "similarity": 0.5492065462103021,
+          "rank": 5
+        }
+      ],
+      "plucked_top5_hits": 2,
+      "http_status": 200
+    },
+    {
+      "path": "vcsl-dan-tranh-Csharp4-mf-1.wav",
+      "instrument": "Đàn tranh",
+      "pitch_in_source_name": "C#4",
+      "excitation_method": "Plucked",
+      "source": "Versilian Studios LLC VCSL",
+      "source_url": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Chordophones/Zithers/Dan%20Tranh/Normal/C%234_mf_1.wav",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sha256": "1a42d60aa511a50a5593bf9cc9c9754ba02a327091940eaeed9fc0ea19b1a0bc",
+      "canonical_pcm16_sha256": "624864dafab1f1a49d4a4429ae79f9efd9d19e8d9ecdefa59e4dad691d934b7e",
+      "duration_seconds": 5.872698412698413,
+      "reference_recordings_of_query_instrument": 0,
+      "results": [
+        {
+          "file_id": "VN_022",
+          "relative_path": "01_Violin/vio_022.mp3",
+          "new_name": "vio_022.mp3",
+          "original_name": "violin_C4_1_mezzo-forte_arco-normal.mp3",
+          "instrument": "Violin",
+          "family": "Strings",
+          "excitation_method": "Bowed",
+          "pitch": "C4",
+          "dynamics": "mezzo-forte",
+          "technique": "arco-normal",
+          "duration_s": 1.38,
+          "view_url": "https://drive.google.com/file/d/1iVjIKCrqeRLCfjepKiFrOcS1d8RH1IDh/view?usp=drivesdk",
+          "similarity": 0.5746063887485524,
+          "rank": 1
+        },
+        {
+          "file_id": "VC_075",
+          "relative_path": "03_Cello/cel_075.mp3",
+          "new_name": "cel_075.mp3",
+          "original_name": "cello_C3_1_pianissimo_arco-normal.mp3",
+          "instrument": "Cello",
+          "family": "Strings",
+          "excitation_method": "Bowed",
+          "pitch": "C3",
+          "dynamics": "pianissimo",
+          "technique": "arco-normal",
+          "duration_s": 1.04,
+          "view_url": "https://drive.google.com/file/d/1Q6Tf4R2jMw2TGCbsru7D8Es0AbBgHSb_/view?usp=drivesdk",
+          "similarity": 0.5482486593564656,
+          "rank": 2
+        },
+        {
+          "file_id": "GT_007",
+          "relative_path": "05_Guitar/gui_007.mp3",
+          "new_name": "gui_007.mp3",
+          "original_name": "guitar_G2_very-long_forte_normal.mp3",
+          "instrument": "Guitar",
+          "family": "Strings",
+          "excitation_method": "Plucked",
+          "pitch": "G2",
+          "dynamics": "forte",
+          "technique": "normal",
+          "duration_s": 4.83,
+          "view_url": "https://drive.google.com/file/d/1_3jYbJmetYiUWDYYF5TPLu3-d5adDzZz/view?usp=drivesdk",
+          "similarity": 0.5225242846118456,
+          "rank": 3
+        },
+        {
+          "file_id": "VC_070",
+          "relative_path": "03_Cello/cel_070.mp3",
+          "new_name": "cel_070.mp3",
+          "original_name": "cello_B2_15_fortissimo_arco-normal.mp3",
+          "instrument": "Cello",
+          "family": "Strings",
+          "excitation_method": "Bowed",
+          "pitch": "B2",
+          "dynamics": "fortissimo",
+          "technique": "arco-normal",
+          "duration_s": 2.06,
+          "view_url": "https://drive.google.com/file/d/1CdWgdgGb-Pni7hL44vMZgkpcI0lUAPfK/view?usp=drivesdk",
+          "similarity": 0.5131161361184049,
+          "rank": 4
+        },
+        {
+          "file_id": "GT_001",
+          "relative_path": "05_Guitar/gui_001.mp3",
+          "new_name": "gui_001.mp3",
+          "original_name": "guitar_E2_very-long_forte_normal.mp3",
+          "instrument": "Guitar",
+          "family": "Strings",
+          "excitation_method": "Plucked",
+          "pitch": "E2",
+          "dynamics": "forte",
+          "technique": "normal",
+          "duration_s": 4.73,
+          "view_url": "https://drive.google.com/file/d/1fflHMTpc4LVYcDmA1gRnKzqrbAAHpbsB/view?usp=drivesdk",
+          "similarity": 0.5045065074272719,
+          "rank": 5
+        }
+      ],
+      "plucked_top5_hits": 2,
+      "http_status": 200
+    }
+  ],
+  "catalogue_exclusion": {
+    "references_checked": 524,
+    "filename_matches": 0,
+    "file_sha256_matches": 0,
+    "canonical_pcm16_sha256_matches": 0
+  },
+  "independent_rank_check": "Saved PostgreSQL scaler and embeddings, scalar z-score with block weights and cosine, compared against HTTP Top-5",
+  "legacy_comparison": {
+    "feature_version": "report-90-v3",
+    "queries": [
+      {
+        "filename": "KSHarp_A2_mf1.wav",
+        "plucked_top5_hits": 0,
+        "results": [
+          {
+            "file_id": "DB_062",
+            "instrument": "Double Bass",
+            "excitation_method": "Bowed",
+            "similarity": 0.6725038292571256
+          },
+          {
+            "file_id": "DB_059",
+            "instrument": "Double Bass",
+            "excitation_method": "Bowed",
+            "similarity": 0.6505100468473456
+          },
+          {
+            "file_id": "DB_011",
+            "instrument": "Double Bass",
+            "excitation_method": "Bowed",
+            "similarity": 0.604025130966627
+          },
+          {
+            "file_id": "DB_057",
+            "instrument": "Double Bass",
+            "excitation_method": "Bowed",
+            "similarity": 0.5997681376757661
+          },
+          {
+            "file_id": "DB_040",
+            "instrument": "Double Bass",
+            "excitation_method": "Bowed",
+            "similarity": 0.5893142794750756
+          }
+        ]
+      },
+      {
+        "filename": "KSHarp_A4_mf1.wav",
+        "plucked_top5_hits": 5,
+        "results": [
+          {
+            "file_id": "GT_074",
+            "instrument": "Guitar",
+            "excitation_method": "Plucked",
+            "similarity": 0.5828693757656993
+          },
+          {
+            "file_id": "GT_031",
+            "instrument": "Guitar",
+            "excitation_method": "Plucked",
+            "similarity": 0.45482158521081956
+          },
+          {
+            "file_id": "GT_057",
+            "instrument": "Guitar",
+            "excitation_method": "Plucked",
+            "similarity": 0.45142321266845087
+          },
+          {
+            "file_id": "GT_033",
+            "instrument": "Guitar",
+            "excitation_method": "Plucked",
+            "similarity": 0.44493181935029635
+          },
+          {
+            "file_id": "GT_017",
+            "instrument": "Guitar",
+            "excitation_method": "Plucked",
+            "similarity": 0.44382354022703485
+          }
+        ]
+      }
+    ]
+  }
+}
