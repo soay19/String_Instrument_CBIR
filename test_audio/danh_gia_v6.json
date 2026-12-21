@@ -1,0 +1,2816 @@
+{
+  "generated_at_utc": "2026-12-21T11:13:01+00:00",
+  "feature_version": "report-90-v6",
+  "raw_dimensions": 90,
+  "ranking_dimensions": 90,
+  "catalogue_count": 524,
+  "internal_loo": {
+    "note": "LOO loại chính tệp truy vấn khỏi danh sách ứng viên; scaler (mean, scale) fit trên toàn bộ 524 bản thu tham chiếu.",
+    "overall": {
+      "queries": 524,
+      "instrument_top1_hits": 488,
+      "instrument_top1": 0.9313,
+      "instrument_p5_hits": 2347,
+      "instrument_p5_total": 2620,
+      "instrument_p5": 0.8958,
+      "excitation_top1_hits": 518,
+      "excitation_top1": 0.9885,
+      "excitation_p5_hits": 2564,
+      "excitation_p5_total": 2620,
+      "excitation_p5": 0.9786
+    },
+    "by_instrument": {
+      "Banjo": {
+        "queries": 74,
+        "instrument_top1_hits": 71,
+        "instrument_top1": 0.9595,
+        "instrument_p5_hits": 322,
+        "instrument_p5_total": 370,
+        "instrument_p5": 0.8703,
+        "excitation_top1_hits": 74,
+        "excitation_top1": 1.0,
+        "excitation_p5_hits": 370,
+        "excitation_p5_total": 370,
+        "excitation_p5": 1.0
+      },
+      "Cello": {
+        "queries": 75,
+        "instrument_top1_hits": 75,
+        "instrument_top1": 1.0,
+        "instrument_p5_hits": 374,
+        "instrument_p5_total": 375,
+        "instrument_p5": 0.9973,
+        "excitation_top1_hits": 75,
+        "excitation_top1": 1.0,
+        "excitation_p5_hits": 375,
+        "excitation_p5_total": 375,
+        "excitation_p5": 1.0
+      },
+      "Double Bass": {
+        "queries": 75,
+        "instrument_top1_hits": 75,
+        "instrument_top1": 1.0,
+        "instrument_p5_hits": 375,
+        "instrument_p5_total": 375,
+        "instrument_p5": 1.0,
+        "excitation_top1_hits": 75,
+        "excitation_top1": 1.0,
+        "excitation_p5_hits": 375,
+        "excitation_p5_total": 375,
+        "excitation_p5": 1.0
+      },
+      "Guitar": {
+        "queries": 75,
+        "instrument_top1_hits": 70,
+        "instrument_top1": 0.9333,
+        "instrument_p5_hits": 343,
+        "instrument_p5_total": 375,
+        "instrument_p5": 0.9147,
+        "excitation_top1_hits": 75,
+        "excitation_top1": 1.0,
+        "excitation_p5_hits": 375,
+        "excitation_p5_total": 375,
+        "excitation_p5": 1.0
+      },
+      "Mandolin": {
+        "queries": 75,
+        "instrument_top1_hits": 62,
+        "instrument_top1": 0.8267,
+        "instrument_p5_hits": 303,
+        "instrument_p5_total": 375,
+        "instrument_p5": 0.808,
+        "excitation_top1_hits": 69,
+        "excitation_top1": 0.92,
+        "excitation_p5_hits": 336,
+        "excitation_p5_total": 375,
+        "excitation_p5": 0.896
+      },
+      "Viola": {
+        "queries": 75,
+        "instrument_top1_hits": 65,
+        "instrument_top1": 0.8667,
+        "instrument_p5_hits": 301,
+        "instrument_p5_total": 375,
+        "instrument_p5": 0.8027,
+        "excitation_top1_hits": 75,
+        "excitation_top1": 1.0,
+        "excitation_p5_hits": 368,
+        "excitation_p5_total": 375,
+        "excitation_p5": 0.9813
+      },
+      "Violin": {
+        "queries": 75,
+        "instrument_top1_hits": 70,
+        "instrument_top1": 0.9333,
+        "instrument_p5_hits": 329,
+        "instrument_p5_total": 375,
+        "instrument_p5": 0.8773,
+        "excitation_top1_hits": 75,
+        "excitation_top1": 1.0,
+        "excitation_p5_hits": 365,
+        "excitation_p5_total": 375,
+        "excitation_p5": 0.9733
+      }
+    }
+  },
+  "external": {
+    "note": "Trọng số 9 nhóm alpha của report-90-v6 kế thừa từ báo cáo 2 (đã được chọn trên dữ liệu phát triển), nên kết quả ngoài kho cần lưu ý nguy cơ khớp quá mức.",
+    "overall": {
+      "queries": 48,
+      "instrument_top1_hits": 27,
+      "instrument_top1": 0.5625,
+      "instrument_p5_hits": 122,
+      "instrument_p5_total": 240,
+      "instrument_p5": 0.5083,
+      "excitation_top1_hits": 35,
+      "excitation_top1": 0.7292,
+      "excitation_p5_hits": 172,
+      "excitation_p5_total": 240,
+      "excitation_p5": 0.7167
+    },
+    "by_split": {
+      "test": {
+        "queries": 24,
+        "instrument_top1_hits": 13,
+        "instrument_top1": 0.5417,
+        "instrument_p5_hits": 62,
+        "instrument_p5_total": 120,
+        "instrument_p5": 0.5167,
+        "excitation_top1_hits": 17,
+        "excitation_top1": 0.7083,
+        "excitation_p5_hits": 81,
+        "excitation_p5_total": 120,
+        "excitation_p5": 0.675
+      },
+      "validation": {
+        "queries": 24,
+        "instrument_top1_hits": 14,
+        "instrument_top1": 0.5833,
+        "instrument_p5_hits": 60,
+        "instrument_p5_total": 120,
+        "instrument_p5": 0.5,
+        "excitation_top1_hits": 18,
+        "excitation_top1": 0.75,
+        "excitation_p5_hits": 91,
+        "excitation_p5_total": 120,
+        "excitation_p5": 0.7583
+      }
+    },
+    "by_instrument": {
+      "Cello": {
+        "queries": 12,
+        "instrument_top1_hits": 5,
+        "instrument_top1": 0.4167,
+        "instrument_p5_hits": 24,
+        "instrument_p5_total": 60,
+        "instrument_p5": 0.4,
+        "excitation_top1_hits": 9,
+        "excitation_top1": 0.75,
+        "excitation_p5_hits": 44,
+        "excitation_p5_total": 60,
+        "excitation_p5": 0.7333
+      },
+      "Double Bass": {
+        "queries": 12,
+        "instrument_top1_hits": 10,
+        "instrument_top1": 0.8333,
+        "instrument_p5_hits": 45,
+        "instrument_p5_total": 60,
+        "instrument_p5": 0.75,
+        "excitation_top1_hits": 7,
+        "excitation_top1": 0.5833,
+        "excitation_p5_hits": 35,
+        "excitation_p5_total": 60,
+        "excitation_p5": 0.5833
+      },
+      "Guitar": {
+        "queries": 12,
+        "instrument_top1_hits": 6,
+        "instrument_top1": 0.5,
+        "instrument_p5_hits": 27,
+        "instrument_p5_total": 60,
+        "instrument_p5": 0.45,
+        "excitation_top1_hits": 9,
+        "excitation_top1": 0.75,
+        "excitation_p5_hits": 43,
+        "excitation_p5_total": 60,
+        "excitation_p5": 0.7167
+      },
+      "Violin": {
+        "queries": 12,
+        "instrument_top1_hits": 6,
+        "instrument_top1": 0.5,
+        "instrument_p5_hits": 26,
+        "instrument_p5_total": 60,
+        "instrument_p5": 0.4333,
+        "excitation_top1_hits": 10,
+        "excitation_top1": 0.8333,
+        "excitation_p5_hits": 50,
+        "excitation_p5_total": 60,
+        "excitation_p5": 0.8333
+      }
+    },
+    "per_query": [
+      {
+        "filename": "iowa-Cello.pizz.ff.sulC.A2.stereo.wav",
+        "split": "test",
+        "instrument": "Cello",
+        "excitation_method": "Plucked",
+        "duration_s": 2.5895,
+        "inst_top1": 0,
+        "inst_hits_5": 0,
+        "exc_top1": 0,
+        "exc_hits_5": 0,
+        "top5": [
+          {
+            "rank": 1,
+            "file_id": "DB_047",
+            "instrument": "Double Bass",
+            "excitation_method": "Bowed",
+            "cosine": 0.747808
+          },
+          {
+            "rank": 2,
+            "file_id": "DB_052",
+            "instrument": "Double Bass",
+            "excitation_method": "Bowed",
+            "cosine": 0.701445
+          },
+          {
+            "rank": 3,
+            "file_id": "DB_048",
+            "instrument": "Double Bass",
+            "excitation_method": "Bowed",
+            "cosine": 0.697208
+          },
+          {
+            "rank": 4,
+            "file_id": "DB_065",
+            "instrument": "Double Bass",
+            "excitation_method": "Bowed",
+            "cosine": 0.678931
+          },
+          {
+            "rank": 5,
+            "file_id": "DB_069",
+            "instrument": "Double Bass",
+            "excitation_method": "Bowed",
+            "cosine": 0.674931
+          }
+        ]
+      },
+      {
+        "filename": "iowa-Cello.arco.ff.sulC.C2.stereo.wav",
+        "split": "test",
+        "instrument": "Cello",
+        "excitation_method": "Bowed",
+        "duration_s": 7.4077,
+        "inst_top1": 0,
+        "inst_hits_5": 0,
+        "exc_top1": 1,
+        "exc_hits_5": 5,
+        "top5": [
+          {
+            "rank": 1,
+            "file_id": "DB_052",
+            "instrument": "Double Bass",
+            "excitation_method": "Bowed",
+            "cosine": 0.813195
+          },
+          {
+            "rank": 2,
+            "file_id": "DB_043",
+            "instrument": "Double Bass",
+            "excitation_method": "Bowed",
+            "cosine": 0.766872
+          },
+          {
+            "rank": 3,
+            "file_id": "DB_042",
+            "instrument": "Double Bass",
+            "excitation_method": "Bowed",
+            "cosine": 0.759056
+          },
+          {
+            "rank": 4,
+            "file_id": "DB_044",
+            "instrument": "Double Bass",
+            "excitation_method": "Bowed",
+            "cosine": 0.745398
+          },
+          {
+            "rank": 5,
+            "file_id": "DB_006",
+            "instrument": "Double Bass",
+            "excitation_method": "Bowed",
+            "cosine": 0.736996
+          }
+        ]
+      },
+      {
+        "filename": "iowa-Cello.pizz.ff.sulC.C3.stereo.wav",
+        "split": "test",
+        "instrument": "Cello",
+        "excitation_method": "Plucked",
+        "duration_s": 1.7878,
+        "inst_top1": 0,
+        "inst_hits_5": 0,
+        "exc_top1": 0,
+        "exc_hits_5": 0,
+        "top5": [
+          {
+            "rank": 1,
+            "file_id": "DB_042",
+            "instrument": "Double Bass",
+            "excitation_method": "Bowed",
+            "cosine": 0.584766
+          },
+          {
+            "rank": 2,
+            "file_id": "DB_038",
+            "instrument": "Double Bass",
+            "excitation_method": "Bowed",
+            "cosine": 0.578501
+          },
+          {
+            "rank": 3,
+            "file_id": "DB_047",
+            "instrument": "Double Bass",
+            "excitation_method": "Bowed",
+            "cosine": 0.578239
+          },
+          {
+            "rank": 4,
+            "file_id": "DB_052",
+            "instrument": "Double Bass",
+            "excitation_method": "Bowed",
+            "cosine": 0.558669
+          },
+          {
+            "rank": 5,
+            "file_id": "DB_043",
+            "instrument": "Double Bass",
+            "excitation_method": "Bowed",
+            "cosine": 0.553344
+          }
+        ]
+      },
+      {
+        "filename": "iowa-Cello.arco.ff.sulC.Eb2.stereo.wav",
+        "split": "test",
+        "instrument": "Cello",
+        "excitation_method": "Bowed",
+        "duration_s": 5.3233,
+        "inst_top1": 1,
+        "inst_hits_5": 5,
+        "exc_top1": 1,
+        "exc_hits_5": 5,
+        "top5": [
+          {
+            "rank": 1,
+            "file_id": "VC_019",
+            "instrument": "Cello",
+            "excitation_method": "Bowed",
+            "cosine": 0.765924
+          },
+          {
+            "rank": 2,
+            "file_id": "VC_005",
+            "instrument": "Cello",
+            "excitation_method": "Bowed",
+            "cosine": 0.734499
+          },
+          {
+            "rank": 3,
+            "file_id": "VC_007",
+            "instrument": "Cello",
+            "excitation_method": "Bowed",
+            "cosine": 0.688639
+          },
+          {
+            "rank": 4,
+            "file_id": "VC_003",
+            "instrument": "Cello",
+            "excitation_method": "Bowed",
+            "cosine": 0.683465
+          },
+          {
+            "rank": 5,
+            "file_id": "VC_002",
+            "instrument": "Cello",
+            "excitation_method": "Bowed",
+            "cosine": 0.678896
+          }
+        ]
+      },
+      {
+        "filename": "iowa-Cello.pizz.ff.sulD.Eb3.stereo.wav",
+        "split": "test",
+        "instrument": "Cello",
+        "excitation_method": "Plucked",
+        "duration_s": 1.7637,
+        "inst_top1": 0,
+        "inst_hits_5": 0,
+        "exc_top1": 1,
+        "exc_hits_5": 5,
+        "top5": [
+          {
+            "rank": 1,
+            "file_id": "BJ_039",
+            "instrument": "Banjo",
+            "excitation_method": "Plucked",
+            "cosine": 0.659773
+          },
+          {
+            "rank": 2,
+            "file_id": "BJ_040",
+            "instrument": "Banjo",
+            "excitation_method": "Plucked",
+            "cosine": 0.62255
+          },
+          {
+            "rank": 3,
+            "file_id": "BJ_028",
+            "instrument": "Banjo",
+            "excitation_method": "Plucked",
+            "cosine": 0.613535
+          },
+          {
+            "rank": 4,
+            "file_id": "GT_045",
+            "instrument": "Guitar",
+            "excitation_method": "Plucked",
+            "cosine": 0.596057
+          },
+          {
+            "rank": 5,
+            "file_id": "BJ_032",
+            "instrument": "Banjo",
+            "excitation_method": "Plucked",
+            "cosine": 0.554676
+          }
+        ]
+      },
+      {
+        "filename": "iowa-Cello.arco.ff.sulC.Gb2.stereo.wav",
+        "split": "test",
+        "instrument": "Cello",
+        "excitation_method": "Bowed",
+        "duration_s": 4.7781,
+        "inst_top1": 1,
+        "inst_hits_5": 5,
+        "exc_top1": 1,
+        "exc_hits_5": 5,
+        "top5": [
+          {
+            "rank": 1,
+            "file_id": "VC_038",
+            "instrument": "Cello",
+            "excitation_method": "Bowed",
+            "cosine": 0.804735
+          },
+          {
+            "rank": 2,
+            "file_id": "VC_031",
+            "instrument": "Cello",
+            "excitation_method": "Bowed",
+            "cosine": 0.795873
+          },
+          {
+            "rank": 3,
+            "file_id": "VC_005",
+            "instrument": "Cello",
+            "excitation_method": "Bowed",
+            "cosine": 0.791924
+          },
+          {
+            "rank": 4,
+            "file_id": "VC_003",
+            "instrument": "Cello",
+            "excitation_method": "Bowed",
+            "cosine": 0.782046
+          },
+          {
+            "rank": 5,
+            "file_id": "VC_035",
+            "instrument": "Cello",
+            "excitation_method": "Bowed",
+            "cosine": 0.781509
+          }
+        ]
+      },
+      {
+        "filename": "iowa-Bass.pizz.ff.sulE.Db3.stereo.wav",
+        "split": "test",
+        "instrument": "Double Bass",
+        "excitation_method": "Plucked",
+        "duration_s": 1.5997,
+        "inst_top1": 1,
+        "inst_hits_5": 5,
+        "exc_top1": 0,
+        "exc_hits_5": 0,
+        "top5": [
+          {
+            "rank": 1,
+            "file_id": "DB_038",
+            "instrument": "Double Bass",
+            "excitation_method": "Bowed",
+            "cosine": 0.70853
+          },
+          {
+            "rank": 2,
+            "file_id": "DB_043",
+            "instrument": "Double Bass",
+            "excitation_method": "Bowed",
+            "cosine": 0.661125
+          },
+          {
+            "rank": 3,
+            "file_id": "DB_042",
+            "instrument": "Double Bass",
+            "excitation_method": "Bowed",
+            "cosine": 0.646548
+          },
+          {
+            "rank": 4,
+            "file_id": "DB_047",
+            "instrument": "Double Bass",
+            "excitation_method": "Bowed",
+            "cosine": 0.629371
+          },
+          {
+            "rank": 5,
+            "file_id": "DB_033",
+            "instrument": "Double Bass",
+            "excitation_method": "Bowed",
+            "cosine": 0.611824
+          }
+        ]
+      },
+      {
+        "filename": "iowa-Bass.arco.ff.sulA.C2.stereo.wav",
+        "split": "test",
+        "instrument": "Double Bass",
+        "excitation_method": "Bowed",
+        "duration_s": 3.729,
+        "inst_top1": 1,
+        "inst_hits_5": 5,
+        "exc_top1": 1,
+        "exc_hits_5": 5,
+        "top5": [
+          {
+            "rank": 1,
+            "file_id": "DB_032",
+            "instrument": "Double Bass",
+            "excitation_method": "Bowed",
+            "cosine": 0.810892
+          },
+          {
+            "rank": 2,
+            "file_id": "DB_004",
+            "instrument": "Double Bass",
+            "excitation_method": "Bowed",
+            "cosine": 0.807598
+          },
+          {
+            "rank": 3,
+            "file_id": "DB_053",
+            "instrument": "Double Bass",
+            "excitation_method": "Bowed",
+            "cosine": 0.801742
+          },
+          {
+            "rank": 4,
+            "file_id": "DB_003",
+            "instrument": "Double Bass",
+            "excitation_method": "Bowed",
+            "cosine": 0.800379
+          },
+          {
+            "rank": 5,
+            "file_id": "DB_026",
+            "instrument": "Double Bass",
+            "excitation_method": "Bowed",
+            "cosine": 0.799096
+          }
+        ]
+      },
+      {
+        "filename": "iowa-Bass.arco.ff.sulA.D2.stereo.wav",
+        "split": "test",
+        "instrument": "Double Bass",
+        "excitation_method": "Bowed",
+        "duration_s": 4.1397,
+        "inst_top1": 1,
+        "inst_hits_5": 5,
+        "exc_top1": 1,
+        "exc_hits_5": 5,
+        "top5": [
+          {
+            "rank": 1,
+            "file_id": "DB_006",
+            "instrument": "Double Bass",
+            "excitation_method": "Bowed",
+            "cosine": 0.880903
+          },
+          {
+            "rank": 2,
+            "file_id": "DB_062",
+            "instrument": "Double Bass",
+            "excitation_method": "Bowed",
+            "cosine": 0.871716
+          },
+          {
+            "rank": 3,
+            "file_id": "DB_004",
+            "instrument": "Double Bass",
+            "excitation_method": "Bowed",
+            "cosine": 0.869562
+          },
+          {
+            "rank": 4,
+            "file_id": "DB_061",
+            "instrument": "Double Bass",
+            "excitation_method": "Bowed",
+            "cosine": 0.868822
+          },
+          {
+            "rank": 5,
+            "file_id": "DB_012",
+            "instrument": "Double Bass",
+            "excitation_method": "Bowed",
+            "cosine": 0.86687
+          }
+        ]
+      },
+      {
+        "filename": "iowa-Bass.arco.ff.sulA.E2.stereo.wav",
+        "split": "test",
+        "instrument": "Double Bass",
+        "excitation_method": "Bowed",
+        "duration_s": 3.5452,
+        "inst_top1": 1,
+        "inst_hits_5": 5,
+        "exc_top1": 1,
+        "exc_hits_5": 5,
+        "top5": [
+          {
+            "rank": 1,
+            "file_id": "DB_060",
+            "instrument": "Double Bass",
+            "excitation_method": "Bowed",
+            "cosine": 0.843511
+          },
+          {
+            "rank": 2,
+            "file_id": "DB_061",
+            "instrument": "Double Bass",
+            "excitation_method": "Bowed",
+            "cosine": 0.832673
+          },
+          {
+            "rank": 3,
+            "file_id": "DB_055",
+            "instrument": "Double Bass",
+            "excitation_method": "Bowed",
+            "cosine": 0.827035
+          },
+          {
+            "rank": 4,
+            "file_id": "DB_048",
+            "instrument": "Double Bass",
+            "excitation_method": "Bowed",
+            "cosine": 0.822995
+          },
+          {
+            "rank": 5,
+            "file_id": "DB_052",
+            "instrument": "Double Bass",
+            "excitation_method": "Bowed",
+            "cosine": 0.810258
+          }
+        ]
+      },
+      {
+        "filename": "iowa-Bass.pizz.ff.sulE.Gb2.stereo.wav",
+        "split": "test",
+        "instrument": "Double Bass",
+        "excitation_method": "Plucked",
+        "duration_s": 2.3131,
+        "inst_top1": 1,
+        "inst_hits_5": 2,
+        "exc_top1": 0,
+        "exc_hits_5": 0,
+        "top5": [
+          {
+            "rank": 1,
+            "file_id": "DB_052",
+            "instrument": "Double Bass",
+            "excitation_method": "Bowed",
+            "cosine": 0.681281
+          },
+          {
+            "rank": 2,
+            "file_id": "DB_047",
+            "instrument": "Double Bass",
+            "excitation_method": "Bowed",
+            "cosine": 0.680751
+          },
+          {
+            "rank": 3,
+            "file_id": "VC_043",
+            "instrument": "Cello",
+            "excitation_method": "Bowed",
+            "cosine": 0.671403
+          },
+          {
+            "rank": 4,
+            "file_id": "VC_049",
+            "instrument": "Cello",
+            "excitation_method": "Bowed",
+            "cosine": 0.651685
+          },
+          {
+            "rank": 5,
+            "file_id": "VC_037",
+            "instrument": "Cello",
+            "excitation_method": "Bowed",
+            "cosine": 0.620094
+          }
+        ]
+      },
+      {
+        "filename": "iowa-Bass.pizz.ff.sulE.Ab2.stereo.wav",
+        "split": "test",
+        "instrument": "Double Bass",
+        "excitation_method": "Plucked",
+        "duration_s": 2.3779,
+        "inst_top1": 1,
+        "inst_hits_5": 5,
+        "exc_top1": 0,
+        "exc_hits_5": 0,
+        "top5": [
+          {
+            "rank": 1,
+            "file_id": "DB_047",
+            "instrument": "Double Bass",
+            "excitation_method": "Bowed",
+            "cosine": 0.763618
+          },
+          {
+            "rank": 2,
+            "file_id": "DB_048",
+            "instrument": "Double Bass",
+            "excitation_method": "Bowed",
+            "cosine": 0.742747
+          },
+          {
+            "rank": 3,
+            "file_id": "DB_060",
+            "instrument": "Double Bass",
+            "excitation_method": "Bowed",
+            "cosine": 0.711484
+          },
+          {
+            "rank": 4,
+            "file_id": "DB_052",
+            "instrument": "Double Bass",
+            "excitation_method": "Bowed",
+            "cosine": 0.705642
+          },
+          {
+            "rank": 5,
+            "file_id": "DB_069",
+            "instrument": "Double Bass",
+            "excitation_method": "Bowed",
+            "cosine": 0.693284
+          }
+        ]
+      },
+      {
+        "filename": "freepats-guitar-A2.wav",
+        "split": "test",
+        "instrument": "Guitar",
+        "excitation_method": "Plucked",
+        "duration_s": 5.6287,
+        "inst_top1": 0,
+        "inst_hits_5": 0,
+        "exc_top1": 0,
+        "exc_hits_5": 0,
+        "top5": [
+          {
+            "rank": 1,
+            "file_id": "DB_047",
+            "instrument": "Double Bass",
+            "excitation_method": "Bowed",
+            "cosine": 0.658567
+          },
+          {
+            "rank": 2,
+            "file_id": "DB_069",
+            "instrument": "Double Bass",
+            "excitation_method": "Bowed",
+            "cosine": 0.64022
+          },
+          {
+            "rank": 3,
+            "file_id": "DB_052",
+            "instrument": "Double Bass",
+            "excitation_method": "Bowed",
+            "cosine": 0.626343
+          },
+          {
+            "rank": 4,
+            "file_id": "DB_065",
+            "instrument": "Double Bass",
+            "excitation_method": "Bowed",
+            "cosine": 0.612958
+          },
+          {
+            "rank": 5,
+            "file_id": "DB_048",
+            "instrument": "Double Bass",
+            "excitation_method": "Bowed",
+            "cosine": 0.597523
+          }
+        ]
+      },
+      {
+        "filename": "freepats-guitar-A3.wav",
+        "split": "test",
+        "instrument": "Guitar",
+        "excitation_method": "Plucked",
+        "duration_s": 2.5254,
+        "inst_top1": 1,
+        "inst_hits_5": 4,
+        "exc_top1": 1,
+        "exc_hits_5": 4,
+        "top5": [
+          {
+            "rank": 1,
+            "file_id": "GT_017",
+            "instrument": "Guitar",
+            "excitation_method": "Plucked",
+            "cosine": 0.554319
+          },
+          {
+            "rank": 2,
+            "file_id": "GT_074",
+            "instrument": "Guitar",
+            "excitation_method": "Plucked",
+            "cosine": 0.551813
+          },
+          {
+            "rank": 3,
+            "file_id": "GT_005",
+            "instrument": "Guitar",
+            "excitation_method": "Plucked",
+            "cosine": 0.550562
+          },
+          {
+            "rank": 4,
+            "file_id": "VC_049",
+            "instrument": "Cello",
+            "excitation_method": "Bowed",
+            "cosine": 0.537107
+          },
+          {
+            "rank": 5,
+            "file_id": "GT_021",
+            "instrument": "Guitar",
+            "excitation_method": "Plucked",
+            "cosine": 0.535465
+          }
+        ]
+      },
+      {
+        "filename": "freepats-guitar-A4.wav",
+        "split": "test",
+        "instrument": "Guitar",
+        "excitation_method": "Plucked",
+        "duration_s": 4.1154,
+        "inst_top1": 0,
+        "inst_hits_5": 1,
+        "exc_top1": 1,
+        "exc_hits_5": 5,
+        "top5": [
+          {
+            "rank": 1,
+            "file_id": "BJ_070",
+            "instrument": "Banjo",
+            "excitation_method": "Plucked",
+            "cosine": 0.556505
+          },
+          {
+            "rank": 2,
+            "file_id": "BJ_026",
+            "instrument": "Banjo",
+            "excitation_method": "Plucked",
+            "cosine": 0.550864
+          },
+          {
+            "rank": 3,
+            "file_id": "BJ_019",
+            "instrument": "Banjo",
+            "excitation_method": "Plucked",
+            "cosine": 0.544127
+          },
+          {
+            "rank": 4,
+            "file_id": "GT_074",
+            "instrument": "Guitar",
+            "excitation_method": "Plucked",
+            "cosine": 0.508121
+          },
+          {
+            "rank": 5,
+            "file_id": "BJ_032",
+            "instrument": "Banjo",
+            "excitation_method": "Plucked",
+            "cosine": 0.472046
+          }
+        ]
+      },
+      {
+        "filename": "freepats-guitar-C3.wav",
+        "split": "test",
+        "instrument": "Guitar",
+        "excitation_method": "Plucked",
+        "duration_s": 4.2958,
+        "inst_top1": 1,
+        "inst_hits_5": 2,
+        "exc_top1": 1,
+        "exc_hits_5": 4,
+        "top5": [
+          {
+            "rank": 1,
+            "file_id": "GT_001",
+            "instrument": "Guitar",
+            "excitation_method": "Plucked",
+            "cosine": 0.659473
+          },
+          {
+            "rank": 2,
+            "file_id": "VC_043",
+            "instrument": "Cello",
+            "excitation_method": "Bowed",
+            "cosine": 0.631768
+          },
+          {
+            "rank": 3,
+            "file_id": "BJ_028",
+            "instrument": "Banjo",
+            "excitation_method": "Plucked",
+            "cosine": 0.63046
+          },
+          {
+            "rank": 4,
+            "file_id": "GT_039",
+            "instrument": "Guitar",
+            "excitation_method": "Plucked",
+            "cosine": 0.600773
+          },
+          {
+            "rank": 5,
+            "file_id": "BJ_019",
+            "instrument": "Banjo",
+            "excitation_method": "Plucked",
+            "cosine": 0.597806
+          }
+        ]
+      },
+      {
+        "filename": "freepats-guitar-C4.wav",
+        "split": "test",
+        "instrument": "Guitar",
+        "excitation_method": "Plucked",
+        "duration_s": 2.4179,
+        "inst_top1": 0,
+        "inst_hits_5": 0,
+        "exc_top1": 1,
+        "exc_hits_5": 5,
+        "top5": [
+          {
+            "rank": 1,
+            "file_id": "BJ_019",
+            "instrument": "Banjo",
+            "excitation_method": "Plucked",
+            "cosine": 0.590889
+          },
+          {
+            "rank": 2,
+            "file_id": "BJ_021",
+            "instrument": "Banjo",
+            "excitation_method": "Plucked",
+            "cosine": 0.58229
+          },
+          {
+            "rank": 3,
+            "file_id": "BJ_028",
+            "instrument": "Banjo",
+            "excitation_method": "Plucked",
+            "cosine": 0.505051
+          },
+          {
+            "rank": 4,
+            "file_id": "BJ_070",
+            "instrument": "Banjo",
+            "excitation_method": "Plucked",
+            "cosine": 0.496829
+          },
+          {
+            "rank": 5,
+            "file_id": "BJ_026",
+            "instrument": "Banjo",
+            "excitation_method": "Plucked",
+            "cosine": 0.49526
+          }
+        ]
+      },
+      {
+        "filename": "freepats-guitar-E2.wav",
+        "split": "test",
+        "instrument": "Guitar",
+        "excitation_method": "Plucked",
+        "duration_s": 4.9985,
+        "inst_top1": 0,
+        "inst_hits_5": 2,
+        "exc_top1": 1,
+        "exc_hits_5": 5,
+        "top5": [
+          {
+            "rank": 1,
+            "file_id": "BJ_028",
+            "instrument": "Banjo",
+            "excitation_method": "Plucked",
+            "cosine": 0.660037
+          },
+          {
+            "rank": 2,
+            "file_id": "BJ_019",
+            "instrument": "Banjo",
+            "excitation_method": "Plucked",
+            "cosine": 0.632847
+          },
+          {
+            "rank": 3,
+            "file_id": "BJ_070",
+            "instrument": "Banjo",
+            "excitation_method": "Plucked",
+            "cosine": 0.622976
+          },
+          {
+            "rank": 4,
+            "file_id": "GT_031",
+            "instrument": "Guitar",
+            "excitation_method": "Plucked",
+            "cosine": 0.61922
+          },
+          {
+            "rank": 5,
+            "file_id": "GT_001",
+            "instrument": "Guitar",
+            "excitation_method": "Plucked",
+            "cosine": 0.616821
+          }
+        ]
+      },
+      {
+        "filename": "iowa-Violin.arco.ff.sulG.A3.stereo.wav",
+        "split": "test",
+        "instrument": "Violin",
+        "excitation_method": "Bowed",
+        "duration_s": 2.7218,
+        "inst_top1": 1,
+        "inst_hits_5": 5,
+        "exc_top1": 1,
+        "exc_hits_5": 5,
+        "top5": [
+          {
+            "rank": 1,
+            "file_id": "VN_004",
+            "instrument": "Violin",
+            "excitation_method": "Bowed",
+            "cosine": 0.551631
+          },
+          {
+            "rank": 2,
+            "file_id": "VN_003",
+            "instrument": "Violin",
+            "excitation_method": "Bowed",
+            "cosine": 0.507555
+          },
+          {
+            "rank": 3,
+            "file_id": "VN_011",
+            "instrument": "Violin",
+            "excitation_method": "Bowed",
+            "cosine": 0.490704
+          },
+          {
+            "rank": 4,
+            "file_id": "VN_031",
+            "instrument": "Violin",
+            "excitation_method": "Bowed",
+            "cosine": 0.481477
+          },
+          {
+            "rank": 5,
+            "file_id": "VN_005",
+            "instrument": "Violin",
+            "excitation_method": "Bowed",
+            "cosine": 0.476515
+          }
+        ]
+      },
+      {
+        "filename": "iowa-Violin.pizz.ff.sulD.A5.stereo.wav",
+        "split": "test",
+        "instrument": "Violin",
+        "excitation_method": "Plucked",
+        "duration_s": 0.469,
+        "inst_top1": 1,
+        "inst_hits_5": 5,
+        "exc_top1": 0,
+        "exc_hits_5": 0,
+        "top5": [
+          {
+            "rank": 1,
+            "file_id": "VN_046",
+            "instrument": "Violin",
+            "excitation_method": "Bowed",
+            "cosine": 0.647456
+          },
+          {
+            "rank": 2,
+            "file_id": "VN_054",
+            "instrument": "Violin",
+            "excitation_method": "Bowed",
+            "cosine": 0.629889
+          },
+          {
+            "rank": 3,
+            "file_id": "VN_047",
+            "instrument": "Violin",
+            "excitation_method": "Bowed",
+            "cosine": 0.618318
+          },
+          {
+            "rank": 4,
+            "file_id": "VN_032",
+            "instrument": "Violin",
+            "excitation_method": "Bowed",
+            "cosine": 0.616253
+          },
+          {
+            "rank": 5,
+            "file_id": "VN_053",
+            "instrument": "Violin",
+            "excitation_method": "Bowed",
+            "cosine": 0.58445
+          }
+        ]
+      },
+      {
+        "filename": "iowa-Violin.arco.ff.sulG.C4.stereo.wav",
+        "split": "test",
+        "instrument": "Violin",
+        "excitation_method": "Bowed",
+        "duration_s": 2.5895,
+        "inst_top1": 0,
+        "inst_hits_5": 1,
+        "exc_top1": 1,
+        "exc_hits_5": 5,
+        "top5": [
+          {
+            "rank": 1,
+            "file_id": "VA_001",
+            "instrument": "Viola",
+            "excitation_method": "Bowed",
+            "cosine": 0.504106
+          },
+          {
+            "rank": 2,
+            "file_id": "VA_002",
+            "instrument": "Viola",
+            "excitation_method": "Bowed",
+            "cosine": 0.460734
+          },
+          {
+            "rank": 3,
+            "file_id": "VA_003",
+            "instrument": "Viola",
+            "excitation_method": "Bowed",
+            "cosine": 0.446631
+          },
+          {
+            "rank": 4,
+            "file_id": "VA_024",
+            "instrument": "Viola",
+            "excitation_method": "Bowed",
+            "cosine": 0.439925
+          },
+          {
+            "rank": 5,
+            "file_id": "VN_031",
+            "instrument": "Violin",
+            "excitation_method": "Bowed",
+            "cosine": 0.439755
+          }
+        ]
+      },
+      {
+        "filename": "iowa-Violin.arco.ff.sulG.E4.stereo.wav",
+        "split": "test",
+        "instrument": "Violin",
+        "excitation_method": "Bowed",
+        "duration_s": 2.341,
+        "inst_top1": 1,
+        "inst_hits_5": 3,
+        "exc_top1": 1,
+        "exc_hits_5": 5,
+        "top5": [
+          {
+            "rank": 1,
+            "file_id": "VN_015",
+            "instrument": "Violin",
+            "excitation_method": "Bowed",
+            "cosine": 0.424164
+          },
+          {
+            "rank": 2,
+            "file_id": "VN_005",
+            "instrument": "Violin",
+            "excitation_method": "Bowed",
+            "cosine": 0.404384
+          },
+          {
+            "rank": 3,
+            "file_id": "VN_019",
+            "instrument": "Violin",
+            "excitation_method": "Bowed",
+            "cosine": 0.388481
+          },
+          {
+            "rank": 4,
+            "file_id": "VA_032",
+            "instrument": "Viola",
+            "excitation_method": "Bowed",
+            "cosine": 0.360469
+          },
+          {
+            "rank": 5,
+            "file_id": "VC_065",
+            "instrument": "Cello",
+            "excitation_method": "Bowed",
+            "cosine": 0.338722
+          }
+        ]
+      },
+      {
+        "filename": "iowa-Violin.pizz.ff.sulG.G3.stereo.wav",
+        "split": "test",
+        "instrument": "Violin",
+        "excitation_method": "Plucked",
+        "duration_s": 3.1106,
+        "inst_top1": 0,
+        "inst_hits_5": 0,
+        "exc_top1": 1,
+        "exc_hits_5": 5,
+        "top5": [
+          {
+            "rank": 1,
+            "file_id": "BJ_070",
+            "instrument": "Banjo",
+            "excitation_method": "Plucked",
+            "cosine": 0.63269
+          },
+          {
+            "rank": 2,
+            "file_id": "BJ_065",
+            "instrument": "Banjo",
+            "excitation_method": "Plucked",
+            "cosine": 0.624986
+          },
+          {
+            "rank": 3,
+            "file_id": "BJ_019",
+            "instrument": "Banjo",
+            "excitation_method": "Plucked",
+            "cosine": 0.579656
+          },
+          {
+            "rank": 4,
+            "file_id": "BJ_026",
+            "instrument": "Banjo",
+            "excitation_method": "Plucked",
+            "cosine": 0.576238
+          },
+          {
+            "rank": 5,
+            "file_id": "BJ_060",
+            "instrument": "Banjo",
+            "excitation_method": "Plucked",
+            "cosine": 0.526002
+          }
+        ]
+      },
+      {
+        "filename": "iowa-Violin.pizz.ff.sulG.G4.stereo.wav",
+        "split": "test",
+        "instrument": "Violin",
+        "excitation_method": "Plucked",
+        "duration_s": 0.8097,
+        "inst_top1": 0,
+        "inst_hits_5": 2,
+        "exc_top1": 1,
+        "exc_hits_5": 3,
+        "top5": [
+          {
+            "rank": 1,
+            "file_id": "BJ_065",
+            "instrument": "Banjo",
+            "excitation_method": "Plucked",
+            "cosine": 0.442228
+          },
+          {
+            "rank": 2,
+            "file_id": "VN_032",
+            "instrument": "Violin",
+            "excitation_method": "Bowed",
+            "cosine": 0.421909
+          },
+          {
+            "rank": 3,
+            "file_id": "BJ_070",
+            "instrument": "Banjo",
+            "excitation_method": "Plucked",
+            "cosine": 0.408907
+          },
+          {
+            "rank": 4,
+            "file_id": "VN_007",
+            "instrument": "Violin",
+            "excitation_method": "Bowed",
+            "cosine": 0.392252
+          },
+          {
+            "rank": 5,
+            "file_id": "BJ_019",
+            "instrument": "Banjo",
+            "excitation_method": "Plucked",
+            "cosine": 0.38489
+          }
+        ]
+      },
+      {
+        "filename": "karoryfer-cello-A1_1.wav",
+        "split": "validation",
+        "instrument": "Cello",
+        "excitation_method": "Plucked",
+        "duration_s": 2.3606,
+        "inst_top1": 0,
+        "inst_hits_5": 0,
+        "exc_top1": 0,
+        "exc_hits_5": 0,
+        "top5": [
+          {
+            "rank": 1,
+            "file_id": "DB_057",
+            "instrument": "Double Bass",
+            "excitation_method": "Bowed",
+            "cosine": 0.757732
+          },
+          {
+            "rank": 2,
+            "file_id": "DB_047",
+            "instrument": "Double Bass",
+            "excitation_method": "Bowed",
+            "cosine": 0.739158
+          },
+          {
+            "rank": 3,
+            "file_id": "DB_046",
+            "instrument": "Double Bass",
+            "excitation_method": "Bowed",
+            "cosine": 0.719045
+          },
+          {
+            "rank": 4,
+            "file_id": "DB_058",
+            "instrument": "Double Bass",
+            "excitation_method": "Bowed",
+            "cosine": 0.716724
+          },
+          {
+            "rank": 5,
+            "file_id": "DB_065",
+            "instrument": "Double Bass",
+            "excitation_method": "Bowed",
+            "cosine": 0.711114
+          }
+        ]
+      },
+      {
+        "filename": "karoryfer-cello-C1_mf_d.wav",
+        "split": "validation",
+        "instrument": "Cello",
+        "excitation_method": "Bowed",
+        "duration_s": 5.1221,
+        "inst_top1": 1,
+        "inst_hits_5": 3,
+        "exc_top1": 1,
+        "exc_hits_5": 5,
+        "top5": [
+          {
+            "rank": 1,
+            "file_id": "VC_005",
+            "instrument": "Cello",
+            "excitation_method": "Bowed",
+            "cosine": 0.616162
+          },
+          {
+            "rank": 2,
+            "file_id": "VA_064",
+            "instrument": "Viola",
+            "excitation_method": "Bowed",
+            "cosine": 0.610316
+          },
+          {
+            "rank": 3,
+            "file_id": "VA_063",
+            "instrument": "Viola",
+            "excitation_method": "Bowed",
+            "cosine": 0.600032
+          },
+          {
+            "rank": 4,
+            "file_id": "VC_070",
+            "instrument": "Cello",
+            "excitation_method": "Bowed",
+            "cosine": 0.597086
+          },
+          {
+            "rank": 5,
+            "file_id": "VC_013",
+            "instrument": "Cello",
+            "excitation_method": "Bowed",
+            "cosine": 0.587665
+          }
+        ]
+      },
+      {
+        "filename": "karoryfer-cello-C2_1.wav",
+        "split": "validation",
+        "instrument": "Cello",
+        "excitation_method": "Plucked",
+        "duration_s": 2.7448,
+        "inst_top1": 0,
+        "inst_hits_5": 0,
+        "exc_top1": 1,
+        "exc_hits_5": 5,
+        "top5": [
+          {
+            "rank": 1,
+            "file_id": "GT_007",
+            "instrument": "Guitar",
+            "excitation_method": "Plucked",
+            "cosine": 0.639731
+          },
+          {
+            "rank": 2,
+            "file_id": "GT_017",
+            "instrument": "Guitar",
+            "excitation_method": "Plucked",
+            "cosine": 0.634427
+          },
+          {
+            "rank": 3,
+            "file_id": "GT_019",
+            "instrument": "Guitar",
+            "excitation_method": "Plucked",
+            "cosine": 0.633284
+          },
+          {
+            "rank": 4,
+            "file_id": "GT_001",
+            "instrument": "Guitar",
+            "excitation_method": "Plucked",
+            "cosine": 0.626961
+          },
+          {
+            "rank": 5,
+            "file_id": "GT_015",
+            "instrument": "Guitar",
+            "excitation_method": "Plucked",
+            "cosine": 0.623818
+          }
+        ]
+      },
+      {
+        "filename": "karoryfer-cello-Eb1_mf_d.wav",
+        "split": "validation",
+        "instrument": "Cello",
+        "excitation_method": "Bowed",
+        "duration_s": 4.9904,
+        "inst_top1": 1,
+        "inst_hits_5": 5,
+        "exc_top1": 1,
+        "exc_hits_5": 5,
+        "top5": [
+          {
+            "rank": 1,
+            "file_id": "VC_070",
+            "instrument": "Cello",
+            "excitation_method": "Bowed",
+            "cosine": 0.724782
+          },
+          {
+            "rank": 2,
+            "file_id": "VC_065",
+            "instrument": "Cello",
+            "excitation_method": "Bowed",
+            "cosine": 0.672453
+          },
+          {
+            "rank": 3,
+            "file_id": "VC_014",
+            "instrument": "Cello",
+            "excitation_method": "Bowed",
+            "cosine": 0.659118
+          },
+          {
+            "rank": 4,
+            "file_id": "VC_071",
+            "instrument": "Cello",
+            "excitation_method": "Bowed",
+            "cosine": 0.658976
+          },
+          {
+            "rank": 5,
+            "file_id": "VC_066",
+            "instrument": "Cello",
+            "excitation_method": "Bowed",
+            "cosine": 0.657796
+          }
+        ]
+      },
+      {
+        "filename": "karoryfer-cello-Eb2_1.wav",
+        "split": "validation",
+        "instrument": "Cello",
+        "excitation_method": "Plucked",
+        "duration_s": 1.6863,
+        "inst_top1": 0,
+        "inst_hits_5": 1,
+        "exc_top1": 1,
+        "exc_hits_5": 4,
+        "top5": [
+          {
+            "rank": 1,
+            "file_id": "GT_072",
+            "instrument": "Guitar",
+            "excitation_method": "Plucked",
+            "cosine": 0.636423
+          },
+          {
+            "rank": 2,
+            "file_id": "VC_027",
+            "instrument": "Cello",
+            "excitation_method": "Bowed",
+            "cosine": 0.620636
+          },
+          {
+            "rank": 3,
+            "file_id": "BJ_040",
+            "instrument": "Banjo",
+            "excitation_method": "Plucked",
+            "cosine": 0.597272
+          },
+          {
+            "rank": 4,
+            "file_id": "GT_007",
+            "instrument": "Guitar",
+            "excitation_method": "Plucked",
+            "cosine": 0.588467
+          },
+          {
+            "rank": 5,
+            "file_id": "GT_075",
+            "instrument": "Guitar",
+            "excitation_method": "Plucked",
+            "cosine": 0.580845
+          }
+        ]
+      },
+      {
+        "filename": "karoryfer-cello-Gb1_mf_d.wav",
+        "split": "validation",
+        "instrument": "Cello",
+        "excitation_method": "Bowed",
+        "duration_s": 5.241,
+        "inst_top1": 1,
+        "inst_hits_5": 5,
+        "exc_top1": 1,
+        "exc_hits_5": 5,
+        "top5": [
+          {
+            "rank": 1,
+            "file_id": "VC_070",
+            "instrument": "Cello",
+            "excitation_method": "Bowed",
+            "cosine": 0.783083
+          },
+          {
+            "rank": 2,
+            "file_id": "VC_071",
+            "instrument": "Cello",
+            "excitation_method": "Bowed",
+            "cosine": 0.723064
+          },
+          {
+            "rank": 3,
+            "file_id": "VC_065",
+            "instrument": "Cello",
+            "excitation_method": "Bowed",
+            "cosine": 0.715002
+          },
+          {
+            "rank": 4,
+            "file_id": "VC_066",
+            "instrument": "Cello",
+            "excitation_method": "Bowed",
+            "cosine": 0.70465
+          },
+          {
+            "rank": 5,
+            "file_id": "VC_060",
+            "instrument": "Cello",
+            "excitation_method": "Bowed",
+            "cosine": 0.67672
+          }
+        ]
+      },
+      {
+        "filename": "vsco-bass-BKCtbss_Pizz_C#2_v1_rr1.wav",
+        "split": "validation",
+        "instrument": "Double Bass",
+        "excitation_method": "Plucked",
+        "duration_s": 2.9122,
+        "inst_top1": 0,
+        "inst_hits_5": 0,
+        "exc_top1": 1,
+        "exc_hits_5": 5,
+        "top5": [
+          {
+            "rank": 1,
+            "file_id": "GT_001",
+            "instrument": "Guitar",
+            "excitation_method": "Plucked",
+            "cosine": 0.674028
+          },
+          {
+            "rank": 2,
+            "file_id": "GT_075",
+            "instrument": "Guitar",
+            "excitation_method": "Plucked",
+            "cosine": 0.643802
+          },
+          {
+            "rank": 3,
+            "file_id": "GT_007",
+            "instrument": "Guitar",
+            "excitation_method": "Plucked",
+            "cosine": 0.629245
+          },
+          {
+            "rank": 4,
+            "file_id": "GT_021",
+            "instrument": "Guitar",
+            "excitation_method": "Plucked",
+            "cosine": 0.578519
+          },
+          {
+            "rank": 5,
+            "file_id": "GT_002",
+            "instrument": "Guitar",
+            "excitation_method": "Plucked",
+            "cosine": 0.57752
+          }
+        ]
+      },
+      {
+        "filename": "vsco-bass-BKCtbss_SusNV_C1_v1_rr1.wav",
+        "split": "validation",
+        "instrument": "Double Bass",
+        "excitation_method": "Bowed",
+        "duration_s": 8.2662,
+        "inst_top1": 1,
+        "inst_hits_5": 3,
+        "exc_top1": 1,
+        "exc_hits_5": 5,
+        "top5": [
+          {
+            "rank": 1,
+            "file_id": "DB_018",
+            "instrument": "Double Bass",
+            "excitation_method": "Bowed",
+            "cosine": 0.689526
+          },
+          {
+            "rank": 2,
+            "file_id": "DB_059",
+            "instrument": "Double Bass",
+            "excitation_method": "Bowed",
+            "cosine": 0.658446
+          },
+          {
+            "rank": 3,
+            "file_id": "VC_042",
+            "instrument": "Cello",
+            "excitation_method": "Bowed",
+            "cosine": 0.648619
+          },
+          {
+            "rank": 4,
+            "file_id": "DB_011",
+            "instrument": "Double Bass",
+            "excitation_method": "Bowed",
+            "cosine": 0.642344
+          },
+          {
+            "rank": 5,
+            "file_id": "VC_030",
+            "instrument": "Cello",
+            "excitation_method": "Bowed",
+            "cosine": 0.639138
+          }
+        ]
+      },
+      {
+        "filename": "vsco-bass-BKCtbss_SusNV_D1_v1_rr1.wav",
+        "split": "validation",
+        "instrument": "Double Bass",
+        "excitation_method": "Bowed",
+        "duration_s": 14.4486,
+        "inst_top1": 1,
+        "inst_hits_5": 5,
+        "exc_top1": 1,
+        "exc_hits_5": 5,
+        "top5": [
+          {
+            "rank": 1,
+            "file_id": "DB_018",
+            "instrument": "Double Bass",
+            "excitation_method": "Bowed",
+            "cosine": 0.701988
+          },
+          {
+            "rank": 2,
+            "file_id": "DB_059",
+            "instrument": "Double Bass",
+            "excitation_method": "Bowed",
+            "cosine": 0.642851
+          },
+          {
+            "rank": 3,
+            "file_id": "DB_011",
+            "instrument": "Double Bass",
+            "excitation_method": "Bowed",
+            "cosine": 0.640368
+          },
+          {
+            "rank": 4,
+            "file_id": "DB_004",
+            "instrument": "Double Bass",
+            "excitation_method": "Bowed",
+            "cosine": 0.639441
+          },
+          {
+            "rank": 5,
+            "file_id": "DB_062",
+            "instrument": "Double Bass",
+            "excitation_method": "Bowed",
+            "cosine": 0.614725
+          }
+        ]
+      },
+      {
+        "filename": "vsco-bass-BKCtbss_SusNV_E1_v1_rr1.wav",
+        "split": "validation",
+        "instrument": "Double Bass",
+        "excitation_method": "Bowed",
+        "duration_s": 16.012,
+        "inst_top1": 0,
+        "inst_hits_5": 0,
+        "exc_top1": 1,
+        "exc_hits_5": 5,
+        "top5": [
+          {
+            "rank": 1,
+            "file_id": "VC_061",
+            "instrument": "Cello",
+            "excitation_method": "Bowed",
+            "cosine": 0.67978
+          },
+          {
+            "rank": 2,
+            "file_id": "VA_014",
+            "instrument": "Viola",
+            "excitation_method": "Bowed",
+            "cosine": 0.67978
+          },
+          {
+            "rank": 3,
+            "file_id": "VC_062",
+            "instrument": "Cello",
+            "excitation_method": "Bowed",
+            "cosine": 0.659133
+          },
+          {
+            "rank": 4,
+            "file_id": "VC_044",
+            "instrument": "Cello",
+            "excitation_method": "Bowed",
+            "cosine": 0.644645
+          },
+          {
+            "rank": 5,
+            "file_id": "VC_050",
+            "instrument": "Cello",
+            "excitation_method": "Bowed",
+            "cosine": 0.639825
+          }
+        ]
+      },
+      {
+        "filename": "vsco-bass-BKCtbss_Pizz_F#1_v1_rr1.wav",
+        "split": "validation",
+        "instrument": "Double Bass",
+        "excitation_method": "Plucked",
+        "duration_s": 4.9236,
+        "inst_top1": 1,
+        "inst_hits_5": 5,
+        "exc_top1": 0,
+        "exc_hits_5": 0,
+        "top5": [
+          {
+            "rank": 1,
+            "file_id": "DB_062",
+            "instrument": "Double Bass",
+            "excitation_method": "Bowed",
+            "cosine": 0.670007
+          },
+          {
+            "rank": 2,
+            "file_id": "DB_048",
+            "instrument": "Double Bass",
+            "excitation_method": "Bowed",
+            "cosine": 0.665372
+          },
+          {
+            "rank": 3,
+            "file_id": "DB_060",
+            "instrument": "Double Bass",
+            "excitation_method": "Bowed",
+            "cosine": 0.652547
+          },
+          {
+            "rank": 4,
+            "file_id": "DB_047",
+            "instrument": "Double Bass",
+            "excitation_method": "Bowed",
+            "cosine": 0.642117
+          },
+          {
+            "rank": 5,
+            "file_id": "DB_051",
+            "instrument": "Double Bass",
+            "excitation_method": "Bowed",
+            "cosine": 0.640955
+          }
+        ]
+      },
+      {
+        "filename": "vsco-bass-BKCtbss_Pizz_G#1_v1_rr1.wav",
+        "split": "validation",
+        "instrument": "Double Bass",
+        "excitation_method": "Plucked",
+        "duration_s": 3.4107,
+        "inst_top1": 1,
+        "inst_hits_5": 5,
+        "exc_top1": 0,
+        "exc_hits_5": 0,
+        "top5": [
+          {
+            "rank": 1,
+            "file_id": "DB_047",
+            "instrument": "Double Bass",
+            "excitation_method": "Bowed",
+            "cosine": 0.628577
+          },
+          {
+            "rank": 2,
+            "file_id": "DB_048",
+            "instrument": "Double Bass",
+            "excitation_method": "Bowed",
+            "cosine": 0.621337
+          },
+          {
+            "rank": 3,
+            "file_id": "DB_062",
+            "instrument": "Double Bass",
+            "excitation_method": "Bowed",
+            "cosine": 0.609213
+          },
+          {
+            "rank": 4,
+            "file_id": "DB_065",
+            "instrument": "Double Bass",
+            "excitation_method": "Bowed",
+            "cosine": 0.597444
+          },
+          {
+            "rank": 5,
+            "file_id": "DB_057",
+            "instrument": "Double Bass",
+            "excitation_method": "Bowed",
+            "cosine": 0.596914
+          }
+        ]
+      },
+      {
+        "filename": "karoryfer-guitar-a2_vl2_rr1_1.wav",
+        "split": "validation",
+        "instrument": "Guitar",
+        "excitation_method": "Plucked",
+        "duration_s": 7.0313,
+        "inst_top1": 0,
+        "inst_hits_5": 1,
+        "exc_top1": 0,
+        "exc_hits_5": 2,
+        "top5": [
+          {
+            "rank": 1,
+            "file_id": "VC_045",
+            "instrument": "Cello",
+            "excitation_method": "Bowed",
+            "cosine": 0.346498
+          },
+          {
+            "rank": 2,
+            "file_id": "VA_037",
+            "instrument": "Viola",
+            "excitation_method": "Plucked",
+            "cosine": 0.346498
+          },
+          {
+            "rank": 3,
+            "file_id": "VC_004",
+            "instrument": "Cello",
+            "excitation_method": "Bowed",
+            "cosine": 0.345835
+          },
+          {
+            "rank": 4,
+            "file_id": "GT_039",
+            "instrument": "Guitar",
+            "excitation_method": "Plucked",
+            "cosine": 0.340058
+          },
+          {
+            "rank": 5,
+            "file_id": "VC_051",
+            "instrument": "Cello",
+            "excitation_method": "Bowed",
+            "cosine": 0.333493
+          }
+        ]
+      },
+      {
+        "filename": "karoryfer-guitar-a3_vl2_rr1_1.wav",
+        "split": "validation",
+        "instrument": "Guitar",
+        "excitation_method": "Plucked",
+        "duration_s": 7.0313,
+        "inst_top1": 1,
+        "inst_hits_5": 4,
+        "exc_top1": 1,
+        "exc_hits_5": 4,
+        "top5": [
+          {
+            "rank": 1,
+            "file_id": "GT_005",
+            "instrument": "Guitar",
+            "excitation_method": "Plucked",
+            "cosine": 0.631365
+          },
+          {
+            "rank": 2,
+            "file_id": "GT_012",
+            "instrument": "Guitar",
+            "excitation_method": "Plucked",
+            "cosine": 0.617074
+          },
+          {
+            "rank": 3,
+            "file_id": "VN_011",
+            "instrument": "Violin",
+            "excitation_method": "Bowed",
+            "cosine": 0.613314
+          },
+          {
+            "rank": 4,
+            "file_id": "GT_001",
+            "instrument": "Guitar",
+            "excitation_method": "Plucked",
+            "cosine": 0.602537
+          },
+          {
+            "rank": 5,
+            "file_id": "GT_074",
+            "instrument": "Guitar",
+            "excitation_method": "Plucked",
+            "cosine": 0.599967
+          }
+        ]
+      },
+      {
+        "filename": "karoryfer-guitar-a4_vl2_rr1_1.wav",
+        "split": "validation",
+        "instrument": "Guitar",
+        "excitation_method": "Plucked",
+        "duration_s": 5.625,
+        "inst_top1": 0,
+        "inst_hits_5": 0,
+        "exc_top1": 0,
+        "exc_hits_5": 0,
+        "top5": [
+          {
+            "rank": 1,
+            "file_id": "VN_004",
+            "instrument": "Violin",
+            "excitation_method": "Bowed",
+            "cosine": 0.599855
+          },
+          {
+            "rank": 2,
+            "file_id": "VN_031",
+            "instrument": "Violin",
+            "excitation_method": "Bowed",
+            "cosine": 0.567768
+          },
+          {
+            "rank": 3,
+            "file_id": "VA_036",
+            "instrument": "Viola",
+            "excitation_method": "Bowed",
+            "cosine": 0.498839
+          },
+          {
+            "rank": 4,
+            "file_id": "VA_038",
+            "instrument": "Viola",
+            "excitation_method": "Bowed",
+            "cosine": 0.472555
+          },
+          {
+            "rank": 5,
+            "file_id": "VN_027",
+            "instrument": "Violin",
+            "excitation_method": "Bowed",
+            "cosine": 0.469794
+          }
+        ]
+      },
+      {
+        "filename": "karoryfer-guitar-c3_vl2_rr1_1.wav",
+        "split": "validation",
+        "instrument": "Guitar",
+        "excitation_method": "Plucked",
+        "duration_s": 7.0313,
+        "inst_top1": 1,
+        "inst_hits_5": 4,
+        "exc_top1": 1,
+        "exc_hits_5": 5,
+        "top5": [
+          {
+            "rank": 1,
+            "file_id": "GT_017",
+            "instrument": "Guitar",
+            "excitation_method": "Plucked",
+            "cosine": 0.577766
+          },
+          {
+            "rank": 2,
+            "file_id": "BJ_020",
+            "instrument": "Banjo",
+            "excitation_method": "Plucked",
+            "cosine": 0.560016
+          },
+          {
+            "rank": 3,
+            "file_id": "GT_019",
+            "instrument": "Guitar",
+            "excitation_method": "Plucked",
+            "cosine": 0.541885
+          },
+          {
+            "rank": 4,
+            "file_id": "GT_005",
+            "instrument": "Guitar",
+            "excitation_method": "Plucked",
+            "cosine": 0.540019
+          },
+          {
+            "rank": 5,
+            "file_id": "GT_029",
+            "instrument": "Guitar",
+            "excitation_method": "Plucked",
+            "cosine": 0.536802
+          }
+        ]
+      },
+      {
+        "filename": "karoryfer-guitar-c4_vl2_rr1_1.wav",
+        "split": "validation",
+        "instrument": "Guitar",
+        "excitation_method": "Plucked",
+        "duration_s": 7.0313,
+        "inst_top1": 1,
+        "inst_hits_5": 5,
+        "exc_top1": 1,
+        "exc_hits_5": 5,
+        "top5": [
+          {
+            "rank": 1,
+            "file_id": "GT_001",
+            "instrument": "Guitar",
+            "excitation_method": "Plucked",
+            "cosine": 0.606417
+          },
+          {
+            "rank": 2,
+            "file_id": "GT_007",
+            "instrument": "Guitar",
+            "excitation_method": "Plucked",
+            "cosine": 0.591338
+          },
+          {
+            "rank": 3,
+            "file_id": "GT_005",
+            "instrument": "Guitar",
+            "excitation_method": "Plucked",
+            "cosine": 0.565589
+          },
+          {
+            "rank": 4,
+            "file_id": "GT_039",
+            "instrument": "Guitar",
+            "excitation_method": "Plucked",
+            "cosine": 0.539567
+          },
+          {
+            "rank": 5,
+            "file_id": "GT_075",
+            "instrument": "Guitar",
+            "excitation_method": "Plucked",
+            "cosine": 0.531901
+          }
+        ]
+      },
+      {
+        "filename": "karoryfer-guitar-e2_vl2_rr1_1.wav",
+        "split": "validation",
+        "instrument": "Guitar",
+        "excitation_method": "Plucked",
+        "duration_s": 7.9688,
+        "inst_top1": 1,
+        "inst_hits_5": 4,
+        "exc_top1": 1,
+        "exc_hits_5": 4,
+        "top5": [
+          {
+            "rank": 1,
+            "file_id": "GT_001",
+            "instrument": "Guitar",
+            "excitation_method": "Plucked",
+            "cosine": 0.593717
+          },
+          {
+            "rank": 2,
+            "file_id": "GT_039",
+            "instrument": "Guitar",
+            "excitation_method": "Plucked",
+            "cosine": 0.534399
+          },
+          {
+            "rank": 3,
+            "file_id": "GT_044",
+            "instrument": "Guitar",
+            "excitation_method": "Plucked",
+            "cosine": 0.513641
+          },
+          {
+            "rank": 4,
+            "file_id": "VC_043",
+            "instrument": "Cello",
+            "excitation_method": "Bowed",
+            "cosine": 0.504177
+          },
+          {
+            "rank": 5,
+            "file_id": "GT_045",
+            "instrument": "Guitar",
+            "excitation_method": "Plucked",
+            "cosine": 0.502534
+          }
+        ]
+      },
+      {
+        "filename": "vsco-violin-LLVln_ArcoVib_A3_f.wav",
+        "split": "validation",
+        "instrument": "Violin",
+        "excitation_method": "Bowed",
+        "duration_s": 16.2383,
+        "inst_top1": 1,
+        "inst_hits_5": 2,
+        "exc_top1": 1,
+        "exc_hits_5": 5,
+        "top5": [
+          {
+            "rank": 1,
+            "file_id": "VN_031",
+            "instrument": "Violin",
+            "excitation_method": "Bowed",
+            "cosine": 0.752761
+          },
+          {
+            "rank": 2,
+            "file_id": "VN_030",
+            "instrument": "Violin",
+            "excitation_method": "Bowed",
+            "cosine": 0.689954
+          },
+          {
+            "rank": 3,
+            "file_id": "VA_038",
+            "instrument": "Viola",
+            "excitation_method": "Bowed",
+            "cosine": 0.650673
+          },
+          {
+            "rank": 4,
+            "file_id": "VA_036",
+            "instrument": "Viola",
+            "excitation_method": "Bowed",
+            "cosine": 0.633252
+          },
+          {
+            "rank": 5,
+            "file_id": "VA_035",
+            "instrument": "Viola",
+            "excitation_method": "Bowed",
+            "cosine": 0.539724
+          }
+        ]
+      },
+      {
+        "filename": "vsco-violin-LLVln_Pizz_A5_f_RR1.wav",
+        "split": "validation",
+        "instrument": "Violin",
+        "excitation_method": "Plucked",
+        "duration_s": 1.8694,
+        "inst_top1": 1,
+        "inst_hits_5": 2,
+        "exc_top1": 0,
+        "exc_hits_5": 2,
+        "top5": [
+          {
+            "rank": 1,
+            "file_id": "VN_031",
+            "instrument": "Violin",
+            "excitation_method": "Bowed",
+            "cosine": 0.528959
+          },
+          {
+            "rank": 2,
+            "file_id": "VN_004",
+            "instrument": "Violin",
+            "excitation_method": "Bowed",
+            "cosine": 0.524487
+          },
+          {
+            "rank": 3,
+            "file_id": "VA_036",
+            "instrument": "Viola",
+            "excitation_method": "Bowed",
+            "cosine": 0.492359
+          },
+          {
+            "rank": 4,
+            "file_id": "BJ_005",
+            "instrument": "Banjo",
+            "excitation_method": "Plucked",
+            "cosine": 0.470945
+          },
+          {
+            "rank": 5,
+            "file_id": "MD_004",
+            "instrument": "Mandolin",
+            "excitation_method": "Plucked",
+            "cosine": 0.422633
+          }
+        ]
+      },
+      {
+        "filename": "vsco-violin-LLVln_ArcoVib_C4_f.wav",
+        "split": "validation",
+        "instrument": "Violin",
+        "excitation_method": "Bowed",
+        "duration_s": 13.232,
+        "inst_top1": 0,
+        "inst_hits_5": 3,
+        "exc_top1": 1,
+        "exc_hits_5": 5,
+        "top5": [
+          {
+            "rank": 1,
+            "file_id": "VA_028",
+            "instrument": "Viola",
+            "excitation_method": "Bowed",
+            "cosine": 0.58731
+          },
+          {
+            "rank": 2,
+            "file_id": "VN_026",
+            "instrument": "Violin",
+            "excitation_method": "Bowed",
+            "cosine": 0.572921
+          },
+          {
+            "rank": 3,
+            "file_id": "VN_039",
+            "instrument": "Violin",
+            "excitation_method": "Bowed",
+            "cosine": 0.538464
+          },
+          {
+            "rank": 4,
+            "file_id": "VA_063",
+            "instrument": "Viola",
+            "excitation_method": "Bowed",
+            "cosine": 0.514814
+          },
+          {
+            "rank": 5,
+            "file_id": "VN_025",
+            "instrument": "Violin",
+            "excitation_method": "Bowed",
+            "cosine": 0.508064
+          }
+        ]
+      },
+      {
+        "filename": "vsco-violin-LLVln_ArcoVib_E4_f.wav",
+        "split": "validation",
+        "instrument": "Violin",
+        "excitation_method": "Bowed",
+        "duration_s": 13.6991,
+        "inst_top1": 1,
+        "inst_hits_5": 3,
+        "exc_top1": 1,
+        "exc_hits_5": 5,
+        "top5": [
+          {
+            "rank": 1,
+            "file_id": "VN_043",
+            "instrument": "Violin",
+            "excitation_method": "Bowed",
+            "cosine": 0.601817
+          },
+          {
+            "rank": 2,
+            "file_id": "VA_038",
+            "instrument": "Viola",
+            "excitation_method": "Bowed",
+            "cosine": 0.58089
+          },
+          {
+            "rank": 3,
+            "file_id": "VA_041",
+            "instrument": "Viola",
+            "excitation_method": "Bowed",
+            "cosine": 0.543268
+          },
+          {
+            "rank": 4,
+            "file_id": "VN_030",
+            "instrument": "Violin",
+            "excitation_method": "Bowed",
+            "cosine": 0.540833
+          },
+          {
+            "rank": 5,
+            "file_id": "VN_044",
+            "instrument": "Violin",
+            "excitation_method": "Bowed",
+            "cosine": 0.523291
+          }
+        ]
+      },
+      {
+        "filename": "vsco-violin-LLVln_Pizz_G3_f_RR1.wav",
+        "split": "validation",
+        "instrument": "Violin",
+        "excitation_method": "Plucked",
+        "duration_s": 4.0174,
+        "inst_top1": 0,
+        "inst_hits_5": 0,
+        "exc_top1": 1,
+        "exc_hits_5": 5,
+        "top5": [
+          {
+            "rank": 1,
+            "file_id": "GT_029",
+            "instrument": "Guitar",
+            "excitation_method": "Plucked",
+            "cosine": 0.648484
+          },
+          {
+            "rank": 2,
+            "file_id": "GT_032",
+            "instrument": "Guitar",
+            "excitation_method": "Plucked",
+            "cosine": 0.611712
+          },
+          {
+            "rank": 3,
+            "file_id": "GT_031",
+            "instrument": "Guitar",
+            "excitation_method": "Plucked",
+            "cosine": 0.610016
+          },
+          {
+            "rank": 4,
+            "file_id": "GT_051",
+            "instrument": "Guitar",
+            "excitation_method": "Plucked",
+            "cosine": 0.602232
+          },
+          {
+            "rank": 5,
+            "file_id": "GT_055",
+            "instrument": "Guitar",
+            "excitation_method": "Plucked",
+            "cosine": 0.586686
+          }
+        ]
+      },
+      {
+        "filename": "vsco-violin-LLVln_Pizz_G4_f_RR1.wav",
+        "split": "validation",
+        "instrument": "Violin",
+        "excitation_method": "Plucked",
+        "duration_s": 1.2993,
+        "inst_top1": 0,
+        "inst_hits_5": 0,
+        "exc_top1": 1,
+        "exc_hits_5": 5,
+        "top5": [
+          {
+            "rank": 1,
+            "file_id": "GT_005",
+            "instrument": "Guitar",
+            "excitation_method": "Plucked",
+            "cosine": 0.598019
+          },
+          {
+            "rank": 2,
+            "file_id": "GT_029",
+            "instrument": "Guitar",
+            "excitation_method": "Plucked",
+            "cosine": 0.569011
+          },
+          {
+            "rank": 3,
+            "file_id": "GT_031",
+            "instrument": "Guitar",
+            "excitation_method": "Plucked",
+            "cosine": 0.561546
+          },
+          {
+            "rank": 4,
+            "file_id": "BJ_071",
+            "instrument": "Banjo",
+            "excitation_method": "Plucked",
+            "cosine": 0.533579
+          },
+          {
+            "rank": 5,
+            "file_id": "GT_074",
+            "instrument": "Guitar",
+            "excitation_method": "Plucked",
+            "cosine": 0.51369
+          }
+        ]
+      }
+    ]
+  },
+  "demo_files": [
+    {
+      "path": "test_audio/Violin-440Hz.ogg",
+      "label": "Violin",
+      "excitation_method": "Bowed",
+      "duration_s": 4.1739,
+      "plucked_in_top5": 0,
+      "top5": [
+        {
+          "rank": 1,
+          "file_id": "VN_031",
+          "instrument": "Violin",
+          "excitation_method": "Bowed",
+          "pitch": "A4",
+          "cosine": 0.65419
+        },
+        {
+          "rank": 2,
+          "file_id": "VA_036",
+          "instrument": "Viola",
+          "excitation_method": "Bowed",
+          "pitch": "A4",
+          "cosine": 0.65319
+        },
+        {
+          "rank": 3,
+          "file_id": "VA_038",
+          "instrument": "Viola",
+          "excitation_method": "Bowed",
+          "pitch": "A4",
+          "cosine": 0.589427
+        },
+        {
+          "rank": 4,
+          "file_id": "VA_035",
+          "instrument": "Viola",
+          "excitation_method": "Bowed",
+          "pitch": "A4",
+          "cosine": 0.580692
+        },
+        {
+          "rank": 5,
+          "file_id": "VN_004",
+          "instrument": "Violin",
+          "excitation_method": "Bowed",
+          "pitch": "A3",
+          "cosine": 0.509182
+        }
+      ]
+    },
+    {
+      "path": "test_audio/BKCtbss_SusNV_A1_v3_rr1.wav",
+      "label": "Double Bass",
+      "excitation_method": "Bowed",
+      "duration_s": 13.5088,
+      "plucked_in_top5": 0,
+      "top5": [
+        {
+          "rank": 1,
+          "file_id": "DB_059",
+          "instrument": "Double Bass",
+          "excitation_method": "Bowed",
+          "pitch": "G#1",
+          "cosine": 0.716309
+        },
+        {
+          "rank": 2,
+          "file_id": "DB_062",
+          "instrument": "Double Bass",
+          "excitation_method": "Bowed",
+          "pitch": "G#1",
+          "cosine": 0.695001
+        },
+        {
+          "rank": 3,
+          "file_id": "DB_011",
+          "instrument": "Double Bass",
+          "excitation_method": "Bowed",
+          "pitch": "D1",
+          "cosine": 0.679779
+        },
+        {
+          "rank": 4,
+          "file_id": "DB_058",
+          "instrument": "Double Bass",
+          "excitation_method": "Bowed",
+          "pitch": "G#1",
+          "cosine": 0.672836
+        },
+        {
+          "rank": 5,
+          "file_id": "DB_018",
+          "instrument": "Double Bass",
+          "excitation_method": "Bowed",
+          "pitch": "D#1",
+          "cosine": 0.667875
+        }
+      ]
+    },
+    {
+      "path": "test_audio/KSHarp_A2_mf1.wav",
+      "label": "Harp (ngoài kho)",
+      "excitation_method": "Plucked",
+      "duration_s": 11.3811,
+      "plucked_in_top5": 4,
+      "top5": [
+        {
+          "rank": 1,
+          "file_id": "GT_013",
+          "instrument": "Guitar",
+          "excitation_method": "Plucked",
+          "pitch": "A#2",
+          "cosine": 0.53517
+        },
+        {
+          "rank": 2,
+          "file_id": "GT_015",
+          "instrument": "Guitar",
+          "excitation_method": "Plucked",
+          "pitch": "B2",
+          "cosine": 0.529049
+        },
+        {
+          "rank": 3,
+          "file_id": "GT_045",
+          "instrument": "Guitar",
+          "excitation_method": "Plucked",
+          "pitch": "D#4",
+          "cosine": 0.525436
+        },
+        {
+          "rank": 4,
+          "file_id": "GT_072",
+          "instrument": "Guitar",
+          "excitation_method": "Plucked",
+          "pitch": "E3",
+          "cosine": 0.512144
+        },
+        {
+          "rank": 5,
+          "file_id": "DB_047",
+          "instrument": "Double Bass",
+          "excitation_method": "Bowed",
+          "pitch": "G1",
+          "cosine": 0.507289
+        }
+      ]
+    },
+    {
+      "path": "test_audio/KSHarp_A4_mf1.wav",
+      "label": "Harp (ngoài kho)",
+      "excitation_method": "Plucked",
+      "duration_s": 12.1518,
+      "plucked_in_top5": 5,
+      "top5": [
+        {
+          "rank": 1,
+          "file_id": "GT_074",
+          "instrument": "Guitar",
+          "excitation_method": "Plucked",
+          "pitch": "A3",
+          "cosine": 0.715286
+        },
+        {
+          "rank": 2,
+          "file_id": "BJ_071",
+          "instrument": "Banjo",
+          "excitation_method": "Plucked",
+          "pitch": "G#3",
+          "cosine": 0.640158
+        },
+        {
+          "rank": 3,
+          "file_id": "GT_057",
+          "instrument": "Guitar",
+          "excitation_method": "Plucked",
+          "pitch": "A4",
+          "cosine": 0.585852
+        },
+        {
+          "rank": 4,
+          "file_id": "GT_005",
+          "instrument": "Guitar",
+          "excitation_method": "Plucked",
+          "pitch": "F#2",
+          "cosine": 0.574562
+        },
+        {
+          "rank": 5,
+          "file_id": "GT_055",
+          "instrument": "Guitar",
+          "excitation_method": "Plucked",
+          "pitch": "G#4",
+          "cosine": 0.562289
+        }
+      ]
+    },
+    {
+      "path": "test_audio/external/vcsl-dan-tranh-Csharp2-mf-1.wav",
+      "label": "Đàn tranh (ngoài kho)",
+      "excitation_method": "Plucked",
+      "duration_s": 6.669,
+      "plucked_in_top5": 5,
+      "top5": [
+        {
+          "rank": 1,
+          "file_id": "GT_007",
+          "instrument": "Guitar",
+          "excitation_method": "Plucked",
+          "pitch": "G2",
+          "cosine": 0.711259
+        },
+        {
+          "rank": 2,
+          "file_id": "GT_001",
+          "instrument": "Guitar",
+          "excitation_method": "Plucked",
+          "pitch": "E2",
+          "cosine": 0.612074
+        },
+        {
+          "rank": 3,
+          "file_id": "BJ_020",
+          "instrument": "Banjo",
+          "excitation_method": "Plucked",
+          "pitch": "C3",
+          "cosine": 0.608142
+        },
+        {
+          "rank": 4,
+          "file_id": "BJ_033",
+          "instrument": "Banjo",
+          "excitation_method": "Plucked",
+          "pitch": "D3",
+          "cosine": 0.595347
+        },
+        {
+          "rank": 5,
+          "file_id": "GT_043",
+          "instrument": "Guitar",
+          "excitation_method": "Plucked",
+          "pitch": "D4",
+          "cosine": 0.587451
+        }
+      ]
+    },
+    {
+      "path": "test_audio/external/vcsl-dan-tranh-Csharp4-mf-1.wav",
+      "label": "Đàn tranh (ngoài kho)",
+      "excitation_method": "Plucked",
+      "duration_s": 5.8727,
+      "plucked_in_top5": 4,
+      "top5": [
+        {
+          "rank": 1,
+          "file_id": "GT_075",
+          "instrument": "Guitar",
+          "excitation_method": "Plucked",
+          "pitch": "D4",
+          "cosine": 0.602091
+        },
+        {
+          "rank": 2,
+          "file_id": "GT_007",
+          "instrument": "Guitar",
+          "excitation_method": "Plucked",
+          "pitch": "G2",
+          "cosine": 0.55604
+        },
+        {
+          "rank": 3,
+          "file_id": "GT_005",
+          "instrument": "Guitar",
+          "excitation_method": "Plucked",
+          "pitch": "F#2",
+          "cosine": 0.482196
+        },
+        {
+          "rank": 4,
+          "file_id": "VN_022",
+          "instrument": "Violin",
+          "excitation_method": "Bowed",
+          "pitch": "C4",
+          "cosine": 0.470143
+        },
+        {
+          "rank": 5,
+          "file_id": "GT_074",
+          "instrument": "Guitar",
+          "excitation_method": "Plucked",
+          "pitch": "A3",
+          "cosine": 0.465524
+        }
+      ]
+    }
+  ]
+}

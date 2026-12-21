@@ -3,31 +3,44 @@ import unittest
 from pathlib import Path
 
 import numpy as np
-import librosa
 from audioread import NoBackendError
 from scipy.io.wavfile import write
 
-from app.features import (SR, FRAME, HOP, N_FFT, extract_features, normalize_query,
-                          normalize_reference, impute_features, spectrum_features)
+from app.features import (
+    FEATURE_CATALOG,
+    FRAME,
+    HOP,
+    LOG1P_INDICES,
+    N_FFT,
+    SR,
+    extract_features,
+    impute_features,
+    impute_raw_features,
+    normalize_query,
+    normalize_reference,
+    spectrum_features,
+    transform_features,
+)
 
 
 class FeatureTests(unittest.TestCase):
-    def test_default_extraction_applies_three_stages_and_keeps_raw_features(self):
+    def test_v6_keeps_full_signal_duration_and_active_mask(self):
         tone = 0.3 * np.sin(2 * np.pi * 440 * np.arange(4 * SR) / SR)
         signal = np.r_[np.zeros(SR), tone, np.zeros(SR)]
-        trimmed, _ = librosa.effects.trim(signal, top_db=35, frame_length=1024, hop_length=HOP)
-        processed = trimmed[:3 * SR]
-        processed = processed * (0.95 / np.max(np.abs(processed)))
         with tempfile.TemporaryDirectory() as directory:
             original = Path(directory) / "original.wav"
-            preprocessed = Path(directory) / "preprocessed.wav"
+            tone_only = Path(directory) / "tone_only.wav"
             write(original, SR, signal)
-            write(preprocessed, SR, processed)
+            write(tone_only, SR, tone)
             measured, duration = extract_features(original)
-            expected, _ = extract_features(preprocessed, preprocessing=None)
+            expected_tone, _ = extract_features(tone_only)
         self.assertEqual(duration, 6.0)
         self.assertEqual(measured.shape, (90,))
-        np.testing.assert_allclose(measured, expected)
+        # Không cắt lặng biên & không cắt 3 giây: 10% cuối (0.6s) là im lặng nên tail_ratio ~ 0.
+        self.assertLess(measured[88], 1e-6)
+        # RMS mask (-35 dB) bỏ qua khung lặng nên Centroid & Rolloff bám sát tín hiệu tone gốc.
+        self.assertAlmostEqual(measured[76], expected_tone[76], delta=10.0)
+        self.assertAlmostEqual(measured[78], 452.2, delta=25.0)
 
     def test_real_dataset_and_self_retrieval(self):
         samples = [next(folder.glob("*.mp3")) for folder in sorted(Path("dataset").iterdir()) if folder.is_dir()]
@@ -39,35 +52,47 @@ class FeatureTests(unittest.TestCase):
         for index, vector in enumerate(raw):
             scores = embeddings @ normalize_query(vector, mean, scale)
             self.assertEqual(int(np.argmax(scores)), index)
-            self.assertAlmostEqual(float(scores[index]), 1, places=6)
+            self.assertAlmostEqual(float(scores[index]), 1.0, places=6)
 
-    def test_report_formulas_on_synthetic_tone(self):
-        # Independent direct formula checks prevent returning to library defaults.
+    def test_report_v6_formulas_on_synthetic_tone(self):
         self.assertEqual((FRAME, HOP, N_FFT), (551, 220, 1024))
         y = np.sin(2 * np.pi * 440 * np.arange(SR) / SR)
         result = spectrum_features(y)
-        frames = np.stack([y[start:start+551] for start in range(0, len(y)-550, 220)], axis=1)
+        frames = np.stack([y[start:start + 551] for start in range(0, len(y) - 550, 220)], axis=1)
         spec = np.abs(np.fft.rfft(frames * np.hamming(551)[:, None], n=1024, axis=0))
-        np.testing.assert_allclose(result['chroma'].sum(axis=0), 1)
-        self.assertEqual(int(np.argmax(result['chroma'].mean(axis=1))), 9)
-        np.testing.assert_allclose(result['flux'], np.linalg.norm(np.diff(spec, axis=1), axis=0))
+        np.testing.assert_allclose(result["chroma"].sum(axis=0), 1.0)
+        self.assertEqual(int(np.argmax(result["chroma"].mean(axis=1))), 9)
+        # v6 quy định Flux là tổng bình phương hiệu phổ biên độ (không lấy căn bậc hai).
+        np.testing.assert_allclose(result["flux"], np.sum(np.diff(spec, axis=1) ** 2, axis=0))
         expected = np.exp(np.mean(np.log(spec + 1e-12), axis=0)) / (spec.mean(axis=0) + 1e-12)
-        np.testing.assert_allclose(result['flatness'], expected)
+        np.testing.assert_allclose(result["flatness"], expected)
         crossings = np.sum(np.diff(frames >= 0, axis=0), axis=0) / 550
-        np.testing.assert_allclose(result['zcr'], crossings)
+        np.testing.assert_allclose(result["zcr"], crossings)
 
-    def test_missing_values_use_reference_statistics(self):
+    def test_missing_values_use_reference_statistics_and_log_domain(self):
         raw = np.zeros((3, 90))
-        raw[:, 87] = [2, np.nan, 4]
-        raw[:, 89] = np.nan  # all missing: explicit zero-variance fallback
+        raw[:, 86] = [0.0, np.nan, np.expm1(2.0)]  # log1p index -> mean(T) = 1.0
+        raw[:, 87] = [2.0, np.nan, 4.0]             # linear index -> mean = 3.0
+        raw[:, 89] = np.nan                         # all missing -> fallback 0
         mean, scale, embedded = normalize_reference(raw)
-        self.assertEqual(mean[87], 3)
-        self.assertEqual(mean[89], 0)
-        filled = impute_features(raw, mean)
-        self.assertEqual(filled[1, 87], 3)
-        self.assertTrue(np.isfinite(filled).all())
+        self.assertAlmostEqual(mean[86], 1.0, places=6)
+        self.assertAlmostEqual(mean[87], 3.0, places=6)
+        self.assertEqual(mean[89], 0.0)
+        filled_t = impute_features(transform_features(raw), mean)
+        self.assertAlmostEqual(filled_t[1, 86], 1.0, places=6)
+        filled_raw = impute_raw_features(raw[1], mean)
+        self.assertAlmostEqual(filled_raw[86], np.expm1(1.0), places=6)
+        self.assertAlmostEqual(filled_raw[87], 3.0, places=6)
+        self.assertTrue(np.isfinite(filled_raw).all())
         self.assertTrue(np.isfinite(embedded).all())
         np.testing.assert_allclose(normalize_query(raw[1], mean, scale), embedded[1])
+        self.assertIn(86, LOG1P_INDICES)
+
+    def test_feature_catalog_covers_all_90_dimensions(self):
+        self.assertEqual(len(FEATURE_CATALOG), 90)
+        self.assertEqual([r["dim_index"] for r in FEATURE_CATALOG], list(range(1, 91)))
+        self.assertTrue(all(r["role"] in {"Tương đồng", "Phân biệt"} for r in FEATURE_CATALOG))
+        self.assertTrue(all(r["formula"] and r["purpose"] and r["column_name"] for r in FEATURE_CATALOG))
 
     def test_silence_rejected(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -88,13 +113,13 @@ class FeatureTests(unittest.TestCase):
 
     def test_constant_dimensions_do_not_affect_new_queries(self):
         raw = np.zeros((3, 90))
-        raw[:, 0] = [-1, 0, 1]
+        raw[:, 0] = [-1.0, 0.0, 1.0]
         mean, scale, _ = normalize_reference(raw)
         query = raw[2].copy()
-        query[1:] = 100
+        query[1:] = 100.0
         normalized = normalize_query(query, mean, scale)
-        np.testing.assert_array_equal(normalized[1:], 0)
-        self.assertAlmostEqual(normalized[0], 1)
+        np.testing.assert_array_equal(normalized[1:], 0.0)
+        self.assertAlmostEqual(normalized[0], 1.0, places=6)
 
 
 if __name__ == "__main__":

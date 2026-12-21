@@ -4,95 +4,213 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f7f6f2">
-  <title>Hồi âm — Tìm kiếm nhạc cụ bộ dây</title>
+  <title>Hồi âm — CSDL & Tìm kiếm nhạc cụ bộ dây</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
   <style>
-    :root{--paper:#f7f6f2;--ink:#22241e;--muted:#7b7c70;--line:#deddd4;--green:#254438;--soft:#ebece5;--gold:#ae8151;--mono:'DM Mono',monospace;--serif:'Playfair Display',Georgia,serif;--sans:'DM Sans',sans-serif}
-    *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px var(--sans);min-height:100vh}button{font:inherit}.topbar{height:66px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(32px,calc((100vw - 1056px)/2))}.brand{display:flex;gap:11px;align-items:center;text-decoration:none;color:inherit;font-weight:700;letter-spacing:.01em}.brandmark{width:28px;height:28px;border-radius:50%;background:var(--green);display:grid;place-items:center;color:white}.brandmark svg{width:17px}.topmeta{font:11px var(--mono);letter-spacing:.11em;text-transform:uppercase;color:var(--muted)}main{max-width:1056px;margin:0 auto;padding:82px 32px 74px}.eyebrow{font:11px var(--mono);letter-spacing:.15em;text-transform:uppercase;color:#777c69;display:flex;align-items:center;gap:10px}.eyebrow:before{content:'';width:24px;height:1px;background:#92937e}h1{font:500 clamp(46px,7vw,76px)/1.03 var(--serif);letter-spacing:-.045em;margin:22px 0 16px;max-width:690px}h1 em{font-weight:500;color:#506451}.intro{color:#77776d;font-size:16px;line-height:1.7;max-width:550px;margin:0 0 38px}.search-card{border:1px solid #d9d8cf;background:#fffefa;border-radius:4px;padding:29px 32px 25px;box-shadow:0 12px 34px #32291a09}.card-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:21px}.card-heading h2{margin:0;font-size:15px;font-weight:600}.limit{font:10px var(--mono);letter-spacing:.08em;color:var(--muted);border:1px solid var(--line);border-radius:2px;padding:5px 8px}.dropzone{border:1px dashed #cfcec2;background:#faf9f5;min-height:193px;display:flex;align-items:center;justify-content:center;text-align:center;padding:26px;cursor:pointer;transition:border-color .18s,background .18s}.dropzone:hover,.dropzone.drag{border-color:#71816d;background:#f2f4ed}.drop-inner{display:flex;flex-direction:column;align-items:center}.upload-icon{width:38px;height:38px;border:1px solid #dcdacf;border-radius:50%;display:grid;place-items:center;color:var(--green);margin-bottom:13px}.upload-icon svg{width:17px}.drop-title{font-weight:600;font-size:14px}.drop-sub{color:#929186;font-size:12px;margin-top:6px}.filename{margin-top:11px;color:var(--green);font:11px var(--mono);max-width:480px;overflow-wrap:anywhere}.actions{display:flex;align-items:center;justify-content:space-between;margin-top:17px}.formats{font:10px var(--mono);color:#969489;letter-spacing:.05em}.submit{border:0;background:var(--green);color:white;padding:12px 18px;border-radius:2px;display:flex;align-items:center;gap:12px;font-size:12px;font-weight:600;cursor:pointer;transition:background .2s}.submit:hover{background:#315c49}.submit:disabled{opacity:.5;cursor:wait}.submit svg{width:14px}.error{display:none;margin-top:14px;padding:11px 13px;background:#f7edeb;color:#874b40;font-size:12px;line-height:1.5}.results{margin-top:48px}.results-head{display:flex;align-items:flex-end;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:0}.results-head h2{font:500 27px var(--serif);margin:0;letter-spacing:-.025em}.results-meta{font:10px var(--mono);color:var(--muted);letter-spacing:.1em;text-transform:uppercase}.result-row{display:grid;grid-template-columns:43px minmax(160px,1fr) minmax(185px,.75fr) 122px;gap:15px;align-items:center;padding:17px 8px;border-bottom:1px solid var(--line);animation:appear .32s both}.result-row:nth-child(2){animation-delay:.04s}.result-row:nth-child(3){animation-delay:.08s}.result-row:nth-child(4){animation-delay:.12s}.result-row:nth-child(5){animation-delay:.16s}.result-row:nth-child(6){animation-delay:.2s}@keyframes appear{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}.rank{font:12px var(--mono);color:#929184}.rank.top{color:var(--gold)}.track{min-width:0}.track-name{font-size:13px;font-weight:600;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}.track-sub{font:10px var(--mono);color:#969489;margin-top:5px}.instrument{text-align:right}.instrument-name{font-size:12px;color:#47483f}.instrument-sub{font-size:10px;color:#99988d;margin-top:4px}.play{display:flex;align-items:center;gap:9px}.play-btn{width:31px;height:31px;border:1px solid #d9d8cf;border-radius:50%;background:transparent;color:var(--green);display:grid;place-items:center;cursor:pointer;flex:none}.play-btn:hover,.play-btn.playing{background:var(--green);color:white}.play-btn svg{width:11px;height:11px}.meter-label{display:flex;justify-content:space-between;font:9px var(--mono);color:#85857a;margin-bottom:6px}@media(max-width:620px){.topbar{padding:0 20px}.topmeta{font-size:9px}main{padding:57px 19px 45px}.search-card{padding:23px 19px 19px}.result-row{grid-template-columns:27px minmax(100px,1fr) 93px;gap:9px;padding:15px 3px}.instrument{display:none}.play{justify-content:flex-end}.track-sub{font-size:9px}.intro{font-size:14px}}
-    .query-preview{margin-top:16px}
-    .query-preview strong{display:block;font-size:14px;margin-bottom:8px}
-    .query-preview audio{display:block;width:100%}
+    :root{--paper:#f7f6f2;--ink:#22241e;--muted:#65665a;--line:#deddd4;--green:#254438;--soft:#ebece5;--gold:#ae8151;--mono:'DM Mono',monospace;--serif:'Playfair Display',Georgia,serif;--sans:'DM Sans',sans-serif}
+    *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px var(--sans);min-height:100vh}button,select{font:inherit}
+    .topbar{height:66px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(32px,calc((100vw - 1100px)/2))}
+    .brand{display:flex;gap:11px;align-items:center;text-decoration:none;color:inherit;font-weight:700;letter-spacing:.01em}
+    .brandmark{width:28px;height:28px;border-radius:50%;background:var(--green);display:grid;place-items:center;color:white}.brandmark svg{width:17px}
+    .topmeta{font:11px var(--mono);letter-spacing:.11em;text-transform:uppercase;color:var(--muted)}
+    main{max-width:1100px;margin:0 auto;padding:64px 32px 74px}
+    .eyebrow{font:11px var(--mono);letter-spacing:.15em;text-transform:uppercase;color:#777c69;display:flex;align-items:center;gap:10px}
+    .eyebrow:before{content:'';width:24px;height:1px;background:#92937e}
+    h1{font:500 clamp(42px,6vw,70px)/1.04 var(--serif);letter-spacing:-.04em;margin:20px 0 14px;max-width:740px}h1 em{font-weight:500;color:#506451}
+    .intro{color:#5e5f54;font-size:15.5px;line-height:1.68;max-width:640px;margin:0 0 34px}
+    .search-card{border:1px solid #d9d8cf;background:#fffefa;border-radius:4px;padding:28px 30px 24px;box-shadow:0 12px 34px #32291a09}
+    .card-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}
+    .card-heading h2{margin:0;font-size:15px;font-weight:600}
+    .limit{font:10px var(--mono);letter-spacing:.08em;color:var(--muted);border:1px solid var(--line);border-radius:2px;padding:5px 8px}
+    .dropzone{border:1px dashed #cfcec2;background:#faf9f5;min-height:180px;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;cursor:pointer;transition:border-color .18s,background .18s}
+    .dropzone:hover,.dropzone.drag{border-color:#71816d;background:#f2f4ed}
     .dropzone input{display:block;position:absolute;width:1px;height:1px;opacity:0}
     .dropzone:focus-within,:focus-visible{outline:2px solid var(--green);outline-offset:3px}
-    .drop-sub,.formats,.footnote,.meter-label,.track-sub,.instrument-sub{color:#65665a}
-    .submit,.play-btn,summary{min-height:44px}
-    .play-btn{width:44px}
-    .play{position:relative}
-    .meter-label{display:grid;gap:3px;margin:0;font:11px var(--mono)}
-    .results-meta{text-align:right;text-transform:none;letter-spacing:.02em;overflow-wrap:anywhere}
+    .drop-inner{display:flex;flex-direction:column;align-items:center}
+    .upload-icon{width:38px;height:38px;border:1px solid #dcdacf;border-radius:50%;display:grid;place-items:center;color:var(--green);margin-bottom:12px}.upload-icon svg{width:17px}
+    .drop-title{font-weight:600;font-size:14px}.drop-sub{color:var(--muted);font-size:12px;margin-top:5px}
+    .filename{margin-top:10px;color:var(--green);font:11px var(--mono);max-width:520px;overflow-wrap:anywhere}
+    .query-preview{margin-top:16px}.query-preview strong{display:block;font-size:13px;margin-bottom:6px}.query-preview audio{display:block;width:100%}
+    .actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:18px}
+    .actions-right{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+    .formats{font:10px var(--mono);color:var(--muted);letter-spacing:.05em}
+    .method-select{border:1px solid #cfcec2;background:#faf9f5;color:var(--ink);padding:10px 12px;border-radius:2px;font:12px var(--mono);min-height:44px}
+    .submit{border:0;background:var(--green);color:white;padding:12px 18px;border-radius:2px;display:flex;align-items:center;gap:10px;font-size:12.5px;font-weight:600;cursor:pointer;min-height:44px;transition:background .2s}
+    .submit:hover{background:#315c49}.submit:disabled{opacity:.5;cursor:wait}.submit svg{width:14px}
+    .error{display:none;margin-top:14px;padding:11px 13px;background:#f7edeb;color:#874b40;font-size:12.5px;line-height:1.5}
+    .results{margin-top:44px}
+    .results-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:14px}
+    .results-head h2{font:500 27px var(--serif);margin:0;letter-spacing:-.025em}
+    .results-meta{font:11px var(--mono);color:var(--muted);text-align:right}
+    .result-row{display:grid;grid-template-columns:38px minmax(180px,1fr) minmax(170px,.65fr) 150px;gap:14px;align-items:center;padding:16px 8px;border-bottom:1px solid var(--line);animation:appear .32s both}
+    @keyframes appear{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+    .rank{font:12px var(--mono);color:#929184}.rank.top{color:var(--gold);font-weight:700}
+    .track{min-width:0}.track-name{font-size:13.5px;font-weight:600;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}.track-sub{font:10.5px var(--mono);color:var(--muted);margin-top:4px}
+    .instrument{text-align:right}.instrument-name{font-size:12.5px;font-weight:600;color:#393a32}.instrument-sub{font-size:10.5px;color:var(--muted);margin-top:3px}
+    .play{display:flex;align-items:center;gap:10px;justify-content:flex-end}
+    .play-btn{width:42px;height:42px;border:1px solid #d9d8cf;border-radius:50%;background:transparent;color:var(--green);display:grid;place-items:center;cursor:pointer;flex:none}
+    .play-btn:hover,.play-btn.playing{background:var(--green);color:white}.play-btn svg{width:11px;height:11px}
+    .meter-label{display:grid;gap:2px;font:10.5px var(--mono);color:var(--muted);text-align:right}
+    .meter-label .score-val{color:var(--ink);font-weight:600}
     .playback-error{grid-column:2/-1;color:#874b40}
-    .database,.trace{margin-top:18px;border-top:1px solid var(--line);font-size:14px;line-height:1.5}
-    summary{display:list-item;cursor:pointer;padding:10px 0;color:var(--green);font-weight:600}
-    .database ul:not([hidden]){display:flex;flex-wrap:wrap;column-gap:24px;row-gap:5px;padding-left:20px}
-    .details-summary{display:flex;flex-wrap:wrap;gap:8px 22px;margin:0 0 12px}
-    .details-summary span{overflow-wrap:anywhere}
-    .trace{margin-top:24px}
-    .trace h3{margin:20px 0 8px;font-size:15px}
-    .trace p{margin:6px 0 12px}
-    .table-scroll{overflow:auto;border:1px solid var(--line);border-radius:3px}
-    .trace table{border-collapse:collapse;width:100%;text-align:left;background:#fffefa}
-    .trace th,.trace td{padding:8px 12px;border-bottom:1px solid var(--line)}
-    .trace thead,.trace tfoot{background:var(--soft)}
-    .trace td.number{text-align:right;white-space:nowrap;font:12px var(--mono)}
-    .dimension-table{min-width:530px}
-    .footnote{font-size:13px}
-    @media(max-width:620px){
-      .result-row{grid-template-columns:24px minmax(0,1fr) minmax(112px,auto)}
+    .database,.trace{margin-top:20px;border-top:1px solid var(--line);font-size:14px;line-height:1.5}
+    summary{display:list-item;cursor:pointer;padding:11px 0;color:var(--green);font-weight:600;min-height:42px}
+    .db-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:8px;margin:8px 0 16px}
+    .db-tile{border:1px solid var(--line);background:#faf9f5;padding:9px 11px;border-radius:3px;font:11.5px var(--mono)}
+    .db-tile strong{display:block;color:var(--ink);font-size:12px}.db-tile span{color:var(--muted)}
+    .trace h3,.database h3{margin:18px 0 8px;font-size:14.5px}
+    .trace p,.database p{margin:6px 0 10px}
+    .details-summary{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0 0 12px;font:12px var(--mono);color:var(--ink)}
+    .pill{background:var(--soft);padding:4px 9px;border-radius:3px}
+    .table-scroll{overflow:auto;border:1px solid var(--line);border-radius:3px;margin-bottom:10px}
+    table{border-collapse:collapse;width:100%;text-align:left;background:#fffefa;font-size:12.5px}
+    th,td{padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+    thead,tfoot{background:var(--soft)}
+    td.number,th.number{text-align:right;white-space:nowrap;font:11.5px var(--mono)}
+    .dimension-table{min-width:860px}
+    .mono{font:11.5px var(--mono)}
+    .badge{display:inline-block;padding:2px 6px;border-radius:2px;font:10.5px var(--mono);white-space:nowrap}
+    .badge-sim{background:#e3ece7;color:#234638}
+    .badge-disc{background:#f3e9dc;color:#7a4f23}
+    .footnote{font-size:12.5px;color:var(--muted)}
+    @media(max-width:720px){
+      .topbar{padding:0 18px}main{padding:42px 18px 48px}.search-card{padding:20px 18px}
+      .result-row{grid-template-columns:24px minmax(0,1fr) minmax(120px,auto)}
       .instrument{display:block;grid-column:2;grid-row:2;text-align:left}
       .play{grid-column:3;grid-row:1/3}
-      .meter-label{white-space:nowrap;gap:4px}
-      .actions{flex-wrap:wrap;gap:8px 16px}
-      .results-head{align-items:flex-start;gap:8px;flex-direction:column}
-      .results-meta{text-align:left}
+      .results-head{flex-direction:column;align-items:flex-start}.results-meta{text-align:left}
     }
-    @media(prefers-reduced-motion:reduce){.result-row{animation:none}.dropzone,.submit{transition:none}}
   </style>
 </head>
 <body>
-  <header class="topbar"><a class="brand" href="#"><span class="brandmark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 4v12M12 3v14M16 7v12M5 17l14-10"/></svg></span>Hồi âm</a><span class="topmeta">String instrument · CBIR</span></header>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brandmark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 4v12M12 3v14M16 7v12M5 17l14-10"/></svg></span>Hồi âm</a>
+    <span class="topmeta">PostgreSQL 18 · GiST cube 90D · CBIR</span>
+  </header>
   <main>
-    <div class="eyebrow">Tra cứu âm thanh · Query by example</div>
+    <div class="eyebrow">Cơ sở dữ liệu đa phương tiện · Query by example</div>
     <h1>Tìm những âm thanh<br>cùng <em>cung bậc.</em></h1>
-    <p class="intro">Tải lên một đoạn âm thanh của một nhạc cụ bộ dây, kể cả khi loại nhạc cụ đó chưa có trong kho. Hệ thống trả về năm bản thu gần nhất theo đặc trưng âm thanh.</p>
+    <p class="intro">Tải lên một đoạn âm thanh nhạc cụ bộ dây (kể cả loại chưa có trong kho). Hệ thống trích rút 90 đặc trưng <code>report-90-v6</code>, truy vấn chỉ mục đa chiều GiST <code>cube</code> trực tiếp trong PostgreSQL và trả về 5 bản thu tương đồng nhất.</p>
+
     <section class="search-card">
-      <div class="card-heading"><h2>Âm thanh truy vấn</h2><span class="limit">TỐI ĐA 50 MB</span></div>
-      <label class="dropzone" id="dropzone" for="audio-file"><input id="audio-file" type="file" aria-label="Chọn tệp âm thanh truy vấn" accept=".mp3,.wav,.flac,.ogg,.m4a,.aac,.mp4,audio/*"><span class="drop-inner"><span class="upload-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M4 15v4h16v-4"/></svg></span><span class="drop-title" id="drop-title">Thả tệp âm thanh vào đây</span><span class="drop-sub" id="drop-sub">hoặc nhấp để chọn từ thiết bị</span><span class="filename" id="filename"></span></span></label>
+      <div class="card-heading">
+        <h2>Âm thanh truy vấn</h2>
+        <span class="limit">TỐI ĐA 50 MB</span>
+      </div>
+      <label class="dropzone" id="dropzone" for="audio-file">
+        <input id="audio-file" type="file" aria-label="Chọn tệp âm thanh truy vấn" accept=".mp3,.wav,.flac,.ogg,.m4a,.aac,.mp4,audio/*">
+        <span class="drop-inner">
+          <span class="upload-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M4 15v4h16v-4"/></svg></span>
+          <span class="drop-title" id="drop-title">Thả tệp âm thanh vào đây</span>
+          <span class="drop-sub" id="drop-sub">hoặc nhấp để chọn từ thiết bị</span>
+          <span class="filename" id="filename"></span>
+        </span>
+      </label>
       <div class="query-preview" id="query-preview" hidden>
         <strong id="preview-label">Nghe thử tệp đã chọn</strong>
         <audio id="query-audio" controls preload="metadata" aria-labelledby="preview-label"></audio>
         <small id="preview-error" hidden>Trình duyệt không phát được tệp này.</small>
       </div>
       <div class="error" id="error" role="alert"></div>
-      <div class="actions"><span class="formats">MP3 · WAV · FLAC · OGG · M4A · AAC · MP4</span><button class="submit" id="submit" type="button">Tìm 5 âm thanh tương tự <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button></div>
-      <details class="database">
+      <div class="actions">
+        <span class="formats">MP3 · WAV · FLAC · OGG · M4A · AAC · MP4</span>
+        <div class="actions-right">
+          <select id="search-method" class="method-select" aria-label="Phương thức tìm kiếm trong PostgreSQL">
+            <option value="gist_knn">PostgreSQL GiST KNN (cube 90D)</option>
+            <option value="exact_sql">PostgreSQL Exact Cosine SQL</option>
+          </select>
+          <button class="submit" id="submit" type="button">Tìm 5 âm thanh tương tự <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+        </div>
+      </div>
+
+      <details class="database" id="db-panel">
         <summary><span id="database-status" role="status">Đang kiểm tra CSDL PostgreSQL…</span></summary>
         <p id="database-config" class="footnote" hidden></p>
-        <ul id="database-instruments" aria-label="Số tệp theo nhạc cụ" hidden></ul>
-      </details>
-    </section>
-    <section class="results" id="results" hidden>
-      <div class="results-head"><h2>Những kết quả gần nhất</h2><span class="results-meta" id="results-meta" role="status"></span></div>
-      <div id="result-list"></div>
-      <details class="trace" id="trace" hidden>
-        <summary>Xem đặc trưng và phép tính cosine</summary>
-        <p class="details-summary" id="query-summary"></p>
-        <h3 id="cosine-heading">Đóng góp theo nhóm cho kết quả hạng 1</h3>
-        <p>Điểm cosine là tổng các tích qᵢ × eᵢ của vector truy vấn và vector hạng 1 sau chuẩn hóa. Điểm được giới hạn trong khoảng [−1, 1] để xử lý sai số làm tròn.</p>
-        <div class="table-scroll" tabindex="0" role="region" aria-labelledby="cosine-heading">
-          <table aria-labelledby="cosine-heading">
-            <thead><tr><th scope="col">Nhóm đặc trưng</th><th scope="col">Chiều</th><th scope="col">Tổng tích</th></tr></thead>
-            <tbody id="cosine-groups"></tbody>
-            <tfoot><tr><th scope="row" colspan="2">Tổng trước giới hạn</th><td class="number" id="cosine-total"></td></tr></tfoot>
+        <h3>8 bảng quan hệ chuẩn 3NF</h3>
+        <div class="db-grid" id="db-tables"></div>
+        <h3>Hồ sơ đặc trưng trung bình theo 7 nhạc cụ (<code>v_instrument_profile</code>)</h3>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Nhạc cụ</th><th>Cơ chế</th><th class="number">Mẫu</th>
+                <th class="number">Centroid (Hz)</th><th class="number">Rolloff (Hz)</th>
+                <th class="number">Flux</th><th class="number">ZCR</th>
+                <th class="number">Attack (s)</th><th class="number">Tail</th><th class="number">Onset</th>
+              </tr>
+            </thead>
+            <tbody id="instrument-profile-body"></tbody>
           </table>
         </div>
+        <h3>Lịch sử truy vấn gần nhất (<code>query_logs</code>)</h3>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Thời gian</th><th>Tệp truy vấn</th><th>Phương thức</th>
+                <th class="number">SQL (ms)</th><th>Hạng 1</th><th class="number">Cosine</th>
+              </tr>
+            </thead>
+            <tbody id="query-logs-body"><tr><td colspan="6" class="footnote">Chưa có truy vấn nào.</td></tr></tbody>
+          </table>
+        </div>
+      </details>
+    </section>
+
+    <section class="results" id="results" hidden>
+      <div class="results-head">
+        <h2>Những kết quả gần nhất</h2>
+        <span class="results-meta" id="results-meta" role="status"></span>
+      </div>
+      <div id="result-list"></div>
+
+      <details class="trace" id="trace" hidden>
+        <summary>Xem kết quả trung gian: đặc trưng, công thức & phép tính cosine (YC4b)</summary>
+        <p class="details-summary" id="query-summary"></p>
+
+        <h3>So sánh đặc trưng vật lý trực quan (Truy vấn vs Hạng 1)</h3>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr><th>Đặc trưng</th><th>Cột DB (<code>audio_features</code>)</th><th>Đơn vị</th><th class="number">Truy vấn</th><th class="number">Hạng 1</th></tr>
+            </thead>
+            <tbody id="scalar-comparison"></tbody>
+          </table>
+        </div>
+
+        <h3 id="cosine-heading">Đóng góp theo 6 khối đặc trưng (đủ 90 chiều)</h3>
+        <p class="footnote">Điểm cosine <code>s(q, e) = Σ qᵢ × eᵢ</code>. Với vector đơn vị L2, khoảng cách Euclid <code>d</code> từ chỉ mục GiST <code>cube</code> liên hệ trực tiếp với cosine qua <code>cos = 1 − d² / 2</code>.</p>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>Nhóm đặc trưng</th><th>Chiều</th><th class="number">Tổng tích</th></tr></thead>
+            <tbody id="cosine-groups"></tbody>
+            <tfoot><tr><th colspan="2">Tổng cosine trước giới hạn</th><td class="number" id="cosine-total"></td></tr></tfoot>
+          </table>
+        </div>
+
         <details>
-          <summary id="vector-heading">Xem từng chiều đặc trưng</summary>
-          <p class="footnote">Dấu — ở cột thô biểu thị giá trị chưa đo được. Hệ thống dùng trung bình của kho để điền các giá trị này trước khi chuẩn hóa. Bốn đặc trưng thời gian chỉ hiển thị ở cột thô.</p>
-          <div class="table-scroll" tabindex="0" role="region" aria-labelledby="vector-heading">
-            <table class="dimension-table" aria-labelledby="vector-heading">
-              <thead><tr><th scope="col">Chiều</th><th scope="col">Đặc trưng</th><th scope="col">Thô xᵢ</th><th scope="col">qᵢ</th><th scope="col">eᵢ</th><th scope="col">qᵢ × eᵢ</th></tr></thead>
+          <summary>Xem chi tiết 9 nhóm con trọng số α (cấu hình <code>report-90-v6</code>)</summary>
+          <div class="table-scroll">
+            <table>
+              <thead><tr><th>Nhóm con</th><th>Chiều</th><th class="number">Trọng số α</th><th class="number">Đóng góp</th></tr></thead>
+              <tbody id="weight-groups"></tbody>
+            </table>
+          </div>
+        </details>
+
+        <details>
+          <summary id="vector-heading">Xem đủ 90 chiều đặc trưng (kèm cột DB, vai trò và công thức)</summary>
+          <p class="footnote">Dấu — ở cột thô biểu thị giá trị chưa đo được (ví dụ <code>attack_slope</code> khi <code>attack_time_s = 0</code>); hệ thống điền bằng trung bình kho đã lưu trước khi chuẩn hóa.</p>
+          <div class="table-scroll">
+            <table class="dimension-table">
+              <thead>
+                <tr>
+                  <th>Chiều</th><th>Cột DB</th><th>Đặc trưng</th><th>Vai trò</th><th>Công thức</th>
+                  <th class="number">Thô xᵢ</th><th class="number">qᵢ</th><th class="number">eᵢ</th><th class="number">qᵢ × eᵢ</th>
+                </tr>
+              </thead>
               <tbody id="query-dimensions"></tbody>
             </table>
           </div>
@@ -100,11 +218,13 @@
       </details>
     </section>
   </main>
+
   <script>
     const byId = id => document.getElementById(id);
     const input = byId('audio-file');
     const drop = byId('dropzone');
     const button = byId('submit');
+    const methodSelect = byId('search-method');
     const buttonLabel = button.innerHTML;
     const errorEl = byId('error');
     const results = byId('results');
@@ -112,41 +232,69 @@
     const trace = byId('trace');
     const preview = byId('query-audio');
     const previewError = byId('preview-error');
-    const esc = value => String(value ?? '').replace(/[&<>"']/g, char => ({
-      '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'
-    }[char]));
-    const format = new Intl.NumberFormat('vi-VN', {maximumSignificantDigits: 7});
-    const describe = value => Number.isFinite(value) ? format.format(value) : '—';
-    const scoreText = value => value.toFixed(6);
+    const esc = value => String(value ?? '').replace(/[&<>"']/g, ch => ({
+      '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+    }[ch]));
+    const fmt = new Intl.NumberFormat('vi-VN', {maximumSignificantDigits: 6});
+    const describe = value => Number.isFinite(value) ? fmt.format(value) : '—';
+    const scoreText = value => Number.isFinite(value) ? value.toFixed(6) : '—';
     let previewUrl;
 
-    async function loadDatabaseStatus() {
+    async function loadDatabaseOverview() {
       const status = byId('database-status');
       const config = byId('database-config');
       try {
-        const response = await fetch('/health', {cache: 'no-store'});
-        const health = await response.json();
-        if (!response.ok || health.status !== 'ok') {
-          throw new Error(health.detail || 'Kiểm tra cấu hình và dịch vụ PostgreSQL.');
+        const response = await fetch('/api/db-overview', {cache: 'no-store'});
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.detail || 'Chưa kết nối được PostgreSQL.');
+        const s = data.stats;
+        const gistText = s.has_gist_index ? `GiST cube ${esc(data.extension_cube || '')}` : 'Chưa có GiST';
+        status.textContent = `PostgreSQL · ${s.indexed} tệp · ${s.instruments} nhạc cụ · ${s.table_count} bảng · ${gistText}`;
+        config.textContent = `Phiên bản: ${s.feature_version} · ${s.raw_feature_dimensions} chiều thô / ${s.feature_dimensions} chiều xếp hạng · ${fmt.format(s.sample_rate)} Hz · ${data.views.length} View (${data.views.join(', ')}) · ${s.query_log_count} lượt truy vấn đã ghi log`;
+        config.hidden = false;
+
+        byId('db-tables').innerHTML = data.tables.map(t =>
+          `<div class="db-tile"><strong>${esc(t.name)}</strong><span>${t.row_count} dòng</span></div>`
+        ).join('');
+
+        byId('instrument-profile-body').innerHTML = data.instrument_profiles.map(p => `<tr>
+          <td><strong>${esc(p.instrument_name)}</strong></td>
+          <td><span class="badge ${p.primary_excitation === 'Bowed' ? 'badge-sim' : 'badge-disc'}">${esc(p.primary_excitation)}</span></td>
+          <td class="number">${p.sample_count}</td>
+          <td class="number">${describe(p.avg_centroid_hz)}</td>
+          <td class="number">${describe(p.avg_rolloff_hz)}</td>
+          <td class="number">${describe(p.avg_flux)}</td>
+          <td class="number">${describe(p.avg_zcr)}</td>
+          <td class="number">${describe(p.avg_attack_s)}</td>
+          <td class="number">${describe(p.avg_tail_ratio)}</td>
+          <td class="number">${describe(p.avg_onset_count)}</td>
+        </tr>`).join('');
+
+        const logsBody = byId('query-logs-body');
+        if (!data.recent_queries.length) {
+          logsBody.innerHTML = '<tr><td colspan="6" class="footnote">Chưa có truy vấn nào được ghi lại.</td></tr>';
+        } else {
+          logsBody.innerHTML = data.recent_queries.map(q => {
+            const when = q.queried_at ? new Date(q.queried_at).toLocaleString('vi-VN') : '—';
+            const top1Inst = q.top5_results && q.top5_results[0] ? ` (${q.top5_results[0].instrument})` : '';
+            return `<tr>
+              <td class="mono">${esc(when)}</td>
+              <td>${esc(q.query_filename)}</td>
+              <td class="mono">${esc(q.search_method)}</td>
+              <td class="number">${Number(q.processing_ms).toFixed(2)}</td>
+              <td class="mono">${esc(q.top1_file_id || '—')}${esc(top1Inst)}</td>
+              <td class="number">${scoreText(q.top1_similarity)}</td>
+            </tr>`;
+          }).join('');
         }
-        // Đọc số liệu từ máy chủ để khi thay kho, demo luôn phản ánh dữ liệu thật.
-        status.textContent = `PostgreSQL · ${health.indexed} tệp · ${health.instruments} loại nhạc cụ`;
-        config.textContent = `${health.feature_version} · ${health.raw_feature_dimensions} đặc trưng thô · ${health.feature_dimensions} chiều xếp hạng · ${format.format(health.sample_rate)} Hz`;
-        const instruments = byId('database-instruments');
-        instruments.innerHTML = Object.entries(health.instrument_counts).map(([name, count]) => (
-          `<li>${esc(name)} · ${count} tệp</li>`
-        )).join('');
-        instruments.hidden = false;
       } catch (error) {
         status.textContent = 'Chưa kết nối được CSDL PostgreSQL';
         config.textContent = error.message;
+        config.hidden = false;
       }
-      config.hidden = false;
     }
 
-    preview.addEventListener('play', () => {
-      list.querySelectorAll('audio').forEach(track => track.pause());
-    });
+    preview.addEventListener('play', () => list.querySelectorAll('audio').forEach(t => t.pause()));
     preview.addEventListener('error', () => { previewError.hidden = false; });
 
     function setFile(file) {
@@ -157,7 +305,7 @@
       preview.src = previewUrl;
       previewError.hidden = true;
       byId('query-preview').hidden = false;
-      list.querySelectorAll('audio').forEach(track => track.pause());
+      list.querySelectorAll('audio').forEach(t => t.pause());
       results.hidden = true;
       trace.open = false;
       byId('filename').textContent = file.name;
@@ -167,12 +315,8 @@
     }
 
     input.addEventListener('change', () => setFile(input.files[0]));
-    for (const event of ['dragenter', 'dragover']) {
-      drop.addEventListener(event, e => { e.preventDefault(); drop.classList.add('drag'); });
-    }
-    for (const event of ['dragleave', 'drop']) {
-      drop.addEventListener(event, e => { e.preventDefault(); drop.classList.remove('drag'); });
-    }
+    for (const ev of ['dragenter', 'dragover']) drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add('drag'); });
+    for (const ev of ['dragleave', 'drop']) drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.remove('drag'); });
     drop.addEventListener('drop', e => {
       const file = e.dataTransfer.files[0];
       if (!file) return;
@@ -183,7 +327,6 @@
     });
 
     function renderResults(items) {
-      // Giữ nguyên thứ tự và điểm cosine có dấu do máy chủ trả về.
       list.innerHTML = items.map(row => {
         const name = esc(row.original_name || row.new_name || row.file_id);
         const path = '/audio/' + row.relative_path.split('/').map(encodeURIComponent).join('/');
@@ -191,10 +334,10 @@
         return `<article class="result-row">
           <span class="rank ${row.rank === 1 ? 'top' : ''}">${row.rank}</span>
           <div class="track"><div class="track-name" title="${name}">${name}</div><div class="track-sub">${note}</div></div>
-          <div class="instrument"><div class="instrument-name">${esc(row.instrument)}</div><div class="instrument-sub">${esc(row.technique || row.excitation_method)}</div></div>
+          <div class="instrument"><div class="instrument-name">${esc(row.instrument)}</div><div class="instrument-sub">${esc(row.excitation_method)} · ${esc(row.technique || '')}</div></div>
           <div class="play">
+            <div class="meter-label"><span>Cosine</span><span class="score-val">${scoreText(row.similarity)}</span><span>d=${row.l2_dist.toFixed(4)}</span></div>
             <button class="play-btn" type="button" aria-pressed="false" aria-label="Phát ${name}" data-name="${name}"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M5 3.5v9l7-4.5z"/></svg></button>
-            <div class="meter-label"><span>Cosine</span><span>${scoreText(row.similarity)}</span></div>
             <audio preload="none" src="${esc(path)}"></audio>
           </div>
           <small class="playback-error" role="status" hidden>Không phát được tệp âm thanh này.</small>
@@ -204,94 +347,104 @@
         const play = row.querySelector('button');
         const audio = row.querySelector('audio');
         const message = row.querySelector('.playback-error');
-        const updatePlayback = () => {
+        const update = () => {
           const playing = !audio.paused && !audio.ended;
           play.classList.toggle('playing', playing);
           play.setAttribute('aria-pressed', playing);
           play.setAttribute('aria-label', `${playing ? 'Tạm dừng' : 'Phát'} ${play.dataset.name}`);
         };
-        for (const event of ['playing', 'pause', 'ended']) audio.addEventListener(event, updatePlayback);
+        for (const ev of ['playing', 'pause', 'ended']) audio.addEventListener(ev, update);
         play.addEventListener('click', async () => {
-          if (!audio.paused) {
-            audio.pause();
-            return;
-          }
+          if (!audio.paused) { audio.pause(); return; }
           message.hidden = true;
-          // Dừng các bản thu khác để có thể nghe đối chiếu với tệp truy vấn.
-          document.querySelectorAll('audio').forEach(track => { if (track !== audio) track.pause(); });
-          try {
-            await audio.play();
-          } catch (error) {
-            if (error.name !== 'AbortError') message.hidden = false;
-          }
+          document.querySelectorAll('audio').forEach(t => { if (t !== audio) t.pause(); });
+          try { await audio.play(); } catch (err) { if (err.name !== 'AbortError') message.hidden = false; }
         });
       });
     }
-
-    // Thứ tự khớp với vector trích xuất trong app/features.py và CSDL.
-    const withStatistics = (group, labels) => ['TB', 'ĐLC'].flatMap(stat => labels.map(label => `${group} ${label} (${stat})`));
-    const coefficients = Array.from({length: 13}, (_, index) => index);
-    const dimensionNames = [
-      ...withStatistics('MFCC', coefficients),
-      ...withStatistics('Delta MFCC', coefficients),
-      ...withStatistics('Chroma', ['C', 'C♯', 'D', 'D♯', 'E', 'F', 'F♯', 'G', 'G♯', 'A', 'A♯', 'B']),
-      ...['Centroid (Hz)', 'Rolloff (Hz)', 'Flux', 'ZCR', 'Flatness'].flatMap(label => [`${label} (TB)`, `${label} (ĐLC)`]),
-      'Attack time (s)', 'Attack slope (1/s)', 'Tail energy ratio', 'Onset count'
-    ];
 
     function renderTrace(payload) {
       const {details, results: items} = payload;
       trace.hidden = !details;
       if (!details) return;
-      const {raw, normalized, top_embedding: reference, groups, cosine_unclipped: total} = details;
-      byId('vector-heading').textContent = `Xem ${raw.length} đặc trưng thô và ${normalized.length} chiều xếp hạng`;
+      const {raw, normalized, top_embedding: ref, groups, weight_groups: wgroups,
+             cosine_unclipped: total, top1_l2_dist: l2, sql_ms: sqlMs, db_query_ms: dbMs,
+             top1_scalar_comparison: scalars, catalog} = details;
+
+      const methodLabel = details.search_method === 'gist_knn' ? 'GiST KNN (cube)' : 'Exact Cosine SQL';
       byId('query-summary').innerHTML = [
-        `Truy vấn ${esc(payload.filename)}`,
-        `${describe(payload.query_duration_s)} giây`,
-        esc(payload.feature_version),
-        `Hạng 1 ${esc(items[0].file_id)} (${esc(items[0].instrument)})`
-      ].map(value => `<span>${value}</span>`).join('');
-      byId('cosine-groups').innerHTML = groups.map(group => `<tr>
-        <th scope="row">${esc(group.name)}</th><td>${group.start + 1}–${group.end}</td>
-        <td class="number">${scoreText(group.contribution)}</td></tr>`).join('');
-      byId('cosine-total').textContent = scoreText(total);
-      // Dùng cặp vector thật của API. Phần hiển thị không tham gia chấm điểm.
-      byId('query-dimensions').innerHTML = raw.map((value, index) => `<tr>
-        <td>${index + 1}</td><th scope="row">${dimensionNames[index]}</th>
-        <td class="number">${describe(value)}</td><td class="number">${describe(normalized[index])}</td>
-        <td class="number">${describe(reference[index])}</td><td class="number">${describe(normalized[index] * reference[index])}</td>
+        `Tệp: ${esc(payload.filename)} (${describe(payload.query_duration_s)}s)`,
+        `Phiên bản: ${esc(payload.feature_version)}`,
+        `Phương thức: ${methodLabel}`,
+        `SQL KNN: ${sqlMs.toFixed(2)} ms`,
+        `DB tổng: ${dbMs.toFixed(2)} ms`,
+        `Tổng xử lý: ${payload.processing_ms.toFixed(1)} ms`,
+        `Hạng 1: ${esc(items[0].file_id)} (${esc(items[0].instrument)}) · d=${l2.toFixed(4)}`,
+      ].map(t => `<span class="pill">${t}</span>`).join('');
+
+      byId('scalar-comparison').innerHTML = (scalars || []).map(s => `<tr>
+        <th scope="row">${esc(s.label)}</th>
+        <td class="mono">${esc(s.column_name)}</td>
+        <td>${esc(s.unit)}</td>
+        <td class="number">${describe(s.query_value)}</td>
+        <td class="number">${describe(s.top1_value)}</td>
       </tr>`).join('');
+
+      byId('cosine-groups').innerHTML = groups.map(g => `<tr>
+        <th scope="row">${esc(g.name)}</th><td>${g.start + 1}–${g.end}</td>
+        <td class="number">${scoreText(g.contribution)}</td>
+      </tr>`).join('');
+      byId('cosine-total').textContent = scoreText(total);
+
+      byId('weight-groups').innerHTML = (wgroups || []).map(g => `<tr>
+        <th scope="row">${esc(g.name)}</th><td>${g.start + 1}–${g.end}</td>
+        <td class="number">${g.alpha.toFixed(6)}</td>
+        <td class="number">${scoreText(g.contribution)}</td>
+      </tr>`).join('');
+
+      byId('query-dimensions').innerHTML = raw.map((val, i) => {
+        const meta = (catalog && catalog[i]) || {};
+        const roleCls = meta.role === 'Tương đồng' ? 'badge-sim' : 'badge-disc';
+        return `<tr>
+          <td class="mono">${i + 1}</td>
+          <td class="mono">${esc(meta.column_name || '')}</td>
+          <th scope="row">${esc(meta.feature_name || `Chiều ${i + 1}`)}</th>
+          <td><span class="badge ${roleCls}">${esc(meta.role || '')}</span></td>
+          <td class="footnote">${esc(meta.formula || '')}</td>
+          <td class="number">${describe(val)}</td>
+          <td class="number">${describe(normalized[i])}</td>
+          <td class="number">${describe(ref[i])}</td>
+          <td class="number">${describe(normalized[i] * ref[i])}</td>
+        </tr>`;
+      }).join('');
     }
 
-    function showError(message) {
-      errorEl.style.display = 'block';
-      errorEl.textContent = message;
-    }
+    function showError(msg) { errorEl.style.display = 'block'; errorEl.textContent = msg; }
 
     button.addEventListener('click', async () => {
       const file = input.files[0];
-      if (!file) {
-        showError('Hãy chọn một tệp âm thanh để bắt đầu tìm kiếm.');
-        return;
-      }
+      if (!file) { showError('Hãy chọn một tệp âm thanh để bắt đầu tìm kiếm.'); return; }
       errorEl.style.display = 'none';
-      list.querySelectorAll('audio').forEach(track => track.pause());
+      list.querySelectorAll('audio').forEach(t => t.pause());
       results.hidden = true;
       button.disabled = true;
-      button.textContent = 'Đang phân tích âm thanh…';
+      button.textContent = 'Đang phân tích & truy vấn PostgreSQL…';
       try {
         const data = new FormData();
         data.append('file', file);
-        const response = await fetch('/api/search', {method:'POST', body:data});
+        data.append('method', methodSelect.value);
+        const response = await fetch('/api/search', {method: 'POST', body: data});
         const payload = await response.json();
         if (input.files[0] !== file) return;
         if (!response.ok) throw new Error(payload.detail || 'Không thể tìm kiếm tệp này.');
         renderResults(payload.results);
         renderTrace(payload);
-        byId('results-meta').textContent = `${payload.filename} · ${payload.results.length} kết quả · ${payload.indexed_count} tệp trong kho`;
+        const mText = payload.search_method === 'gist_knn' ? 'GiST KNN' : 'Exact SQL';
+        byId('results-meta').textContent = `${payload.filename} · ${payload.results.length} kết quả / ${payload.indexed_count} tệp · ${mText} · SQL ${payload.details.sql_ms.toFixed(2)} ms`;
         results.hidden = false;
+        loadDatabaseOverview();
         const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
-        results.scrollIntoView({behavior: reduceMotion ? 'auto' : 'smooth', block:'start'});
+        results.scrollIntoView({behavior: reduceMotion ? 'auto' : 'smooth', block: 'start'});
       } catch (error) {
         if (input.files[0] === file) showError(error.message);
       } finally {
@@ -300,7 +453,7 @@
       }
     });
 
-    loadDatabaseStatus();
+    loadDatabaseOverview();
   </script>
 </body>
 </html>

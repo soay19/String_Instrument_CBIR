@@ -1,91 +1,66 @@
-# Kết nối PostgreSQL và chạy web
+# Kết nối PostgreSQL và chạy demo
 
 ## 1. Tạo cơ sở dữ liệu
 
-Mở **pgAdmin 4** từ Start. Trong cây bên trái, mở **Servers → PostgreSQL 18** (tên có thể khác). Nếu được hỏi, nhập mật khẩu tài khoản `postgres` đã đặt lúc cài PostgreSQL. Mật khẩu mở khóa pgAdmin có thể khác mật khẩu PostgreSQL.
+Mở **pgAdmin 4** từ Start. Trong cây bên trái, mở **Servers → PostgreSQL 18** (tên có thể khác). Nhấp chuột phải **Databases → Create → Database…**, điền **Database** là `string_cbir`, giữ **Owner** là `postgres`, nhấn **Save**.
 
-Nhấp chuột phải **Databases → Create → Database…**. Điền **Database** là `string_cbir`, giữ **Owner** là `postgres`, rồi nhấn **Save**.
-
-Nếu không nhớ mật khẩu PostgreSQL, báo lại để được hướng dẫn bước tiếp theo; không cần sửa cấu hình xác thực.
+> Ứng dụng cần extension **`cube`** (đi kèm sẵn trong PostgreSQL 18 trên Windows) để tạo chỉ mục đa chiều GiST 90 chiều. Script `sql/schema.sql` tự chạy `CREATE EXTENSION IF NOT EXISTS cube;`.
 
 ## 2. Điền thông tin kết nối
 
-Mở `.env` trong thư mục dự án bằng Notepad. Khi chạy từ gói tái lập, sao chép `.env.example` thành `.env` trước. Điền thông tin kết nối theo mẫu dưới đây.
+Sao chép `.env.example` thành `.env` (nếu chưa có) và chỉnh sửa:
 
 ```dotenv
 DATABASE_URL=postgresql://postgres:your_password@localhost:5432/string_cbir
 DATASET_DIR=dataset
 ```
 
-Thay riêng `your_password` bằng mật khẩu PostgreSQL ở bước 1 rồi lưu. Ví dụ với mật khẩu minh họa `abc123`, dòng kết nối là:
+Nếu mật khẩu có ký tự đặc biệt, mã hóa URL: `@` → `%40`, `#` → `%23`, `%` → `%25`, `:` → `%3A`, `/` → `%2F`, `?` → `%3F`, khoảng trắng → `%20`.
 
-```dotenv
-DATABASE_URL=postgresql://postgres:abc123@localhost:5432/string_cbir
-```
+## 3. Cài đặt và khởi động
 
-Nếu mật khẩu chứa ký tự đặc biệt, phần mật khẩu trong URL phải được mã hóa: `@` → `%40`, `#` → `%23`, `%` → `%25`, `:` → `%3A`, `/` → `%2F`, `?` → `%3F`, khoảng trắng → `%20`. Không đổi mật khẩu thật trong PostgreSQL. Nếu server dùng cổng khác 5432, sửa cổng theo mục Properties → Connection của server trong pgAdmin.
+1. Nhấp đúp `setup.bat` để tạo `.venv` và cài thư viện.
+2. Nhấp đúp `start.bat` (giữ cửa sổ mở). Lần đầu hệ thống tự tạo schema 8 bảng + 2 Views + chỉ mục GiST `cube` và lập chỉ mục 524 tệp MP3 (~20–30 giây). Khi hiện `Application startup complete`, mở `http://127.0.0.1:8000`.
+3. Kiểm tra trạng thái tại `http://127.0.0.1:8000/health`: `status: "ok"`, `indexed: 524`, `instruments: 7`, `feature_version: "report-90-v6"`, `raw_feature_dimensions: 90`, `feature_dimensions: 90`, `table_count: 8`, `has_gist_index: true`.
+4. Tổng quan JSON đầy đủ (8 bảng, Views, `v_instrument_profile`, 10 dòng `query_logs` mới nhất): `http://127.0.0.1:8000/api/db-overview`.
 
-## 3. Cài và mở ứng dụng
+## 4. Kịch bản demo 6 tệp (kết quả thật `report-90-v6`)
 
-Nhấp đúp `setup.bat`, chờ cài thư viện xong. Sau đó nhấp đúp `start.bat`, giữ cửa sổ đó mở. Lần đầu hệ thống trích xuất đặc trưng cho 524 file nên cần chờ; khi có dòng `Application startup complete`, mở http://127.0.0.1:8000.
+| Tệp truy vấn | Loại | Hạng 1 | Cosine | Plucked@5 |
+| --- | --- | --- | ---: | ---: |
+| [Violin A4](test_audio/Violin-440Hz.ogg) | Trong kho (Violin) | `VN_031` Violin (A4) | `0.654190` | 0/5 |
+| [Double Bass](test_audio/BKCtbss_SusNV_A1_v3_rr1.wav) | Trong kho (Double Bass) | `DB_059` Double Bass (G♯1) | `0.716309` | 0/5 |
+| [Harp A2](test_audio/KSHarp_A2_mf1.wav) | Ngoài kho (Plucked) | `GT_013` Guitar (A♯2) | `0.535170` | **4/5** |
+| [Harp A4](test_audio/KSHarp_A4_mf1.wav) | Ngoài kho (Plucked) | `GT_074` Guitar (A3) | `0.715286` | **5/5** |
+| [Đàn tranh C♯2](test_audio/external/vcsl-dan-tranh-Csharp2-mf-1.wav) | Ngoài kho (Plucked) | `GT_007` Guitar (G2) | `0.711259` | **5/5** |
+| [Đàn tranh C♯4](test_audio/external/vcsl-dan-tranh-Csharp4-mf-1.wav) | Ngoài kho (Plucked) | `GT_075` Guitar (D4) | `0.602091` | **4/5** |
 
-Trang trạng thái đọc từ PostgreSQL. Khi sẵn sàng, phản hồi có `status: ok`, `indexed: 524`, `instruments: 7`, `raw_feature_dimensions: 90`, `feature_dimensions: 86` và `feature_version: report-86-v4`. Nếu có `needs_setup`, kiểm tra dịch vụ PostgreSQL và cấu hình `.env`. [Trang trạng thái](http://127.0.0.1:8000/health).
+*Trên giao diện có thể chuyển đổi giữa **`PostgreSQL GiST KNN (cube 90D)`** và **`PostgreSQL Exact Cosine SQL`** — cả hai trả về cùng thứ hạng Top-5. Thời gian **`SQL KNN`** đo riêng câu `SELECT` tìm kiếm trong PostgreSQL; **`DB tổng`** gồm cả mở kết nối, đọc scaler/catalog.*
 
-## 4. Trình tự demo YC3 và YC4
+## 5. Trình diễn trực tiếp trong pgAdmin
 
-1. **YC3.** Cho xem quy mô kho trên trang web, rồi chạy câu SQL bên dưới trong pgAdmin. PostgreSQL lưu đủ 524 hàng, mỗi hàng có 90 giá trị đo, 90 cờ hợp lệ và embedding 86 chiều. Bộ chuẩn hóa tính trên 524 bản tham chiếu và có 90 phần tử trong mỗi mảng trung bình, độ lệch chuẩn. [Trang web](http://127.0.0.1:8000/).
-2. **YC4 với nhạc cụ đã có.** Tải tệp Violin hoặc Double Bass trong bảng bên dưới, tìm năm âm thanh tương tự và phát thử một kết quả. Mở phần giá trị trung gian để đối chiếu centroid ở chiều 77 và tổng đóng góp của năm khối vào cosine. Điểm cosine biểu thị độ tương tự đặc trưng.
-3. **YC4 với nhạc cụ ngoài danh mục.** Tải một tệp Harp hoặc đàn tranh. Kho có 0 bản thu cùng loại cho mỗi nhạc cụ này. Đếm vị trí có `Excitation_Method = Plucked` trong năm hạng để đối chiếu `Plucked@5`.
-4. **Đánh giá.** Bộ đánh giá định lượng gồm 48 bản thu, chia 24 validation và 24 test theo nguồn. Chương trình chọn `all_86` trên validation theo Top-1 nhạc cụ rồi P@5 nhạc cụ, sau đó chỉ chấm cấu hình ấy trên test. Tập test đã được xem trong phân tích trước, nên số liệu test là đối chiếu hồi cứu. [Chỉ số, ma trận nhầm lẫn và đối chứng giữ riêng cao độ](test_audio/danh_gia_yc4.json).
+1. **Mở sơ đồ ERD trực tiếp từ DB thật** (không cần ảnh tĩnh): trong pgAdmin, chuột phải database **`string_cbir` → ERD For Database** để hiển thị đủ 8 bảng và 6 khóa ngoại.
+2. **Chạy kịch bản SQL kiểm chứng**: mở [sql/kiem_tra_yc3.sql](sql/kiem_tra_yc3.sql) trong Query Tool rồi nhấn F5 (hoặc bôi đen từng câu):
+   - Câu 1: số dòng của 8 bảng (`instruments` 7, `techniques` 22, `audio_files` 524, `audio_features` 524, `feature_catalog` 90, `feature_scaler` 1, `index_state` 1, `query_logs`).
+   - Câu 2: 6 khóa ngoại với `convalidated = true`.
+   - Câu 3: 15 chỉ mục (có `audio_features_embedding_gist_idx USING gist (embedding_cube)`).
+   - Câu 4 / 4b: từ điển `feature_catalog` (cột DB, vai trò, đơn vị, công thức, mục đích).
+   - Câu 5–6: View `v_audio_summary` và `v_instrument_profile`.
+   - Câu 7–8: truy vấn KNN bằng `embedding_cube <->` đối chiếu `cosine_similarity_arr` và **`EXPLAIN (ANALYZE, BUFFERS)`**.
+   - Câu 9: lịch sử `query_logs` vừa được ghi từ web demo.
 
-| Tệp truy vấn | Hạng 1 | Cosine | Plucked@5 cho nhạc cụ ngoài danh mục |
-| --- | --- | ---: | ---: |
-| [Violin A4](test_audio/Violin-440Hz.ogg) | Viola `VA_038`, A4 | 0,732422 | |
-| [Double Bass](test_audio/BKCtbss_SusNV_A1_v3_rr1.wav) | Cello `VC_060`, A2 | 0,824912 | |
-| [Harp A2](test_audio/KSHarp_A2_mf1.wav) | Guitar `GT_001`, E2 | 0,864563 | 4/5 |
-| [Harp A4](test_audio/KSHarp_A4_mf1.wav) | Guitar `GT_074`, A3 | 0,609015 | 3/5 |
-| [Đàn tranh, tệp nguồn C♯2](test_audio/external/vcsl-dan-tranh-Csharp2-mf-1.wav) | Banjo `BJ_028` | 0,648663 | 2/5 |
-| [Đàn tranh, tệp nguồn C♯4](test_audio/external/vcsl-dan-tranh-Csharp4-mf-1.wav) | Violin `VN_022` | 0,574606 | 2/5 |
-
-```sql
-SELECT count(*) AS files, count(DISTINCT instrument) AS instruments,
-       count(*) FILTER (WHERE cardinality(features_raw) = 90
-                         AND cardinality(feature_valid) = 90
-                         AND cardinality(embedding) = 86
-                         AND feature_version = 'report-86-v4') AS complete_v4
-FROM public.audio_files;
-SELECT feature_version, sample_count,
-       cardinality(mean) AS mean_dims, cardinality(scale) AS scale_dims
-FROM public.feature_scaler WHERE feature_version = 'report-86-v4';
-SELECT file_id, relative_path, features_raw[77] AS centroid_mean_hz,
-       embedding[77] AS coordinate_77
-FROM public.audio_files WHERE file_id = 'VA_038';
-```
-
-## 5. Tái lập phép đo
-
-Giữ web đang chạy và mở một PowerShell khác tại thư mục dự án.
+## 6. Lệnh tái tạo & kiểm thử
 
 ```powershell
-.\.venv\Scripts\python.exe -X utf8 -m tests.check_live --output test_audio/ket_qua_truy_van.json
-.\.venv\Scripts\python.exe -X utf8 -m tests.evaluate_yc4
-.\.venv\Scripts\python.exe -X utf8 -m tests.measure_index --output test_audio/thoi_gian_lap_chi_muc.json
+# Chạy lại unit test
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+
+# Tái lập đánh giá offline (LOO 524 + 48 ngoài kho + 6 demo) -> test_audio/danh_gia_v6.json
+.\.venv\Scripts\python.exe -X utf8 -m tests.evaluate
+
+# Cập nhật danh mục / feature_catalog (không trích lại audio)
+.\.venv\Scripts\python.exe -X utf8 -m app.indexer
+
+# Trích xuất lại toàn bộ 524 tệp và tính lại scaler
+.\.venv\Scripts\python.exe -X utf8 -m app.indexer --force
 ```
-
-Trong nhật ký kiểm tra API, `queries[].dimensions` ghi giá trị từng chiều, `top1_block_contributions` ghi đóng góp từng khối và `queries[].api_response.results` ghi thứ hạng. Phép thử trong `internal_leave_one_out` tính lại bộ chuẩn hóa sau khi loại mẫu truy vấn và các bản trùng PCM. Các truy vấn Harp và đàn tranh cũng có kết quả và lệnh chạy trong hướng dẫn ngoài danh mục. [Nhật ký kiểm tra API](test_audio/ket_qua_truy_van.json) · [Hướng dẫn truy vấn ngoài danh mục](test_audio/external/README.md).
-
-Khi cần trình diễn bước trích rút của YC3, có thể chủ động lập lại chỉ mục trước buổi demo.
-
-```powershell
-.\.venv\Scripts\python.exe -m app.indexer --force
-```
-
-### Đối chiếu kết quả từ tệp âm thanh
-
-Từ thư mục gốc có `dataset/` và `test_audio/`, lệnh sau chạy được khi PostgreSQL và web đang tắt.
-
-```powershell
-.\.venv\Scripts\python.exe -X utf8 -m tests.diagnose_preprocessing
-```
-
-Chương trình đối chiếu kết quả đánh giá `report-86-v4` với các tệp âm thanh và kiểm tra các phép phân tích tiền xử lý lịch sử. Trong nhật ký lịch sử, `instrument_ablation` so sánh tiền xử lý và số chiều, `diagnostic_examples` ghi ví dụ đặc trưng, còn `paired_preprocessing_90d` ghép thứ hạng trước và sau tiền xử lý trên cùng bản thu. [Đối chiếu tiền xử lý](test_audio/doi_chieu_tien_xu_ly.json).

@@ -1,91 +1,94 @@
--- Đọc số liệu YC3 trong cùng một ảnh chụp PostgreSQL, kể cả khi kho đang được lập lại.
+-- Kịch bản SQL trình diễn trực tiếp trên pgAdmin khi vấn đáp CSDL Đa phương tiện
+-- Phiên bản: report-90-v6 (8 bảng chuẩn 3NF + 2 Views + chỉ mục đa chiều GiST cube 90D)
+
 BEGIN TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY;
 
-SELECT count(*) AS files,
-       count(DISTINCT instrument) AS instruments,
-       count(*) FILTER (WHERE cardinality(features_raw) = 90
-                         AND cardinality(feature_valid) = 90
-                         AND cardinality(embedding) = 86
-                         AND feature_version = 'report-86-v4') AS complete_v4
-FROM public.audio_files;
+-- 1. Tổng quan 8 bảng vật lý và số dòng thực tế
+SELECT 'instruments' AS table_name, COUNT(*) AS row_count FROM public.instruments
+UNION ALL SELECT 'techniques', COUNT(*) FROM public.techniques
+UNION ALL SELECT 'audio_files', COUNT(*) FROM public.audio_files
+UNION ALL SELECT 'audio_features', COUNT(*) FROM public.audio_features
+UNION ALL SELECT 'feature_catalog', COUNT(*) FROM public.feature_catalog
+UNION ALL SELECT 'feature_scaler', COUNT(*) FROM public.feature_scaler
+UNION ALL SELECT 'query_logs', COUNT(*) FROM public.query_logs
+UNION ALL SELECT 'index_state', COUNT(*) FROM public.index_state;
 
-SELECT feature_version, sample_count,
-       cardinality(mean) AS mean_dims,
-       cardinality(scale) AS scale_dims
-FROM public.feature_scaler
-WHERE feature_version = 'report-86-v4';
-
--- Mảng PostgreSQL đánh số từ 1. Chiều 79 là Spectral Rolloff trung bình (Hz).
-SELECT file_id, instrument,
-       cardinality(features_raw) AS raw_dims,
-       cardinality(feature_valid) AS valid_dims,
-       cardinality(embedding) AS embedding_dims,
-       round(features_raw[79]::numeric, 2) AS rolloff_mean_hz
-FROM public.audio_files
-WHERE file_id IN ('DB_062', 'GT_074', 'VA_038', 'VN_001')
-ORDER BY file_id;
-
--- Hiển thị khoá ngoại mà PostgreSQL thật sự đang thực thi.
-SELECT conname, pg_get_constraintdef(oid) AS definition, convalidated,
-       conrelid::regclass AS source_table, confrelid::regclass AS target_table
+-- 2. Toàn bộ khóa ngoại (Foreign Keys) đang được PostgreSQL thực thi
+SELECT conrelid::regclass AS source_table,
+       conname AS constraint_name,
+       pg_get_constraintdef(oid) AS definition,
+       convalidated
 FROM pg_constraint
-WHERE conrelid = 'public.audio_files'::regclass
-  AND confrelid = 'public.feature_scaler'::regclass
-  AND contype = 'f';
+WHERE contype = 'f'
+  AND connamespace = 'public'::regnamespace
+ORDER BY source_table, conname;
 
+-- 3. Toàn bộ chỉ mục (bao gồm chỉ mục đa chiều GiST trên embedding_cube)
 SELECT tablename, indexname, indexdef
 FROM pg_indexes
 WHERE schemaname = 'public'
-  AND tablename IN ('audio_files', 'feature_scaler', 'index_state')
+  AND tablename IN (
+    'instruments', 'techniques', 'audio_files', 'audio_features',
+    'feature_catalog', 'feature_scaler', 'query_logs', 'index_state'
+  )
 ORDER BY tablename, indexname;
 
--- VN_001 có đúng 90 cột giá trị đo đã lưu. Tên cột theo thứ tự trong app/features.py.
-SELECT features_raw[1] AS mfcc_0_mean, features_raw[2] AS mfcc_1_mean,
-       features_raw[3] AS mfcc_2_mean, features_raw[4] AS mfcc_3_mean,
-       features_raw[5] AS mfcc_4_mean, features_raw[6] AS mfcc_5_mean,
-       features_raw[7] AS mfcc_6_mean, features_raw[8] AS mfcc_7_mean,
-       features_raw[9] AS mfcc_8_mean, features_raw[10] AS mfcc_9_mean,
-       features_raw[11] AS mfcc_10_mean, features_raw[12] AS mfcc_11_mean,
-       features_raw[13] AS mfcc_12_mean, features_raw[14] AS mfcc_0_std,
-       features_raw[15] AS mfcc_1_std, features_raw[16] AS mfcc_2_std,
-       features_raw[17] AS mfcc_3_std, features_raw[18] AS mfcc_4_std,
-       features_raw[19] AS mfcc_5_std, features_raw[20] AS mfcc_6_std,
-       features_raw[21] AS mfcc_7_std, features_raw[22] AS mfcc_8_std,
-       features_raw[23] AS mfcc_9_std, features_raw[24] AS mfcc_10_std,
-       features_raw[25] AS mfcc_11_std, features_raw[26] AS mfcc_12_std,
-       features_raw[27] AS delta_mfcc_0_mean, features_raw[28] AS delta_mfcc_1_mean,
-       features_raw[29] AS delta_mfcc_2_mean, features_raw[30] AS delta_mfcc_3_mean,
-       features_raw[31] AS delta_mfcc_4_mean, features_raw[32] AS delta_mfcc_5_mean,
-       features_raw[33] AS delta_mfcc_6_mean, features_raw[34] AS delta_mfcc_7_mean,
-       features_raw[35] AS delta_mfcc_8_mean, features_raw[36] AS delta_mfcc_9_mean,
-       features_raw[37] AS delta_mfcc_10_mean, features_raw[38] AS delta_mfcc_11_mean,
-       features_raw[39] AS delta_mfcc_12_mean, features_raw[40] AS delta_mfcc_0_std,
-       features_raw[41] AS delta_mfcc_1_std, features_raw[42] AS delta_mfcc_2_std,
-       features_raw[43] AS delta_mfcc_3_std, features_raw[44] AS delta_mfcc_4_std,
-       features_raw[45] AS delta_mfcc_5_std, features_raw[46] AS delta_mfcc_6_std,
-       features_raw[47] AS delta_mfcc_7_std, features_raw[48] AS delta_mfcc_8_std,
-       features_raw[49] AS delta_mfcc_9_std, features_raw[50] AS delta_mfcc_10_std,
-       features_raw[51] AS delta_mfcc_11_std, features_raw[52] AS delta_mfcc_12_std,
-       features_raw[53] AS chroma_c_mean, features_raw[54] AS chroma_c_sharp_mean,
-       features_raw[55] AS chroma_d_mean, features_raw[56] AS chroma_d_sharp_mean,
-       features_raw[57] AS chroma_e_mean, features_raw[58] AS chroma_f_mean,
-       features_raw[59] AS chroma_f_sharp_mean, features_raw[60] AS chroma_g_mean,
-       features_raw[61] AS chroma_g_sharp_mean, features_raw[62] AS chroma_a_mean,
-       features_raw[63] AS chroma_a_sharp_mean, features_raw[64] AS chroma_b_mean,
-       features_raw[65] AS chroma_c_std, features_raw[66] AS chroma_c_sharp_std,
-       features_raw[67] AS chroma_d_std, features_raw[68] AS chroma_d_sharp_std,
-       features_raw[69] AS chroma_e_std, features_raw[70] AS chroma_f_std,
-       features_raw[71] AS chroma_f_sharp_std, features_raw[72] AS chroma_g_std,
-       features_raw[73] AS chroma_g_sharp_std, features_raw[74] AS chroma_a_std,
-       features_raw[75] AS chroma_a_sharp_std, features_raw[76] AS chroma_b_std,
-       features_raw[77] AS centroid_mean_hz, features_raw[78] AS centroid_std_hz,
-       features_raw[79] AS rolloff_mean_hz, features_raw[80] AS rolloff_std_hz,
-       features_raw[81] AS flux_mean, features_raw[82] AS flux_std,
-       features_raw[83] AS zcr_mean, features_raw[84] AS zcr_std,
-       features_raw[85] AS flatness_mean, features_raw[86] AS flatness_std,
-       features_raw[87] AS attack_time_s, features_raw[88] AS attack_slope,
-       features_raw[89] AS tail_ratio, features_raw[90] AS onset_count
-FROM public.audio_files
-WHERE file_id = 'VN_001';
+-- 4. Từ điển 90 đặc trưng ngay trong CSDL: tóm tắt theo nhóm và vai trò (Tương đồng / Phân biệt)
+SELECT group_name, role, COUNT(*) AS dimensions,
+       MIN(dim_index) || '–' || MAX(dim_index) AS dim_range
+FROM public.feature_catalog
+GROUP BY group_name, role
+ORDER BY MIN(dim_index);
+
+-- 4b. Tra cứu trực tiếp cột DB, công thức và mục đích của 14 đặc trưng vật lý (chiều 77–90)
+SELECT dim_index, column_name, feature_name, role, unit, formula, purpose
+FROM public.feature_catalog
+WHERE dim_index BETWEEN 77 AND 90
+ORDER BY dim_index;
+
+-- 5. Xem nhanh 7 nhạc cụ đại diện qua View v_audio_summary (tên cột & đơn vị rõ ràng)
+SELECT file_id, instrument_name, excitation_method, pitch, dynamics, technique_name,
+       duration_s, centroid_mean_hz, rolloff_mean_hz, flux_mean,
+       zcr_mean, flatness_mean, attack_time_s, attack_slope, tail_ratio, onset_count
+FROM public.v_audio_summary
+WHERE file_id IN ('VN_001', 'VA_001', 'VC_001', 'DB_001', 'GT_001', 'BJ_001', 'MD_001')
+ORDER BY excitation_method, centroid_mean_hz;
+
+-- 6. Hồ sơ đặc trưng trung bình theo từng nhạc cụ (chứng minh YC1–YC2 bằng số liệu DB)
+SELECT * FROM public.v_instrument_profile;
+
+-- 7. Thử nghiệm truy vấn KNN 5 bản thu giống VN_001 nhất ngay trong PostgreSQL
+--    (GiST cube <-> đối chiếu với hàm Exact Cosine cosine_similarity_arr)
+WITH q AS (
+  SELECT embedding, embedding_cube
+  FROM public.audio_features
+  WHERE file_id = 'VN_001'
+)
+SELECT af.file_id, af.instrument_name, af.excitation_method, af.pitch, af.technique_name,
+       ROUND((f.embedding_cube <-> q.embedding_cube)::numeric, 6) AS l2_dist_gist,
+       ROUND(public.cosine_similarity_arr(f.embedding, q.embedding)::numeric, 6) AS exact_cosine,
+       ROUND((1 - POWER(f.embedding_cube <-> q.embedding_cube, 2) / 2.0)::numeric, 6) AS cos_from_l2
+FROM public.audio_features f
+JOIN public.audio_files af ON af.file_id = f.file_id
+CROSS JOIN q
+WHERE f.feature_version = 'report-90-v6'
+ORDER BY f.embedding_cube <-> q.embedding_cube ASC, af.file_id ASC
+LIMIT 5;
+
+-- 8. Kiểm chứng thực thi EXPLAIN ANALYZE với chỉ mục GiST cube
+EXPLAIN (ANALYZE, BUFFERS)
+SELECT f.file_id, f.embedding_cube <-> (SELECT embedding_cube FROM public.audio_features WHERE file_id = 'VN_001') AS dist
+FROM public.audio_features f
+WHERE f.feature_version = 'report-90-v6'
+ORDER BY dist ASC
+LIMIT 5;
+
+-- 9. Lịch sử truy vấn gần nhất đã ghi vào query_logs
+SELECT query_id, queried_at, query_filename, search_method,
+       candidate_count, ROUND(processing_ms::numeric, 2) AS db_ms,
+       top1_file_id, ROUND(top1_similarity::numeric, 6) AS top1_cosine
+FROM public.query_logs
+ORDER BY queried_at DESC, query_id DESC
+LIMIT 10;
 
 COMMIT;
